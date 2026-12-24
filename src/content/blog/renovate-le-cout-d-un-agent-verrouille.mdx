@@ -68,7 +68,7 @@ soit que le lockfile ne pinne pas déjà, et les generators et les étapes d'int
 ont besoin d'un réseau ne tournent pas. Il travaille à partir du code qu'il a sous les
 yeux et de son propre entraînement, et de rien d'autre.
 
-Sur la plupart des majeures, on y survit. Sur une, non. La nouvelle majeure avait supprimé
+Sur la plupart des majeures, ça passe. Sur une, non. La nouvelle majeure avait supprimé
 le support de la base de données sur laquelle le service tourne. Aucune version du
 changement ne pouvait fonctionner. L'agent ne le savait pas, parce que le savoir demandait
 des release notes qu'il ne pouvait pas lire. Il a donc produit une merge request propre et
@@ -76,8 +76,8 @@ bien structurée : le bump appliqué, les sites d'appel évidents mis à jour, l
 sûre d'elle. Ça avait l'air fini et ça ne pouvait pas marcher, ce qui est pire qu'un diff
 brouillon, parce que ça demande au relecteur de faire confiance.
 
-L'agent était assez capable. Il était coupé de tout ce dont il avait besoin pour vérifier
-son propre travail, et la confiance par-dessus, c'est la panne que tu obtiens. Tu ne peux
+L'agent était assez capable. Il n'avait aucun moyen de vérifier son travail, et il a quand
+même rendu une merge request pleine d'assurance. Tu ne peux
 pas contraindre un agent à ce point et attendre encore de lui qu'il juge si une montée est
 seulement possible. Un modèle plus intelligent sur le même runner heurte les mêmes murs.
 La contrainte était le problème, pas le modèle.
@@ -109,11 +109,8 @@ disponibles, la même migration est sortie différemment. Beaucoup de ces casts 
 visibles, et les quelques-uns qui sont restés pouvaient être défendus dans la description
 plutôt qu'enterrés. Le diff est passé de plausible à vérifié.
 
-La doc et les gates sont ce qui a changé le résultat. Donne-les à un agent et une majeure
-qui relevait de la devinette devient quelque chose de vérifiable ; sans elles, le meilleur
-modèle disponible continue de deviner. Ce que Claude a eu en local, c'est la capacité que
-le runner verrouillé retenait, et avec la doc et les gates à portée il a pu réussir la
-migration.
+Ce qui a changé le résultat, c'est l'accès à la doc et aux gates. Avec, la migration se
+vérifie. Sans, même le meilleur modèle devine.
 
 ## La publication qu'il ne peut pas faire
 
@@ -163,8 +160,7 @@ claude-major-upgrade:
 Le YAML est la partie courte. Ce dont le job a besoin n'est pas du code : un moyen pour le
 runner de joindre un modèle sans ouvrir son egress, une image mirrorée à faire tourner, et
 un token limité à l'ouverture d'une merge request. Tout ça appartient à l'équipe
-plateforme. C'est ce que l'étape suivante attend. Approuve-les et le job tourne ; d'ici là,
-non.
+plateforme. Tant qu'elle ne l'a pas approuvé, le job ne tourne pas.
 
 ## Celui qui est déjà autonome
 
@@ -175,8 +171,8 @@ son prompt, ses skills appartiennent à la plateforme, pas au projet. La raison 
 un job Claude en CI était simple : ça mettrait un agent qu'on peut vraiment instruire au
 seul endroit où la publication est autorisée.
 
-Voilà donc la forme de la chose. L'agent qui est autonome est celui qu'on ne peut pas
-contrôler. L'agent qu'on peut contrôler n'est pas encore autonome.
+On en est là. L'agent qui publie tout seul, on ne peut pas le régler. Celui qu'on peut
+régler n'a pas le droit de publier.
 
 ## Le bilan
 
@@ -192,12 +188,9 @@ brief posé là où l'agent lit vraiment. Appuie-toi sur ce que le bot est, pas 
 lui as dit, et construis les garanties dans la CI, où elles tiennent que l'agent coopère ou
 non.
 
-Et la fin, honnêtement. La montée qui est vérifiée aujourd'hui est celle qu'on lance à la
-main, hors du runner verrouillé. La version autonome, celle qui tourne toute seule à
-l'intérieur du réseau, est conçue et pas encore construite. Quand un premier run ouvrira
-une vraie majeure depuis l'intérieur du réseau, il y aura quelque chose à dire sur comment
-ça s'est passé. Il n'y a rien pour l'instant, et c'est un endroit plus utile pour s'arrêter
-qu'une affirmation que c'est réglé.
+Où on en est : la seule montée vérifiée, on la lance à la main, hors du runner verrouillé.
+Le job autonome est conçu et reste à construire. J'en reparlerai quand il aura ouvert une
+vraie majeure depuis l'intérieur du réseau.
 
 La façon inverse de travailler avec ces outils, un agent piloté de près par une personne
 plutôt que laissé seul, est dans [Le meilleur modèle a quand même besoin de

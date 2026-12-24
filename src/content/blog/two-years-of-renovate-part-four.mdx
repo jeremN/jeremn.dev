@@ -65,7 +65,7 @@ registry for anything the lockfile does not already pin, and the generators and
 integration steps that need a network do not run. It works from the code in front
 of it and its own training, and from nothing else.
 
-On most majors that is survivable. On one it was not. The new major had removed
+On most majors that is fine. On one it was not. The new major had removed
 support for the database the service runs on. No version of the change could work.
 The agent did not know that, because knowing it needed release notes it could not
 read, and so it produced a clean, well-structured merge request: the bump applied,
@@ -73,8 +73,8 @@ the obvious call sites updated, the description sure of itself. It looked finish
 and could not work, which is worse than a messy diff, because it asks the reviewer
 to trust it.
 
-The agent was capable enough. It was cut off from everything it needed to check its
-own work, and confidence on top of that is the failure you get. You cannot
+The agent was capable enough. It had no way to check its own work, and it still
+handed back a merge request that sounded sure. You cannot
 constrain an agent this hard and still expect it to judge whether an upgrade is
 even possible. A smarter model on the same runner runs into the same walls. The
 constraint was the problem, not the model.
@@ -107,11 +107,8 @@ by a `satisfies` or a filled-in field once the real types were visible, and the
 few that stayed could be defended in the description rather than buried. The diff
 moved from plausible to checked.
 
-The docs and the gates are what changed the outcome. Give an agent them and a major
-that was guesswork becomes something you can verify; without them the best model
-available keeps guessing. What Claude got locally was the capability the locked
-runner withheld, and with the docs and the gates in reach it could get the migration
-right.
+The docs and the gates are what changed the outcome. With them, the migration can
+be checked. Without them, even the best model available guesses.
 
 ## The publish it cannot do
 
@@ -160,8 +157,8 @@ claude-major-upgrade:
 
 The YAML is the short part. What the job needs is not code: a way for the runner
 to reach a model without opening its egress, a mirrored image to run, and a token
-scoped to open a merge request, all of which belong to the platform team. Those are
-what the next step waits on. Approve them and the job runs; until then it does not.
+scoped to open a merge request, all of which belong to the platform team. Until
+that team approves them, the job does not run.
 
 ## The one that is already autonomous
 
@@ -171,8 +168,8 @@ merge request on its own. The catch is the same one: the team cannot steer it. I
 project's. The reason to want a Claude job in CI was simple: it would put an agent you can
 actually instruct into the one place where the publish is allowed.
 
-So here is the shape of it. The agent that is autonomous is the one you
-cannot control. The agent you can control is not autonomous yet.
+This is where we are. The agent that publishes on its own is the one we cannot
+tune. The one we can tune is not allowed to publish.
 
 ## The account
 
@@ -188,12 +185,9 @@ identity, the brief placed where the agent actually reads. Rely on what the bot
 is, not on what you told it, and build the guarantees into CI, where they hold
 whether or not the agent cooperates.
 
-And the end of it, honestly. The upgrade that gets verified today is the one run
-by hand, off the locked runner. The autonomous version, the one that runs itself
-inside the network, is designed and not yet built. When a first run opens a real
-major from inside the network, there will be something to say about how it went.
-There is not yet, and that is a more useful place to stop than a claim that it is
-solved.
+Where this stands: the only upgrade that gets verified is the one we run by hand,
+off the locked runner. The autonomous job is designed and still unbuilt. I will
+write it up when it has opened a real major from inside the network.
 
 The opposite way of working with these tools, an agent steered closely by a person
 rather than left alone, is in [The best model still needs
