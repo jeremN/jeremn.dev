@@ -1,6 +1,6 @@
 ---
 title: 'Le meilleur modèle a quand même besoin de règles'
-summary: "Un refactoring qu'on ne pouvait pas éviter est devenu un test honnête des agents de code, parce qu'il devait vraiment partir en production. Le modèle le plus fort a produit du code médiocre tout seul. Ce qui l'a rendu utile, c'est la structure construite autour, une correction à la fois, et la limite que cette structure n'a jamais levée, c'est de savoir que le travail est correct."
+summary: "Un refactoring qu'on ne pouvait pas éviter est devenu un bon test des agents de code, parce qu'il devait vraiment partir en production. Le modèle le plus fort a produit du code médiocre tout seul. Ce qui l'a rendu utile, c'est la structure construite autour, une correction à la fois, et la limite que cette structure n'a jamais levée, c'est de savoir que le travail est correct."
 description: 'Un refactoring des search params qui devait partir en production, utilisé pour tester les agents de code. Le meilleur modèle a écrit du code médiocre seul.'
 publishedAt: 2026-07-28
 tags: [Agents, Svelte, Refactoring]
@@ -16,9 +16,8 @@ support de Svelte 5 était en bêta depuis un an, et les bugs qu'on rencontrait 
 composant qui lisait un paramètre de query devinait sa forme, et les valeurs par défaut
 étaient copiées-collées d'un fichier à l'autre.
 
-Un refactoring qu'on ne peut pas éviter est une façon honnête de tester un agent de code.
-C'est du vrai travail avec une vraie barre. Il faut que ça compile, que ça passe la revue,
-et que ça parte en production. Donc pendant que le changement devait se faire, c'était
+Un refactoring obligatoire fait un bon banc d'essai pour un agent de code : il faut que ça
+compile, que ça passe la revue, et que ça parte en production. Donc pendant que le changement devait se faire, c'était
 aussi l'occasion de voir jusqu'où les agents actuels pouvaient l'emmener, et où ils
 s'arrêtaient.
 
@@ -30,11 +29,11 @@ libres de poser des questions et de proposer quelque chose auquel on n'avait pas
 
 ## Ce que produit un agent brut
 
-Les quatre agents ont échoué de deux façons familières. Un type d'échec surconstruisait,
-réécrivant des méthodes qui existaient déjà dans le dépôt et allant chercher une solution
-générale là où une solution locale était juste à côté. L'autre suivait la documentation de
-loin et inventait des API qui n'y étaient pas, sûr de lui sur des appels qui n'existaient
-pas.
+Les quatre agents ont échoué de deux façons. Certains surconstruisaient : ils réécrivaient
+des méthodes qui existaient déjà dans le dépôt et allaient chercher une solution générale
+là où une solution locale était juste à côté. Les autres suivaient la documentation de
+loin et inventaient des API qui n'y étaient pas, sûrs d'eux sur des appels qui
+n'existaient pas.
 
 La meilleure sortie brute venait de Claude, en Opus. Elle sortait du lot, et elle était
 quand même médiocre. Le code était générique, écrit pour aucun dépôt en particulier : il
@@ -42,8 +41,8 @@ importait depuis des barrel files qu'on n'utilise pas, et il mélangeait des idi
 Svelte 4 et Svelte 5 dans le même fichier. Laissé seul, même le meilleur modèle disponible
 produisait du code qu'on n'aurait pas mergé.
 
-Le modèle n'était pas le problème, et un meilleur modèle ne l'aurait pas réglé. Ce qui
-manquait à l'agent, c'était tout ce qui est spécifique à ce dépôt, et rien de ça n'est dans
+Un meilleur modèle n'aurait pas su qu'on évite les barrel files, ni qu'on vise Svelte 5. Ce
+qui manquait à l'agent, c'était tout ce qui est spécifique à ce dépôt, et rien de ça n'est dans
 son entraînement.
 
 ## Le corriger une seule fois
@@ -71,7 +70,7 @@ que je le relaie.
 
 Le fichier de conventions a un plafond. Tout ce qu'il contient se charge dans chaque
 session, et passé un certain point c'est beaucoup de contexte dépensé en règles que la
-plupart des tâches ne touchent jamais. La réponse a été de le découper. Les conventions
+plupart des tâches ne touchent jamais. On l'a découpé. Les conventions
 générales sont restées dans le fichier qui se charge toujours. Le reste est parti dans des
 skills, chacune limitée à un domaine : une pour le routing et le chargement de données de
 SvelteKit, une pour Vitest, une pour Playwright. Une skill ne se charge que quand la tâche
@@ -81,17 +80,17 @@ elles comptent.
 ## Travailler comme un développeur, pas comme un générateur de code
 
 Un agent qui se contente d'écrire du code est une façon plus rapide de taper. Le changement
-plus important a été de lui donner la forme du travail qu'un développeur fait vraiment.
+plus important a été de lui faire suivre les étapes d'un développeur.
 Explorer les options avant de s'engager sur une. Découper le changement en étapes et nommer
 les risques. Écrire le test en premier. Relire le résultat contre les standards du projet.
-Ce sont des commandes maintenant, pas des habitudes que j'espère que l'agent retient.
+Ce sont maintenant des commandes, et je n'ai plus à espérer que l'agent s'en souvienne.
 
 Une fois que chaque étape est sa propre instruction, les étapes peuvent tourner en
 parallèle. Le refactoring a cessé d'être un agent qui déroule une file pendant que je
 regarde, et est devenu plusieurs agents qui travaillent en même temps pendant que je les
 dirige : un sur la migration, un sur les tests, un sur la couverture end-to-end, relus et
-commités ensemble. L'ancien plafond était la fenêtre de contexte d'une seule conversation.
-La nouvelle limite est le nombre de sièges que tu peux diriger utilement sur le même dépôt.
+commités ensemble. Avant, la limite était la fenêtre de contexte d'une seule conversation.
+Maintenant, c'est le nombre d'agents que j'arrive à suivre en même temps sur le même dépôt.
 
 ## Ce que la structure ne règle pas
 
@@ -112,21 +111,17 @@ métier implicite qu'un modèle n'a aucun moyen de connaître. Et les tests réc
 l'explicite : une spec claire et un test écrit d'abord laissent bien moins de place à
 l'agent pour produire quelque chose de plausible et de faux.
 
-Cette dernière est la limite qui est sous toutes les autres. Un agent peut produire un
-travail qui a l'air fini et qui se lit avec assurance, et être sûr qu'il est réellement
-correct est la partie difficile. La génération a pris de l'avance sur la vérification.
-Tant que cet écart n'est pas comblé, la correction s'établit par une personne qui lit le
-travail, et rien de la structure ci-dessus ne lève ça. Elle rend l'agent plus rapide et
-plus régulier. Elle ne le rend pas juste tout seul.
+C'est la limite de fond. Un agent rend un travail qui a l'air fini et qui se lit avec
+assurance, et rien ne dit s'il est juste. Tant que cet écart existe, quelqu'un doit lire
+le travail, et la structure décrite plus haut n'y change rien. Elle rend l'agent plus
+rapide et plus régulier. Sa fiabilité n'a pas bougé.
 
 ## Ce que ça a donné
 
-Le refactoring est parti en production. Le signal le plus clair était la forme de l'effort
-tout du long. Les premiers fichiers demandaient plusieurs corrections chacun. Sur la
+Le refactoring est parti en production : 230 fichiers dans une seule merge request. Les
+premiers fichiers demandaient plusieurs corrections chacun. Sur la
 dernière ligne droite, ils n'en demandaient aucune, parce que chaque correction en chemin
-était devenue une règle que l'agent suivait déjà. Le travail s'est composé : l'agent est
-devenu meilleur sur ce dépôt à mesure qu'une plus grande partie du dépôt était convertie
-pour correspondre à ses propres règles.
+était devenue une règle que l'agent suivait déjà.
 
 L'estimation de départ était d'environ un mois. C'est sorti en quelques jours. Et le code
 qui en est sorti est le code qu'on voulait. Au lieu que chaque composant devine la forme
@@ -148,14 +143,14 @@ const params = searchParams(SearchPageCodec)
 
 ## Le compagnon, pas l'auteur
 
-Le mot qui revenait était compagnon. L'agent a changé ce à quoi le développeur passait sa
-journée, de taper chaque fichier vers décrire à quoi ressemblait la correction, attraper
-les manques, et piloter plusieurs agents à la fois.
+Le mot qui revenait était compagnon. Je ne passais plus mes journées à taper chaque fichier.
+Je décrivais la correction attendue, j'attrapais les manques, et je pilotais plusieurs
+agents à la fois.
 
 C'est l'une des deux façons de travailler avec ces outils, et la plus manuelle des deux.
 L'autre est la façon entièrement automatisée, un agent laissé tourner seul en CI, que j'ai
 racontée dans la [série Renovate](/fr/blog/renovate-automatiser-la-gestion-des-dependances).
-Celle-là parle du peu qu'une personne peut être dans la boucle. Celle-ci parle de tout ce
-qu'une personne doit encore y être. Les deux atterrissent au même endroit : une pipeline,
+La série cherche à sortir la personne de la boucle. Cet article montre tout ce qu'elle
+doit encore y faire. Les deux finissent au même endroit : une pipeline,
 ou un relecteur, qui décide si le travail est bon, parce que l'agent ne peut pas être celui
 qui se certifie lui-même.

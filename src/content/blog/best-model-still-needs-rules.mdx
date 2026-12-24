@@ -16,8 +16,8 @@ fixed by anyone but us. The typing was thin on top of that: every component that
 read a query parameter guessed at its shape, and the default values were
 copy-pasted from one file to the next.
 
-A refactor you cannot avoid is a fair way to test a coding agent. It is real work
-with a real bar. It has to compile, it has to pass review, and it has to ship. So
+A refactor you cannot avoid is a fair way to test a coding agent: it has to
+compile, it has to pass review, and it has to ship. So
 while the change had to happen, it was also a chance to see how far the current
 agents could take it, and where they stopped.
 
@@ -29,11 +29,10 @@ questions and to propose something we had not thought of.
 
 ## What a raw agent produces
 
-The four agents failed in two familiar ways. One kind over-built, rewriting
-methods that already existed in the codebase and reaching for a general solution
-where a local one was sitting right there. The other followed the documentation
-loosely and invented APIs that were never in it, confident about calls that did
-not exist.
+The four agents failed in two ways. Some over-built: they rewrote methods that
+already existed in the codebase and reached for a general solution where a local
+one was sitting right there. The others followed the documentation loosely and
+invented APIs that were never in it, confident about calls that did not exist.
 
 The strongest raw output came from Claude, running Opus. It stood out from the
 others, and it was still mediocre. The code was generic, written to no particular
@@ -41,8 +40,8 @@ codebase: it imported from barrel files we do not use, and it mixed Svelte 4 and
 Svelte 5 idioms in the same file. Left alone, even the best model available
 produced code we would not merge.
 
-The model was not the problem, and a better model would not have fixed it. What
-the agent lacked was everything specific to this codebase, and none of that is in
+A better model would not have known that we avoid barrel files, or that we target
+Svelte 5. What the agent lacked was everything specific to this codebase, and none of that is in
 its training.
 
 ## Correcting it once
@@ -79,17 +78,17 @@ there when they matter.
 ## Working like a developer, not a code generator
 
 An agent that only writes code is a faster way to type. The larger change was
-giving it the shape of the work a developer actually does. Explore the options
+making it follow the steps a developer follows. Explore the options
 before committing to one. Break the change into steps and name the risks. Write
 the test first. Review the result against the project's own standards. These are
-commands now, not habits I hope the agent remembers.
+commands now, and I no longer have to hope the agent remembers them.
 
 Once each step is its own instruction, the steps can run in parallel. The refactor
 stopped being one agent working through a queue while I watched, and became several
 agents working at once while I directed them: one on the migration, one on the
-tests, one on the end-to-end coverage, reviewed and committed together. The old
-ceiling was the context window of a single conversation. The new limit is how many
-seats you can usefully direct at the same codebase.
+tests, one on the end-to-end coverage, reviewed and committed together. The limit
+used to be the context window of a single conversation. Now it is how many agents
+I can keep track of at once on the same codebase.
 
 ## What the structure does not fix
 
@@ -109,20 +108,17 @@ business reason a model has no way to know. And testing rewards being explicit: 
 clear spec and a test written first give the agent far less room to produce
 something plausible and wrong.
 
-That last one is the limit under all the others. An agent can produce work that
-looks finished and reads as confident, and being sure it is actually correct is
-the hard part. Generation has run ahead of verification. Until that gap closes,
-correctness is established by a person reading the work, and none of the structure
-above removes that. It makes the agent faster and more consistent. It does not
-make it right on its own.
+That last one is the limit under all the others. An agent hands back work that
+looks finished and reads as confident, and nothing says whether it is correct.
+While that gap is open, somebody has to read the work, and the structure above
+does not change that. It makes the agent faster and more consistent. It leaves
+its reliability where it was.
 
 ## What it came to
 
-The refactor shipped. The clearest signal was the shape of the effort across it.
-The first files needed several corrections each. By the last stretch they needed
+The refactor shipped: 230 files in a single merge request. The first files needed several corrections each. By the last stretch they needed
 none, because every correction along the way had become a rule the agent already
-followed. The work compounded: the agent got better at this
-codebase as more of the codebase was converted to match its own rules.
+followed.
 
 The estimate going in was roughly a month. It came in at a few days. And the code
 that came out is the code we wanted. Instead of every component guessing at the
@@ -144,14 +140,14 @@ const params = searchParams(SearchPageCodec)
 
 ## The companion, not the author
 
-The word that kept fitting was companion. The agent changed what the developer
-spent the day doing, away from typing out each file and toward describing what
-correct looked like, catching the misses, and steering several agents at once.
+The word that kept fitting was companion. I stopped spending my days typing out
+each file. I described what correct looked like, caught the misses, and steered
+several agents at once.
 
 This is one of two ways to work with these tools, and the more hands-on of them.
 The other is the fully automated kind, an agent left to run on its own in CI,
 which I wrote about in the [Renovate series](/blog/two-years-of-renovate-part-one).
-That one is about how little a person can be in the loop. This one is about how
-much a person still has to be. Both land in the same place: a pipeline, or a
+The series tries to take the person out of the loop. This post shows how much the
+person still has to do in it. Both land in the same place: a pipeline, or a
 reviewer, that decides whether the work is good, because the agent cannot be the
 one to certify itself.
