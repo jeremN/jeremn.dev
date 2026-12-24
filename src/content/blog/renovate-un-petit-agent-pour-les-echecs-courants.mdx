@@ -12,11 +12,9 @@ translationKey: 'two-years-of-renovate-part-three'
 La partie deux était la première réduction : les mises à jour assez sûres pour merger sans
 surveillance. Cet article est la seconde, les échecs. Merger sans surveillance ne marche
 que tant que la pipeline est verte, et un bump de dépendance est l'un des moyens les plus
-fiables de la passer au rouge. Cette série a essayé d'être honnête sur les rouges aussi.
-Ce qui suit est un compte rendu de la façon dont ces merge requests échouent en pratique,
-du petit modèle qu'on a pointé sur ces échecs, et de la seule habitude qui rend son
-existence rentable : quand il ne peut pas réparer, il laisse un commentaire qui explique
-pourquoi.
+fiables de la passer au rouge. On a pointé un petit modèle sur ces échecs, et une seule
+habitude rend son existence rentable : quand il ne peut pas réparer, il laisse un
+commentaire qui explique pourquoi.
 
 ## Ce qui casse vraiment
 
@@ -44,13 +42,13 @@ type-check passe au rouge contre du code qui compilait hier.
 Un snapshot a bougé. Une dépendance change sa sortie d'un espace et un test de snapshot ne
 correspond plus.
 
-Aucune de ces pannes n'est intéressante. Les quatre mêmes formes couvrent l'essentiel de
+Aucune de ces pannes n'est intéressante. Les quatre mêmes cas couvrent l'essentiel de
 ce qu'une personne ouvrait la merge request pour traiter, et aucune ne demande de
 jugement. Chacune doit juste être repérée et associée à un correctif.
 
 ## Un petit modèle, volontairement
 
-L'agent est un job dans la pipeline de merge request qui ne se réveille que quand une
+L'agent est un job de la pipeline de merge request, ajouté fin mars, qui ne se réveille que quand une
 branche Renovate a une pipeline en échec. Il liste les jobs échoués, lit leurs logs, et
 descend un arbre de décision. Ensuite il pousse un correctif, ou il dit pourquoi il ne
 peut pas.
@@ -67,9 +65,9 @@ problèmes petits et mécaniques. Reconnaître un lockfile périmé et lancer un
 demande pas un modèle frontier, et un modèle frontier n'achèterait qu'un raisonnement que
 la tâche n'utilise jamais.
 
-La bonne question, c'est pourquoi un modèle, alors que les quatre formes sont énumérables
+La bonne question, c'est pourquoi un modèle, alors que les quatre cas sont énumérables
 et que leurs correctifs sont proches du déterministe. Un script shell pourrait matcher les
-codes d'erreur et lancer l'install. La réponse est la cinquième forme, celle qui n'est pas
+codes d'erreur et lancer l'install. La réponse est le cinquième cas, celui qui n'est pas
 sur la liste. Un script traite exactement ce que tu as énuméré et ne produit rien pour le
 reste, et sur des merge requests automatiques, « rien » ne se distingue pas d'un succès
 tant que personne ne remarque que la branche est rouge depuis une semaine. Le modèle est
@@ -102,18 +100,17 @@ code. L'allowlist refuse donc exactement ce mouvement.
 
 ## Quand il ne peut pas
 
-Quand l'échec n'est pas une des formes connues, ou que le seul correctif disponible tombe
+Quand l'échec n'est pas un des cas connus, ou que le seul correctif disponible tombe
 hors de l'allowlist, l'agent s'arrête et écrit un commentaire sur la merge request : ce
 qui a échoué, quels logs il a lus, et pourquoi il n'a pas pu réparer.
 
 Même quand il ne peut pas réparer la branche, ce commentaire donne un diagnostic de départ
 à la personne qui triera ensuite.
 
-Ça referme aussi quelque chose autour de quoi cette série tourne. La partie un avait une
-décision sur ce qui comptait comme cassant, et elle n'a laissé aucune trace. La partie deux
-avait la description la plus précise d'un bug logée dans un commentaire de CI, parce que le
-commit qui l'a corrigé avait un corps vide. Le dépôt n'arrête pas de perdre son propre
-raisonnement, et ici l'agent, au moment où il échoue, écrit le raisonnement.
+C'est le fil de la série. En partie un, personne n'a noté ce que « breaking » voulait dire.
+En partie deux, le meilleur diagnostic d'un bug dormait dans un commentaire de CI, parce
+que le commit qui l'a corrigé avait un corps vide. Ce dépôt perd ses raisons. Ici,
+quelqu'un les écrit, et c'est l'agent.
 
 ## Le label qu'il ne doit pas gaspiller
 
@@ -121,9 +118,9 @@ Un petit mécanisme décide si l'agent échoue proprement. Pour l'empêcher de r
 même merge request à chaque pipeline, une tentative terminée marque la merge request avec
 un label, et ce label éteint l'agent sur cette branche à partir de là.
 
-Ce qui rend le label cher. Dépense-le sur une non-tentative, un hoquet d'infrastructure, un
-timeout d'outil, un run mort avant d'avoir décidé quoi que ce soit, et tu as désactivé
-définitivement le seul job qui aurait réparé la branche à la pipeline suivante. Il ne
+Du coup, ce label coûte cher. Si l'agent le pose après un hoquet d'infrastructure, un
+timeout d'outil ou un run mort avant d'avoir rien décidé, il éteint pour de bon le seul
+job qui aurait réparé la branche à la pipeline suivante. Il ne
 marque donc la merge request que sur une issue définitive : un correctif poussé, ou un
 « je ne peux pas réparer ça » écrit. S'il n'a pas pu aller jusque-là, il sort sans avoir
 rien touché, et le run suivant a droit à une tentative propre. La règle tient en deux
@@ -133,8 +130,8 @@ lignes, et sans elle un seul run échoué désactiverait le réparateur pour de 
 
 Tout ce qui a commencé comme un agent n'est pas resté un agent. Le job qui labellise les
 merge requests par type, en lisant le préfixe de branche, le titre et les fichiers
-touchés, puis en appliquant les bons labels, était un agent. C'est un script simple
-aujourd'hui, avec ses règles dans une fonction testée, et il ne peut appliquer qu'un label
+touchés, puis en appliquant les bons labels, était un agent. Depuis juin, c'est un script
+simple, avec ses règles dans une fonction testée, et il ne peut appliquer qu'un label
 qui existe déjà sur le projet plutôt qu'en inventer un.
 
 Revenir à un script était le bon mouvement. Labelliser par préfixe de branche est une
@@ -148,12 +145,10 @@ réparer, est de la prose écrite.
 
 ## Le bilan
 
-Les échecs sur les merge requests de dépendances automatiques sont peu nombreux, et ils se
-répètent. Un petit modèle règle les échecs mécaniques pour pas cher. Ce qui lui donne sa
-place, en revanche, c'est l'échec qu'il ne peut pas réparer : au lieu de forcer un mauvais
-changement ou de laisser la branche rouge sans un mot, il écrit ce qu'il a trouvé. Un
-travail qui dépendait de quelqu'un se souvenant de vérifier une branche bloquée laisse
-maintenant une trace dans les deux cas.
+Les échecs des merge requests de dépendances sont peu nombreux et se répètent, et un petit
+modèle règle les mécaniques pour pas cher. Sa place, il la doit à l'échec qu'il ne peut
+pas réparer : il écrit ce qu'il a trouvé, et une branche bloquée laisse maintenant une
+trace dans les deux cas.
 
 C'était le petit bout du problème : les mises à jour qui avaient le droit d'ouvrir une
 merge request. [L'article suivant](/fr/blog/renovate-le-cout-d-un-agent-verrouille) parle

@@ -11,9 +11,8 @@ translationKey: 'two-years-of-renovate-part-three'
 
 Part two was the first narrowing: the updates safe enough to merge unwatched. This
 post is the second, the failures. Merging unwatched only works while the pipeline
-is green, and a dependency bump is one of the more reliable ways to turn it red. This series has tried to be honest about the red ones too.
-What follows is an account of how those merge requests fail in practice, the
-small model we pointed at the failures, and the one habit that makes it worth
+is green, and a dependency bump is one of the more reliable ways to turn it red.
+We pointed a small model at those failures, and one habit makes it worth
 running: when it cannot fix something, it leaves a comment explaining why.
 
 ## What actually breaks
@@ -42,14 +41,14 @@ type-check goes red against code that compiled yesterday.
 A snapshot moved. A dependency changes its output by a whitespace and a snapshot
 test stops matching.
 
-None of these is interesting. The same four shapes account for most of what a
+None of these is interesting. The same four cases account for most of what a
 person used to open the merge request to deal with, and none of them needs a
 judgement call. Each one just has to be spotted and matched to a fix.
 
 ## A small model, on purpose
 
-The agent is a job inside the merge request pipeline that only wakes when a
-Renovate branch has a failed pipeline. It lists the failed jobs, reads their logs,
+The agent is a job inside the merge request pipeline, added in late March, that
+only wakes when a Renovate branch has a failed pipeline. It lists the failed jobs, reads their logs,
 and works down a decision tree. Then it either pushes a fix or says why it cannot.
 
 ```yaml
@@ -64,9 +63,9 @@ small, mechanical problems. Recognising a stale lockfile and running an install
 does not need a frontier model, and a frontier model would only buy reasoning the
 task never uses.
 
-The fair question is why a model at all, when the four shapes are enumerable and
+The fair question is why a model at all, when the four cases are enumerable and
 their fixes are close to deterministic. A shell script could match the error codes
-and run the install. The answer is the fifth shape, the one not on the list. A
+and run the install. The answer is the fifth case, the one not on the list. A
 script handles exactly what you enumerated and produces nothing for anything else,
 and on automated merge requests "nothing" is indistinguishable from success until
 someone notices the branch has been red for a week. The model is there for the
@@ -98,18 +97,18 @@ refuses exactly that move.
 
 ## When it cannot
 
-When the failure is not one of the known shapes, or the only available fix falls
+When the failure is not one of the known cases, or the only available fix falls
 outside the allowlist, the agent stops and writes a comment on the merge request:
 what failed, which logs it read, and why it could not fix it.
 
 Even when it cannot fix the branch, that comment gives whoever triages it next a
 diagnosis to start from.
 
-It also closes something this series keeps circling. Part one had a decision about
-what counted as breaking that left no record. Part two had the sharpest description
-of a bug living in a CI comment because the commit that fixed it carried an empty
-body. The repository keeps losing its own reasoning, and here the agent, at the
-moment it fails, writes the reasoning down.
+This is the thread of the series. In part one, nobody wrote down what "breaking"
+meant. In part two, the sharpest description of a bug sat in a CI comment, because
+the commit that fixed it carried an empty body. This repository loses its own
+reasoning. Here somebody writes it down, and that somebody is the agent.
+
 
 ## The label it must not waste
 
@@ -118,10 +117,9 @@ re-attempting the same merge request on every pipeline, a completed attempt mark
 the merge request with a label, and that label switches the agent off for that
 branch from then on.
 
-Which makes the label expensive. Spend it on a non-attempt, an infrastructure
-hiccup, a tool timeout, a run that died before it decided anything, and you have
-permanently disabled the one job that would have fixed the branch on the next
-pipeline. So it marks the merge request only on a definitive outcome: a pushed fix,
+That makes the label expensive. If the agent sets it after an infrastructure
+hiccup, a tool timeout or a run that died before it decided anything, it switches
+off for good the one job that would have fixed the branch on the next pipeline. So it marks the merge request only on a definitive outcome: a pushed fix,
 or a written "I cannot fix this". If it could not get that far, it exits having
 touched nothing, and the next run gets a clean attempt. The rule is two lines, and
 without it a single failed run would disable the fixer for good.
@@ -130,7 +128,7 @@ without it a single failed run would disable the fixer for good.
 
 Not everything that started as an agent stayed one. The job that labels merge
 requests by type, reading the branch prefix, the title, and the files touched, then
-applying the right labels, used to be an agent. It is a plain script now, its rules
+applying the right labels, used to be an agent. Since June it is a plain script, its rules
 in a tested function, and it can only ever apply a label that already exists on the
 project rather than invent one.
 
@@ -144,11 +142,10 @@ output, on the branches it cannot fix, is written prose.
 
 ## The account
 
-The failures on automated dependency merge requests are few, and they repeat. A
-small model clears the mechanical ones cheaply. What earns it a place, though, is
-the failure it cannot fix: instead of forcing a bad change or leaving the branch
-red without a word, it writes down what it found. Work that used to depend on
-somebody remembering to check a stalled branch now leaves a record either way.
+The failures on dependency merge requests are few and they repeat, and a small
+model clears the mechanical ones cheaply. It earns its place on the failure it
+cannot fix: it writes down what it found, and a stalled branch now leaves a record
+either way.
 
 This was the small end of the problem: the updates that were allowed to open a
 merge request in the first place. [The next post](/blog/two-years-of-renovate-part-four)
