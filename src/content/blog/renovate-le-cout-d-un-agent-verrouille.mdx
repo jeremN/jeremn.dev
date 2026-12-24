@@ -96,7 +96,7 @@ job s'appuie.
 ## La même majeure, sans les verrous
 
 Il restait à essayer la même majeure difficile, contraintes levées. On en a donc lancé une
-en local avec Claude Code, qui pouvait là lire la documentation du package et lancer les
+en local avec Claude Code. Là, il pouvait lire la documentation du package et lancer les
 gates que le runner verrouillé ne peut pas lancer.
 
 Prends la majeure du générateur de code, un codegen GraphQL qui passe de la version six à
@@ -165,8 +165,8 @@ Tant qu'elle ne l'a pas approuvé, le job ne tourne pas.
 ## Celui qui est déjà autonome
 
 Un agent ouvre déjà des merge requests majeures à l'intérieur du réseau, et c'est celui
-qui est sous verrou. Assigne l'issue, et l'agent hébergé par la plateforme ouvre la merge
-request tout seul. Le problème reste le même : l'équipe ne peut pas le piloter. Son
+qui est sous verrou. Dès qu'on assigne l'issue, l'agent hébergé par la plateforme ouvre la
+merge request tout seul. Le problème reste le même : l'équipe ne peut pas le piloter. Son
 modèle, son prompt et ses skills appartiennent à la plateforme, pas au projet. Si on
 voulait un job Claude en CI, c'était pour une raison simple : mettre un agent à qui on
 peut vraiment donner des instructions au seul endroit où la publication est autorisée.
@@ -177,7 +177,7 @@ régler n'a pas le droit de publier.
 ## Le bilan
 
 Chaque mur de cet article est une contrainte que quelqu'un a choisi de poser : le runner
-verrouillé, le pare-feu, l'agent qui appartient à la plateforme. Change le modèle à
+verrouillé, le pare-feu, l'agent qui appartient à la plateforme. Si tu changes le modèle à
 n'importe lequel de ces endroits, rien ne bouge.
 
 Ce qui survit à tout ça, c'est la partie du design qui ne dépend pas du bon comportement

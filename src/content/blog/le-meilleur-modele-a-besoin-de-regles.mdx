@@ -1,6 +1,6 @@
 ---
 title: 'Le meilleur modèle a quand même besoin de règles'
-summary: "Un refactoring qu'on ne pouvait pas éviter est devenu un bon test des agents de code, parce qu'il devait vraiment partir en production. Le modèle le plus fort a produit du code médiocre tout seul. Ce qui l'a rendu utile, c'est la structure construite autour, une correction à la fois, et la limite que cette structure n'a jamais levée, c'est de savoir que le travail est correct."
+summary: "Un refactoring qu'on ne pouvait pas éviter a servi de banc d'essai pour les agents de code, parce qu'il devait vraiment partir en production. Seul, le modèle le plus fort a écrit du code médiocre. Ce qui l'a rendu utile, c'est la structure construite autour de lui, une correction à la fois. Elle n'a jamais réglé une chose : savoir si le travail est juste."
 description: 'Un refactoring des search params qui devait partir en production, utilisé pour tester les agents de code. Le meilleur modèle a écrit du code médiocre seul.'
 publishedAt: 2026-07-28
 tags: [Agents, Svelte, Refactoring]
@@ -31,9 +31,9 @@ proposer une piste à laquelle on n'avait pas pensé.
 
 Les quatre agents se sont plantés de deux façons. Certains en faisaient trop : ils
 réécrivaient des méthodes qui existaient déjà dans le dépôt, et partaient sur une solution
-générale alors qu'une solution locale était juste à côté. Les autres lisaient la
-documentation en diagonale et inventaient des API qui n'y figuraient pas, très sûrs d'eux
-sur des appels qui n'existaient pas.
+générale alors qu'une solution locale était juste à côté. Les autres suivaient la
+documentation de loin et inventaient des API qui n'y figuraient pas, très sûrs d'eux sur
+des appels qui n'existaient pas.
 
 La meilleure sortie brute venait de Claude, en Opus. Elle se détachait des autres, et elle
 restait médiocre. Le code était générique, écrit pour aucun dépôt en particulier : il
@@ -84,11 +84,12 @@ test d'abord. Relire le résultat avec les standards du projet. Tout ça, ce son
 des commandes, et je n'ai plus à espérer que l'agent y pense.
 
 Une fois que chaque étape a sa propre instruction, les étapes peuvent tourner en
-parallèle. Au début, un seul agent déroulait une file pendant que je regardais. À la fin,
-plusieurs agents travaillaient en même temps et je les dirigeais : un sur la migration, un
-sur les tests, un sur la couverture end-to-end, le tout relu et commité ensemble. Avant,
-la limite était la fenêtre de contexte d'une seule conversation. Maintenant, c'est le
-nombre d'agents que j'arrive à suivre en même temps sur le même dépôt.
+parallèle. Le refactoring a cessé d'être un agent qui déroule une file pendant que je
+regarde. Plusieurs agents travaillaient en même temps et je les dirigeais : un sur la
+migration, un sur les tests, un sur la couverture end-to-end, le tout relu et commité
+ensemble. Avant, la limite était la fenêtre de contexte d'une seule conversation.
+Maintenant, c'est le nombre d'agents que j'arrive à suivre en même temps sur le même
+dépôt.
 
 ## Ce que la structure ne règle pas
 
