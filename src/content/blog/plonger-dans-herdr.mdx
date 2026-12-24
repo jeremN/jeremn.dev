@@ -92,11 +92,13 @@ Un workspace est un projet : j'en prends un par dépôt, ou un par investigation
 Un tab est une vue de ce projet, et les miens s'appellent en général `agents`,
 `dev`, `tests`, `logs` et `review`. Un pane est un vrai terminal. Un agent, c'est
 un processus d'agent de code que Herdr a reconnu dans un pane, et c'est ce qui
-compte pour la suite : un lanceur de tests n'a pas d'état, un agent en a un.
+compte pour la suite : un lanceur de tests n'a pas d'état, un agent en a un. Herdr
+le reconnaît grâce à une intégration, et il en embarque dix-sept aujourd'hui, dont
+Claude Code, Codex, Cursor, opencode, Copilot et Grok.
 
 Je ne refais pas la doc ici. Elle couvre
 [les concepts](https://herdr.dev/tui/docs/concepts/),
-[l'installation](https://herdr.dev/docs/install/),
+[l'installation](https://herdr.dev/tui/docs/install/),
 [le démarrage](https://herdr.dev/tui/docs/quick-start/) et
 [les raccourcis](https://herdr.dev/tui/docs/configuration/#keybindings).
 
@@ -111,7 +113,7 @@ travail, le focus, et l'identité et les métadonnées de chaque agent. Le clien
 possède les pixels. Il dessine, il transmet tes entrées, et il annonce au serveur
 la taille de son terminal et son thème au moment de s'attacher.
 
-Détache-toi avec `ctrl+b q`. Le client se ferme et le serveur garde en vie les
+Détache-toi avec `ctrl+b q` (`ctrl+b` est le préfixe, comme dans tmux). Le client se ferme et le serveur garde en vie les
 panes, les agents, les lanceurs de tests et les serveurs de développement.
 Relance `herdr` et tu retombes sur les mêmes processus vivants.
 
