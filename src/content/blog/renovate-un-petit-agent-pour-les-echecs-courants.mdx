@@ -48,10 +48,10 @@ suffit de reconnaître la panne et de lui associer son correctif.
 
 ## Un petit modèle, volontairement
 
-L'agent est un job de la pipeline de merge request, ajouté fin mars. Il ne se réveille que
-si une branche Renovate a une pipeline en échec. Il liste les jobs échoués, lit leurs logs
-et descend un arbre de décision. Ensuite, soit il pousse un correctif, soit il dit
-pourquoi il ne peut pas.
+L'agent est un job de la pipeline de merge request. Il ne se réveille que si une branche
+Renovate a une pipeline en échec. Il liste les jobs échoués, lit leurs logs et descend un
+arbre de décision. Ensuite, soit il pousse un correctif, soit il dit pourquoi il ne peut
+pas.
 
 ```yaml
 renovate-fix:
@@ -128,7 +128,7 @@ définitivement.
 
 Tout ce qui a commencé comme un agent n'est pas resté un agent. Le job qui labellise les
 merge requests par type en était un : il lit le préfixe de branche, le titre et les
-fichiers touchés, puis applique les bons labels. Depuis juin, c'est un script simple, avec
+fichiers touchés, puis applique les bons labels. C'est maintenant un script simple, avec
 ses règles dans une fonction testée. Il ne peut appliquer qu'un label qui existe déjà sur
 le projet, il ne peut pas en inventer.
 

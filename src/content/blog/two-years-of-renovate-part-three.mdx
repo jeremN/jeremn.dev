@@ -47,8 +47,8 @@ judgement call. Each one just has to be spotted and matched to a fix.
 
 ## A small model, on purpose
 
-The agent is a job inside the merge request pipeline, added in late March, that
-only wakes when a Renovate branch has a failed pipeline. It lists the failed jobs, reads their logs,
+The agent is a job inside the merge request pipeline that only wakes when a
+Renovate branch has a failed pipeline. It lists the failed jobs, reads their logs,
 and works down a decision tree. Then it either pushes a fix or says why it cannot.
 
 ```yaml
@@ -128,7 +128,7 @@ without it a single failed run would disable the fixer for good.
 
 Not everything that started as an agent stayed one. The job that labels merge
 requests by type, reading the branch prefix, the title, and the files touched, then
-applying the right labels, used to be an agent. Since June it is a plain script, its rules
+applying the right labels, used to be an agent. It is a plain script now, its rules
 in a tested function, and it can only ever apply a label that already exists on the
 project rather than invent one.
 
