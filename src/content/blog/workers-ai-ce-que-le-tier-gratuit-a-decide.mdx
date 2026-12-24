@@ -19,8 +19,8 @@ et le scorer en traitait six par jour. Une shortlist de cinq sur six ressemble
 exactement à une shortlist de cinq sur six cents. J'ai lu cet e-mail pendant des
 jours avant d'aller voir.
 
-Toutes les introductions à Workers AI s'arrêtent au même endroit, et c'est un
-endroit honnête : on ajoute un binding `ai`, on appelle `env.AI.run()` avec un
+Toutes les introductions à Workers AI s'arrêtent au même endroit, et elles ont
+raison : on ajoute un binding `ai`, on appelle `env.AI.run()` avec un
 nom de modèle et un prompt, et du texte revient. C'est vraiment aussi simple que
 ça. Les deux points ci-dessous sont ce qui est arrivé ensuite, et les deux ont
 échoué en silence. C'est la partie que je n'avais pas prévue.
@@ -30,9 +30,9 @@ nom de modèle et un prompt, et du texte revient. C'est vraiment aussi simple qu
 Je voulais faire tourner des modèles ouverts sans les faire tourner sur mon
 portable. Llama et Gemma sont le genre de choses qu'on est censé télécharger et
 servir soi-même, et ma machine n'en a pas les moyens. Workers AI pose ces
-modèles sur les GPU de Cloudflare, derrière un binding dans votre propre Worker.
+modèles sur les GPU de Cloudflare, derrière un binding dans ton propre Worker.
 Pas de clé à garder, pas de second fournisseur, pas de serveur, et le tier
-gratuit vous donne 10 000 Neurones par jour.
+gratuit te donne 10 000 Neurones par jour.
 
 Cette dernière partie est toute la raison d'être du projet. Je n'allais pas
 payer pour satisfaire une curiosité. Tout le reste découle de cette seule
@@ -90,15 +90,15 @@ Voilà l'hypothèse sur laquelle je me trompais. J'avais lu la forme de la répo
 comme une propriété de Workers AI, parce qu'elle arrive par un seul binding avec
 une seule signature. C'est une propriété du modèle. Le binding est une porte
 unique ouverte sur plusieurs familles de modèles, et il n'aplatit pas ce qu'elles
-vous rendent. Choisir un identifiant de modèle n'est pas seulement une décision
-de qualité et de prix. Ça change votre contrat de réponse, et rien dans les
-types ne vous le dira.
+te rendent. Choisir un identifiant de modèle n'est pas seulement une décision
+de qualité et de prix. Ça change ton contrat de réponse, et rien dans les
+types ne te le dira.
 
 Cette semaine-là, je suis passé par trois modèles : Llama 3.1 8B, puis Llama 3.3
 70B, puis Gemma 4. Le dernier changement ne tenait pas qu'à la qualité. Un appel
 de scoring coûte entre 10 et 65 Neurones environ selon le modèle qui répond,
-donc sur une allocation quotidienne fixe, le modèle que vous choisissez décide
-aussi du nombre d'annonces que vous lirez. Chaque changement réglait ce pour
+donc sur une allocation quotidienne fixe, le modèle que tu choisis décide
+aussi du nombre d'annonces que tu liras. Chaque changement réglait ce pour
 quoi je l'avais fait et cassait autre chose. L'un d'eux s'est mis à me
 régurgiter l'annonce au lieu de la juger, ce qui a demandé de réécrire le prompt
 pour séparer « est-ce que c'est réel » de « est-ce que ça me va ». Changer de
@@ -114,7 +114,7 @@ jour offerts, remis à zéro à 00:00 UTC, et la
 donne le reste.
 
 Pour un projet perso, ce chiffre n'est pas une note de bas de page. C'est la
-conception. Il décide du nombre d'annonces que vous regarderez avant demain.
+conception. Il décide du nombre d'annonces que tu regarderas avant demain.
 
 Le tick de score demandait donc ce qu'il restait de la journée avant de faire
 quoi que ce soit. Il additionnait les neurones enregistrés depuis minuit UTC,
@@ -142,7 +142,7 @@ mauvais nombre alimentait une division. `floor(10000 / 1500)` fait 6.
 Six annonces par jour, sur des centaines, et chaque run finissait au vert. Voilà
 ce qu'il y avait derrière le digest qui avait l'air normal.
 
-J'ai corrigé ça dans le même commit que le passage à Gemma, ce qui vous dit que
+J'ai corrigé ça dans le même commit que le passage à Gemma, ce qui te dit que
 je ne l'ai trouvé que parce que j'étais déjà dedans pour une autre raison. Le
 commentaire que j'ai laissé sur la constante reste la chose la plus claire que
 j'aie écrite cette semaine-là :
@@ -152,11 +152,11 @@ j'aie écrite cette semaine-là :
 
 Une constante fausse dans un calcul de budget ne lève rien. Pas d'erreur, pas de
 retry, pas d'avertissement. Le système annonce un succès en ne faisant presque
-rien de ce pour quoi vous l'avez construit, et le seul symptôme, c'est que la
+rien de ce pour quoi tu l'as construit, et le seul symptôme, c'est que la
 sortie paraît un peu maigre, ce qui est une impression et pas une alerte. Si un
-nombre contrôle votre débit, confrontez-le à la vraie grille tarifaire le jour où
-vous l'écrivez. Et lisez `usage.neurons` sur la réponse pour le stocker, comme ça
-votre estimation ne remplace jamais que le coût d'un modèle qui ne remonte rien.
+nombre contrôle ton débit, confronte-le à la vraie grille tarifaire le jour où
+tu l'écris. Et lis `usage.neurons` sur la réponse pour le stocker, comme ça
+ton estimation ne remplace jamais que le coût d'un modèle qui ne remonte rien.
 
 La même arithmétique décide de ce que coûte un retry. Les modèles renvoient
 parfois des tool calls malformés, donc le mien réessayait une fois avec un prompt
@@ -183,8 +183,8 @@ l'inférence non plus, et un scanner que je refusais de financer était un scann
 dont le plafond serait là où le tier gratuit le posait. Le scoring, le digest et
 le schéma sont partis ensemble, et le Worker sert maintenant une page statique.
 
-C'est la forme honnête de toute l'histoire. La fin bien rangée, ce serait que
-l'IA s'est révélée la partie fragile. Elle ne l'était pas. Les appels de modèle
+La morale facile, ce serait que l'IA
+s'est révélée la partie fragile. Elle ne l'était pas. Les appels de modèle
 étaient le composant le moins cher et le plus prévisible du système, une fois que
 j'ai arrêté de lui mentir sur ce qu'ils coûtaient. Tout ce qui a contraint ce
 projet, et ce qui a fini par l'arrêter, vient de la même décision prise au
@@ -193,8 +193,8 @@ premier jour : que ça devait tourner sur rien.
 ## Ce que je garderais
 
 Un filtre déterministe devant le modèle. De la correspondance de chaînes sur les
-compétences et quelques mots éliminatoires, ça ne coûte rien et ça ne vous
-facture jamais, donc l'appel payant ne part que sur une annonce qui a déjà
+compétences et quelques mots éliminatoires, ça ne coûte rien,
+donc l'appel payant ne part que sur une annonce qui a déjà
 survécu à un test gratuit.
 
 Le budget comme une valeur que le code lit, pas une hypothèse que l'auteur a en
@@ -203,4 +203,4 @@ avoir dépensé.
 
 Et un parser qui accepte les deux enveloppes dès le premier commit, avec la
 réponse brute gardée en cas d'échec. Le tutoriel dit la vérité sur la facilité du
-premier appel. Ce n'est simplement pas l'appel qui vous réveillera la nuit.
+premier appel. Sauf que ce n'est pas cet appel-là qui te réveillera la nuit.

@@ -13,9 +13,7 @@ Deux applications, un schéma GraphQL entre les deux, et rien qui vérifie qu'el
 toujours d'accord dessus. La suite end to end attrape un désaccord à un moment, et elle
 veut toute la stack démarrée pour le faire.
 
-Le contract testing est l'étage intermédiaire. Cet article couvre ce qu'est Pact, la forme
-que prend la suite en local et dans la pipeline, et quelle partie du travail s'est avérée
-valoir le coup d'être confiée à un agent.
+Le contract testing est l'étage intermédiaire.
 
 ## Ce qu'est Pact
 
@@ -88,7 +86,7 @@ enveloppé dans un matcher.
 `string('Hotel Name')` n'affirme pas que le nom est Hotel Name. Il affirme que le champ est
 présent et contient une chaîne, et le littéral est la valeur que le mock renvoie pendant
 que le test consumer tourne. `eachLike` dit que le tableau contient au moins un élément de
-cette forme. `integer`, `decimal` et `regex` font la chose évidente.
+cette forme. `integer`, `decimal` et `regex` font ce que leur nom indique.
 
 C'est pour ça que la suite ne passe pas au rouge chaque fois que quelqu'un renomme un
 enregistrement dans les données source.
@@ -161,7 +159,7 @@ tournent en parallèle, parce que Pact ne peut pas savoir quand le fichier peut 
 sans risque. Le commentaire de notre config enregistre l'autre direction, des interactions
 qui disparaissent plutôt qu'elles ne doublent.
 
-La direction compte moins que la forme de la panne. La suite passe dans les deux cas. Les
+La direction compte moins que la façon dont ça casse. La suite passe dans les deux cas. Les
 interactions de chaque fichier ont été vérifiées contre un mock et sont passées, donc le
 run est vert, et le fichier laissé sur le disque n'est pas le fichier que le run a vérifié.
 Le job provider vérifie ensuite ce que ce fichier contient. Un check qui couvre
@@ -237,7 +235,7 @@ second service à partir du pattern du premier, et il l'a bien fait. La partie q
 plutôt que la documentation de l'API. Le nôtre se ramifie sur un statut non 200, donc il y
 a un cas 401. Il se ramifie sur un check de tableau et une longueur, donc il y a un cas de
 résultat vide. Un agent qui n'a pas lu l'appelant écrit le chemin nominal et s'arrête, et
-le chemin nominal est le cas qui marchait déjà. C'est la même forme que [Le meilleur modèle
+le chemin nominal est le cas qui marchait déjà. C'est le même constat que dans [Le meilleur modèle
 a quand même besoin de règles](/fr/blog/le-meilleur-modele-a-besoin-de-regles) : le modèle
 fait le travail, et le contexte qui dit quel travail vaut le coup doit venir de toi.
 

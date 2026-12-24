@@ -13,9 +13,7 @@ Two applications, one GraphQL schema between them, and nothing checking that the
 two still agree about it. The end to end suite catches a disagreement
 eventually, and it wants the whole stack running to do that.
 
-Contract testing is the tier in between. This post covers what Pact is, how the
-suite is shaped locally and in the pipeline, and which part of the work turned
-out to be worth handing to an agent.
+Contract testing is the tier in between.
 
 ## What Pact is
 
@@ -88,8 +86,8 @@ is wrapped in a matcher.
 `string('Hotel Name')` does not assert that the name is Hotel Name. It asserts
 that the field is present and holds a string, and the literal is the value the
 mock serves back while the consumer test runs. `eachLike` says the array holds
-at least one element of that shape. `integer`, `decimal` and `regex` do the
-obvious thing.
+at least one element of that shape. `integer`, `decimal` and `regex` do what
+their names say.
 
 This is why the suite does not turn red every time somebody renames a record in
 the source data.
@@ -163,7 +161,7 @@ down to tests running in parallel, because Pact cannot tell when the file is
 safe to clear. The comment in our config records the other direction,
 interactions going missing rather than doubling.
 
-The direction matters less than the shape of the failure. The suite passes
+The direction matters less than how it fails. The suite passes
 either way. Every file's interactions were checked against a mock and passed, so
 the run is green, and the file left on disk is not the file the run verified.
 The provider job then checks whatever that file happens to contain. A check that
@@ -243,7 +241,7 @@ reading the calling code rather than the API documentation. Ours branches on a
 non 200 status, so there is a 401 case. It branches on an array check and a
 length, so there is an empty result case. An agent that has not read the caller
 writes the happy path and stops, and the happy path is the case that already
-worked. It is the same shape as [The best model still needs
+worked. It is the same finding as in [The best model still needs
 rules](/blog/best-model-still-needs-rules): the model does the work, and the
 context that says which work is worth doing has to come from you.
 

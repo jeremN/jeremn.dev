@@ -25,7 +25,7 @@ it('detects adults', () => {
 That is full coverage on `isAdult`. The line ran. Nothing was checked. Change the
 `>=` to `>`, or to `<=`, and the test passes both times.
 
-This is not a contrived example. It is the shape you get when a model is asked to
+The example is not contrived. It is what you get when a model is asked to
 add tests to a file and has no way to know what the file is for.
 
 An agent is eager to reach green. That is not a flaw in any particular model, it
@@ -108,7 +108,7 @@ Stryker then mutates a construct that does not exist in your file and reports a
 score for it. No error, no warning, a number that describes code you never wrote.
 That is patched locally, and the upstream fix covers only half of it.
 
-The cache had the same shape of problem. Caching the report directory between
+The cache had the same problem. Caching the report directory between
 pipelines looks obviously right, and it means that when Stryker crashes the
 previous run's report is still sitting on disk, ready to be posted as though it
 described the current change. Only the incremental analysis file is cached now,

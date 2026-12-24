@@ -111,7 +111,7 @@ La config arrivée le premier jour est presque entièrement faite de refus :
 
 C'est abrégé. Le vrai fichier portait aussi des labels, un titre de MR personnalisé, et
 `osvVulnerabilityAlerts`, présent dès le premier jour et important en partie deux. Mais
-c'est la forme qui compte. Automerge coupé. Majeures coupées entièrement. Un planning
+l'essentiel est là. Automerge coupé. Majeures coupées entièrement. Un planning
 hebdomadaire pour qu'il ne puisse pas parler plus d'une fois tous les sept jours. Six
 jours plus tard, un commit a ajouté `baseBranches` pointé sur une branche jetable, pour
 que pendant quinze jours le bot puisse ouvrir toutes les merge requests qu'il voulait
@@ -171,7 +171,7 @@ renovate-changeset:
 
 C'est un petit job et toute l'automatisation repose dessus. C'est le premier endroit où le
 travail cesse d'être de la configuration Renovate et devient une description de ton propre
-dépôt. C'est la forme de tout ce qui suit : le bot gère npm, et les parties de ton projet
+dépôt. Tout ce qui suit se passe pareil : le bot gère npm, et les parties de ton projet
 qui ne sont pas npm, c'est à toi de les lui apprendre.
 
 ## La paire Playwright
@@ -207,7 +207,7 @@ plus tard, quelqu'un en a trouvé un deuxième qui avait dérivé. Le troisième
 encore plus tard. Personne ne s'est jamais assis pour énumérer où le tag d'image
 apparaissait, parce qu'on ne peut pas grep un problème qu'on n'a pas encore eu.
 
-C'est la forme honnête de ce travail. Tu ne configures pas un bot une fois. Tu remarques
+Ce travail se fait comme ça. Tu ne configures pas un bot une fois. Tu remarques
 une chose qui a dérivé à la fois, et chaque fois tu écris quelque chose sur ton dépôt qui
 n'existait jusque-là que dans la tête de quelqu'un.
 
@@ -215,8 +215,7 @@ n'existait jusque-là que dans la tête de quelqu'un.
 
 Rien dans cet article ne parle vraiment de versions de dépendances. Il parle de ce que
 Renovate ne pouvait pas savoir : que nos releases ont besoin d'un fichier qu'il n'écrit
-pas, qu'une chaîne de version dans un fichier YAML est secrètement un package npm, que
-Storybook a une CLI, qu'un groupe doit être bruyant et un autre silencieux.
+pas, et qu'une chaîne de version dans un fichier YAML est secrètement un package npm.
 
 Le gain n'est pas que les mises à jour sont devenues plus rapides. C'est qu'une catégorie
 de choses a cessé d'avoir besoin d'être retenue. Personne ne suit depuis combien de temps
@@ -225,12 +224,11 @@ de choses a cessé d'avoir besoin d'être retenue. Personne ne suit depuis combi
 jour arrivent une par une, déjà séparées, déjà testées par la pipeline, avec un changelog
 joint.
 
-L'espace mental qui contenait *il faudrait mettre à jour bientôt* est tout simplement
-libre, et le fichier de config est l'endroit où vit désormais toute la connaissance qui
-occupait cet espace. Ça en fait la documentation la plus honnête du projet.
+Plus personne n'a à garder en tête *il faudrait mettre à jour bientôt*. Ce qu'on savait de
+tête est maintenant écrit dans le fichier de config.
 
 Rien de tout ça n'est l'état final. Ce qui est décrit ici, c'est un bot qui ouvre des
-merge requests correctes et attend une personne sur chacune, ce qui est loin d'être utile.
+merge requests correctes et attend une personne sur chacune, ce qui ne rapporte pas encore grand-chose.
 [L'article suivant](/fr/blog/renovate-affiner-l-automatisation) parle de l'affinage : le
 grouping pour que la sortie reste lisible, les contrôles supply chain qui décident ce
 qu'il a le droit de proposer, le passage de notre job planifié à un service managé, et
