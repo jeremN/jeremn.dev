@@ -50,7 +50,8 @@ It ships as one Rust binary under Apache 2.0. There is no account, no dashboard
 and no hosted service. The code runs where I start it.
 
 Herdr is not the right tool for everyone. It gets interesting when you want
-persistence, real terminals, agent awareness and automation at the same time.
+persistence, real terminals, automation and a tool that knows what the agents
+are doing, all at once.
 
 ## Herdr next to tmux, Ghostty and cmux
 
@@ -58,14 +59,15 @@ The four tools sit at different layers, and three of them can run at once on my
 machine.
 
 Ghostty is a terminal emulator. It draws the terminal and it draws it fast. Its
-tabs and splits belong to the window. On macOS it can restore the shape of your
-windows after a quit, but it restores empty shells: there is no background
+tabs and splits belong to the window. On macOS it can restore your window
+layout after a quit, but it restores empty shells: there is no background
 daemon, so the processes are gone. Herdr runs inside Ghostty.
 
 tmux is the reference for the layer Herdr borrows from. A background server owns
 the panes, the client attaches and detaches, and the processes survive a dropped
 SSH connection. What tmux does not have is any notion of what runs inside a
-pane. Every pane is opaque. You get persistence without awareness.
+pane. Every pane is opaque: tmux keeps the processes alive and does not know
+what they do.
 
 cmux is the closest neighbour. It is a native macOS terminal built on libghostty
 and aimed at coding agents, with vertical tabs, notifications and an embedded
@@ -79,71 +81,19 @@ Pick Ghostty or cmux for the window. Pick tmux when you want persistence and
 nothing else. Pick Herdr when the panes contain agents and you want the tool to
 know it.
 
-## The five concepts
+## The vocabulary, in one paragraph
 
-### A workspace is a project
+A workspace is a project: I use one per repository, or one per focused
+investigation. A tab is a view of that project, and mine are usually called
+`agents`, `dev`, `tests`, `logs` and `review`. A pane is a real terminal. An
+agent is a coding agent process that Herdr recognized inside a pane, and that is
+the part that matters below: a test runner has no state, an agent does.
 
-A workspace is the top-level container. I use one per repository, or one per
-focused investigation.
-
-My personal website is one workspace. A prototype app is another. Switching
-workspaces swaps the whole project context, instead of mixing unrelated
-terminals into one long tab bar.
-
-A workspace owns its tabs and panes, and it rolls up the state of the agents
-inside it. When an agent in a background workspace needs a decision, the sidebar
-shows that workspace as blocked.
-
-### A tab is one view of the project
-
-A tab is a layout inside a workspace. Mine are usually called `agents`, `dev`,
-`tests`, `logs` and `review`.
-
-Each tab holds one pane or a split layout. Tabs keep related terminals together
-without putting all of them on screen at once.
-
-### A pane is a real terminal
-
-A pane runs a shell, an agent, a development server, a test watcher, an SSH
-connection, or any other terminal program.
-
-Herdr renders the real terminal screen of the program and sends input back to
-it. Full-screen terminal interfaces keep working, because Herdr does not convert
-their output into chat messages.
-
-Panes survive when the client detaches, because the background Herdr server owns
-them.
-
-### An agent is a recognized process inside a pane
-
-A pane always exists as a terminal. An agent exists once Herdr recognizes a
-coding-agent process inside that pane.
-
-The distinction carries real weight. A test runner lives at the pane layer.
-Codex lives at both the pane layer and the agent layer. Herdr sends raw input to
-either one, but only the agent layer understands lifecycle states such as
-working and blocked.
-
-Herdr ships integrations for seventeen agents today, including Claude Code,
-Codex, Cursor, opencode, Copilot and Grok. `herdr integration` prints the list
-your binary supports.
-
-### A session is a persistent server namespace
-
-The plain `herdr` command starts or attaches the default session. Most people
-need one session and several workspaces.
-
-Named sessions are for completely separate runtime state:
-
-```bash
-herdr session attach work
-herdr session attach experiments
-```
-
-Each named session owns its workspaces, tabs, panes, processes and socket.
-
-Start with workspaces. Add a named session only when you need a hard wall
-between two groups of work.
+I am not going to redo the docs here. They cover
+[the concepts](https://herdr.dev/tui/docs/concepts/),
+[the install](https://herdr.dev/docs/install/),
+[the quick start](https://herdr.dev/tui/docs/quick-start/) and
+[the keybindings](https://herdr.dev/tui/docs/configuration/#keybindings).
 
 ## Client and server
 
@@ -173,66 +123,7 @@ The same socket that feeds the UI also backs the CLI. That is the reason an agen
 can restructure the session: the sidebar and the script talk to one server
 through one API.
 
-## Usage
-
-### Install and update
-
-The installer covers macOS, Linux and Windows:
-
-```bash
-curl -fsSL https://herdr.dev/install.sh | sh
-```
-
-Homebrew, mise and Nix work too. I use Homebrew:
-
-```bash
-brew install herdr
-```
-
-For an installer-managed install, update with `herdr update`. For Homebrew, mise
-or Nix, update through the package manager instead. `herdr channel set preview`
-switches to preview builds, and `herdr channel set stable` goes back.
-
-The full matrix is in [the install docs](https://herdr.dev/docs/install/).
-
-### First steps
-
-You can drive Herdr with the mouse from the first minute. Click a pane to focus
-it. Right-click to split it or to create a tab. Drag the border between two panes
-to resize them. Click a workspace or an agent in the sidebar to jump to it.
-
-Herdr also has a tmux-style prefix key. The default prefix is `ctrl+b`. Press the
-prefix, release it, then press the action key.
-
-| Action | Key |
-| --- | --- |
-| Split right | `ctrl+b`, then `v` |
-| Split down | `ctrl+b`, then `-` |
-| New tab | `ctrl+b`, then `c` |
-| Next tab | `ctrl+b`, then `n` |
-| Previous tab | `ctrl+b`, then `p` |
-| Workspace picker | `ctrl+b`, then `w` |
-| Zoom the focused pane | `ctrl+b`, then `z` |
-| Toggle the sidebar | `ctrl+b`, then `b` |
-| Detach | `ctrl+b`, then `q` |
-| Show the active bindings | `ctrl+b`, then `?` |
-
-The prefix stops Herdr from stealing normal keystrokes from the shell, the editor
-or the agent.
-
-Start an agent the usual way inside a pane:
-
-```bash
-claude
-```
-
-Herdr detects the foreground process. The agent appears in the sidebar and its
-state follows the work.
-
-Detach with `ctrl+b q`, then reattach with `herdr`. You return to the same live
-processes.
-
-### Agent state
+## The five agent states
 
 The sidebar changed how I work. Herdr tracks five states.
 
@@ -261,20 +152,20 @@ looked. Focusing the tab, or targeting the pane with a focus command, marks it
 seen. Reading the pane from the CLI does not, which is what lets a script watch
 an agent without stealing the notification you still need.
 
-`unknown` is not a synonym for finished. It means Herdr found an agent and
-declined to guess. Treat it as a prompt to look, not as a completion signal.
+`unknown` does not mean finished. Herdr found an agent and declined to guess, so
+go and look.
 
 States roll up. A blocked agent makes its pane, its tab and its workspace look
 blocked. One glance at the sidebar tells me whether anything wants me, and I open
 no tabs to find out.
 
-State is also a synchronization primitive, not only a colour:
+State also works as a synchronization primitive:
 
 ```bash
 herdr agent wait reviewer --until blocked --timeout 120000
 ```
 
-### Let an agent build the workspace
+## Let an agent build the workspace
 
 You can let an agent lay out the terminal itself. Open a workspace, start an
 agent, and tell it to read `herdr --skill` before it splits anything. The command
@@ -294,7 +185,7 @@ Herdr injects `HERDR_ENV`, `HERDR_WORKSPACE_ID`, `HERDR_TAB_ID` and
 before it touches anything. `--no-focus` keeps my cursor where I left it while
 the work happens beside me.
 
-### The CLI, the API and plugins
+## The CLI, the API and plugins
 
 A local socket API backs the CLI. It creates and inspects layout, reads panes,
 sends input, controls agents, subscribes to events and waits for state changes.
@@ -315,19 +206,12 @@ One warning before you install anything. A plugin runs local commands with your
 permissions. Read it before you trust it, the same as any other executable you
 download.
 
-## Where it shines and where it does not
+## Who it is for, and what it does not fix
 
-Herdr is compelling when the work already lives in terminals. It fits when:
-
-- you run more than one coding agent
-- you switch between several repositories
-- you want real terminal interfaces instead of summarized transcripts
-- development servers and tests need to live next to the agents
-- you work over SSH
-- you want processes to survive a disconnect
-- you want one agent or one script to coordinate another
-- you use several agent products and want one view over them
-- you are ready to automate
+Herdr earns its place when the work already lives in terminals. Four things
+mattered for me: several agents at once, processes that survive a disconnect,
+SSH access from my phone, and one agent that coordinates the others. If you run
+one agent, tmux is enough.
 
 It does not solve every multi-agent problem:
 
@@ -339,18 +223,14 @@ It does not solve every multi-agent problem:
   yours to write.
 - It does not replace an agent platform. There is no hosted queue, no run history
   and no team view.
-- More agents still means more coordination. Herdr makes the load visible. It
-  does not make it smaller.
+- More agents still means more coordination. Herdr makes the load visible
+  without making it smaller.
 
 ## Why I like it
 
 Herdr does not replace the tools I already use. Claude Code stays Claude Code,
 Ghostty stays Ghostty, and tests, SSH and git stay ordinary processes. Herdr adds
 the layer that was missing between them.
-
-It gives terminals a structure and agents a visible state. It lets me work by
-mouse or by keyboard, and it exposes a CLI that an agent can use as well as I
-can.
 
 What I actually do with it: I drive the work from one agent that spawns tabs and
 panes, dispatches other agents to code, review and run QA, and reports the final
