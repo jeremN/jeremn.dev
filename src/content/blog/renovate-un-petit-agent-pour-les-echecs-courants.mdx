@@ -9,22 +9,22 @@ lang: 'fr'
 translationKey: 'two-years-of-renovate-part-three'
 ---
 
-La partie deux était la première réduction : les mises à jour assez sûres pour merger sans
-surveillance. Cet article est la seconde, les échecs. Merger sans surveillance ne marche
-que tant que la pipeline est verte, et un bump de dépendance est l'un des moyens les plus
-fiables de la passer au rouge. On a pointé un petit modèle sur ces échecs, et une seule
-habitude rend son existence rentable : quand il ne peut pas réparer, il laisse un
-commentaire qui explique pourquoi.
+La partie deux était le premier tri : les mises à jour assez sûres pour être mergées sans
+que personne regarde. Voici le second, les échecs. Merger sans surveillance ne marche que
+tant que la pipeline est verte, et un bump de dépendance est un des moyens les plus sûrs
+de la faire passer au rouge. On a mis un petit modèle sur ces échecs, et une seule
+habitude justifie de le faire tourner : quand il ne peut pas réparer, il laisse un
+commentaire qui dit pourquoi.
 
 ## Ce qui casse vraiment
 
-Une merge request de dépendance échoue d'une courte liste de façons, et la liste ne change
+Une merge request de dépendance échoue d'un petit nombre de façons, et la liste ne bouge
 presque pas d'une semaine à l'autre.
 
-Le lockfile dérive. Renovate met à jour le manifeste et régénère le lockfile dans une
-étape séparée, et cette seconde étape peut échouer toute seule. Quand ça arrive, tu
-obtiens un `package.json` bumpé contre un lock périmé, et chaque job en aval meurt sur une
-install frozen. Les erreurs disent exactement ça :
+Le lockfile dérive. Renovate met à jour le manifeste, puis régénère le lockfile dans une
+étape séparée, et cette seconde étape peut échouer toute seule. On se retrouve avec un
+`package.json` bumpé face à un lock périmé, et tous les jobs suivants meurent sur une
+install frozen. Les erreurs le disent telles quelles :
 
 ```
 ERR_PNPM_OUTDATED_LOCKFILE
@@ -32,26 +32,26 @@ ERR_PNPM_LOCKFILE_CONFIG_MISMATCH
 ```
 
 Le package est trop récent. Le cooldown supply chain de la partie deux refuse une version
-qui n'a pas vieilli le nombre de jours requis, et l'install s'arrête avec
-`ERR_PNPM_NO_MATURE_MATCHING_VERSION` ou une erreur de trust policy. Rien n'est cassé ici.
-Le contrôle fonctionne, et le package doit vieillir.
+qui n'a pas encore le nombre de jours requis, et l'install s'arrête sur
+`ERR_PNPM_NO_MATURE_MATCHING_VERSION` ou sur une erreur de trust policy. Rien n'est cassé.
+Le contrôle fait son travail, et le package doit vieillir.
 
 Les types ont bougé. Un bump mineur resserre une signature ou renomme un export, et le
-type-check passe au rouge contre du code qui compilait hier.
+type-check passe au rouge sur du code qui compilait la veille.
 
-Un snapshot a bougé. Une dépendance change sa sortie d'un espace et un test de snapshot ne
-correspond plus.
+Un snapshot a bougé. Une dépendance change un espace dans sa sortie et un test de snapshot
+ne correspond plus.
 
-Aucune de ces pannes n'est intéressante. Les quatre mêmes cas couvrent l'essentiel de
-ce qu'une personne ouvrait la merge request pour traiter, et aucune ne demande de
-jugement. Chacune doit juste être repérée et associée à un correctif.
+Aucune de ces pannes n'est intéressante. À elles quatre, elles couvrent l'essentiel de ce
+pour quoi quelqu'un devait ouvrir la merge request, et aucune ne demande de jugement. Il
+suffit de reconnaître la panne et de lui associer son correctif.
 
 ## Un petit modèle, volontairement
 
-L'agent est un job de la pipeline de merge request, ajouté fin mars, qui ne se réveille que quand une
-branche Renovate a une pipeline en échec. Il liste les jobs échoués, lit leurs logs, et
-descend un arbre de décision. Ensuite il pousse un correctif, ou il dit pourquoi il ne
-peut pas.
+L'agent est un job de la pipeline de merge request, ajouté fin mars. Il ne se réveille que
+si une branche Renovate a une pipeline en échec. Il liste les jobs échoués, lit leurs logs
+et descend un arbre de décision. Ensuite, soit il pousse un correctif, soit il dit
+pourquoi il ne peut pas.
 
 ```yaml
 renovate-fix:
@@ -60,98 +60,95 @@ renovate-fix:
       when: on_failure
 ```
 
-Le modèle est `gpt-5-mini`, et la taille est délibérée. Les pannes ci-dessus sont des
-problèmes petits et mécaniques. Reconnaître un lockfile périmé et lancer une install ne
-demande pas un modèle frontier, et un modèle frontier n'achèterait qu'un raisonnement que
-la tâche n'utilise jamais.
+Le modèle est `gpt-5-mini`, et sa taille est voulue. Les pannes ci-dessus sont de petits
+problèmes mécaniques. Reconnaître un lockfile périmé et lancer une install ne demande pas
+un modèle frontier. On paierait un raisonnement dont la tâche ne se sert jamais.
 
-La bonne question, c'est pourquoi un modèle, alors que les quatre cas sont énumérables
-et que leurs correctifs sont proches du déterministe. Un script shell pourrait matcher les
-codes d'erreur et lancer l'install. La réponse est le cinquième cas, celui qui n'est pas
-sur la liste. Un script traite exactement ce que tu as énuméré et ne produit rien pour le
-reste, et sur des merge requests automatiques, « rien » ne se distingue pas d'un succès
-tant que personne ne remarque que la branche est rouge depuis une semaine. Le modèle est
-là pour les pannes que personne n'a énumérées à l'avance, celles pour lesquelles un script
-n'a pas de branche.
+On peut se demander pourquoi un modèle, alors que les quatre cas s'énumèrent et que leurs
+correctifs sont presque déterministes. Un script shell pourrait repérer les codes d'erreur
+et lancer l'install. La réponse, c'est le cinquième cas, celui qui n'est pas sur la liste.
+Un script traite exactement ce qu'on a énuméré et ne produit rien pour le reste. Et sur
+des merge requests automatiques, « rien » ressemble à un succès, jusqu'au jour où
+quelqu'un remarque que la branche est rouge depuis une semaine. Le modèle est là pour les
+pannes que personne n'a prévues, celles pour lesquelles un script n'a pas de branche.
 
 ## Ce qu'il a le droit de faire, et ce qu'il n'a pas le droit de faire
 
 L'arbre de décision est une liste de permissions.
 
-Sur un lockfile périmé, il lance l'install et commite le lockfile seul. Si l'install ne
-produit aucun diff, la branche a déjà été réparée par un run précédent et il s'arrête sans
-commit. Sur un package trop récent, il n'essaie pas de contourner le cooldown : il
+Sur un lockfile périmé, il lance l'install et commite le lockfile, rien d'autre. Si
+l'install ne produit aucun diff, un run précédent a déjà réparé la branche, et il s'arrête
+sans commit. Sur un package trop récent, il ne cherche pas à contourner le cooldown : il
 recommande une version attestée plus récente, ou une exception de cooldown limitée quand
-le dossier tient, et il n'affaiblit jamais la trust policy globale. Sur une erreur de
-type, il fait le correctif étroit, en mettant à jour le site d'appel vers l'export renommé
-ou la signature resserrée. Sur un test qui échoue, il écrit d'abord pourquoi le test a
-cassé, en termes de la dépendance qui a changé, et seulement ensuite il peut agir, dans
-une petite allowlist : mettre à jour un snapshot, ajuster une fixture de types, migrer un
-matcher vers un matcher au moins aussi strict.
+elle se justifie, et il n'affaiblit jamais la trust policy globale. Sur une erreur de
+type, il fait le correctif le plus étroit : il met à jour le site d'appel pour suivre
+l'export renommé ou la signature resserrée. Sur un test qui échoue, il écrit d'abord
+pourquoi le test a cassé, en partant de la dépendance qui a changé. Ensuite seulement il
+peut agir, dans une petite allowlist : mettre à jour un snapshot, ajuster une fixture de
+types, migrer un matcher vers un autre au moins aussi strict.
 
 Tout ce qui sort de cette allowlist est refusé. Il n'a pas le droit d'affaiblir une
 assertion, de skipper ou de supprimer un test, d'éditer une fixture pour que le chemin qui
 échoue ne soit jamais pris, ni de toucher au code de production que le test couvre.
 
-L'allowlist est écrite autour de ce que fait un modèle quand tu lui demandes de faire
-passer un build rouge au vert. Laissé à lui-même, il trouve le chemin le moins cher, et le
-chemin le moins cher est presque toujours d'affaiblir le test plutôt que de réparer le
-code. L'allowlist refuse donc exactement ce mouvement.
+L'allowlist est écrite d'après ce que fait un modèle quand on lui demande de repasser un
+build au vert. Laissé à lui-même, il prend le chemin le moins cher, et c'est presque
+toujours d'affaiblir le test plutôt que de réparer le code. L'allowlist interdit donc
+exactement ce geste.
 
 ## Quand il ne peut pas
 
-Quand l'échec n'est pas un des cas connus, ou que le seul correctif disponible tombe
-hors de l'allowlist, l'agent s'arrête et écrit un commentaire sur la merge request : ce
-qui a échoué, quels logs il a lus, et pourquoi il n'a pas pu réparer.
+Quand l'échec ne fait pas partie des cas connus, ou que le seul correctif possible sort de
+l'allowlist, l'agent s'arrête et écrit un commentaire sur la merge request : ce qui a
+échoué, les logs qu'il a lus, et pourquoi il n'a pas pu réparer.
 
-Même quand il ne peut pas réparer la branche, ce commentaire donne un diagnostic de départ
-à la personne qui triera ensuite.
+Même sans réparation, ce commentaire donne un diagnostic de départ à la personne qui
+reprendra la branche.
 
-C'est le fil de la série. En partie un, personne n'a noté ce que « breaking » voulait dire.
-En partie deux, le meilleur diagnostic d'un bug dormait dans un commentaire de CI, parce
-que le commit qui l'a corrigé avait un corps vide. Ce dépôt perd ses raisons. Ici,
-quelqu'un les écrit, et c'est l'agent.
+C'est le fil de la série. En partie un, personne n'a noté ce que « breaking » voulait
+dire. En partie deux, la meilleure description d'un bug dormait dans un commentaire de CI,
+parce que le commit qui l'a corrigé n'avait pas de description. Ce dépôt perd ses raisons.
+Ici, quelqu'un les écrit, et c'est l'agent.
 
 ## Le label qu'il ne doit pas gaspiller
 
-Un petit mécanisme décide si l'agent échoue proprement. Pour l'empêcher de réessayer la
-même merge request à chaque pipeline, une tentative terminée marque la merge request avec
-un label, et ce label éteint l'agent sur cette branche à partir de là.
+Un petit mécanisme décide si l'agent échoue proprement. Pour qu'il ne retente pas la même
+merge request à chaque pipeline, une tentative terminée pose un label sur la merge
+request, et ce label éteint l'agent sur cette branche pour la suite.
 
 Du coup, ce label coûte cher. Si l'agent le pose après un hoquet d'infrastructure, un
 timeout d'outil ou un run mort avant d'avoir rien décidé, il éteint pour de bon le seul
-job qui aurait réparé la branche à la pipeline suivante. Il ne
-marque donc la merge request que sur une issue définitive : un correctif poussé, ou un
-« je ne peux pas réparer ça » écrit. S'il n'a pas pu aller jusque-là, il sort sans avoir
-rien touché, et le run suivant a droit à une tentative propre. La règle tient en deux
-lignes, et sans elle un seul run échoué désactiverait le réparateur pour de bon.
+job qui aurait réparé la branche à la pipeline suivante. Il ne pose donc le label que sur
+une issue définitive : un correctif poussé, ou un « je ne peux pas réparer ça » écrit.
+S'il n'est pas allé jusque-là, il sort sans avoir rien touché, et le run suivant repart de
+zéro. La règle tient en deux lignes. Sans elle, un seul run raté couperait le réparateur
+définitivement.
 
 ## Celui qui est redevenu un script
 
 Tout ce qui a commencé comme un agent n'est pas resté un agent. Le job qui labellise les
-merge requests par type, en lisant le préfixe de branche, le titre et les fichiers
-touchés, puis en appliquant les bons labels, était un agent. Depuis juin, c'est un script
-simple, avec ses règles dans une fonction testée, et il ne peut appliquer qu'un label
-qui existe déjà sur le projet plutôt qu'en inventer un.
+merge requests par type en était un : il lit le préfixe de branche, le titre et les
+fichiers touchés, puis applique les bons labels. Depuis juin, c'est un script simple, avec
+ses règles dans une fonction testée. Il ne peut appliquer qu'un label qui existe déjà sur
+le projet, il ne peut pas en inventer.
 
-Revenir à un script était le bon mouvement. Labelliser par préfixe de branche est une
-consultation de table : les labels sont fixes, les entrées sont structurées, il n'y a rien
-à peser. Une fonction testée le décide donc sans le coût ni le non-déterminisme qu'un
-modèle apporte. Ce qui a vraiment besoin d'un modèle est une autre sorte de tâche, où la
-réponse dépend de la lecture de quelque chose de non structuré et de la décision de ce que
-ça veut dire. Reconnaître pourquoi un test a cassé à partir d'un log, c'est ça. L'agent de
-correction reste un modèle parce que sa sortie utile, sur les branches qu'il ne peut pas
-réparer, est de la prose écrite.
+Revenir à un script était la bonne décision. Labelliser d'après un préfixe de branche,
+c'est lire une table : les labels sont fixes, les entrées sont structurées, il n'y a rien
+à peser. Une fonction testée s'en charge, sans le coût ni le non-déterminisme d'un modèle.
+Un modèle sert pour un autre genre de tâche, quand la réponse demande de lire quelque
+chose de non structuré et de décider ce que ça veut dire. Comprendre à partir d'un log
+pourquoi un test a cassé, c'est ça. L'agent de correction reste un modèle parce que, sur
+les branches qu'il ne peut pas réparer, ce qu'il produit d'utile est un texte.
 
 ## Le bilan
 
 Les échecs des merge requests de dépendances sont peu nombreux et se répètent, et un petit
-modèle règle les mécaniques pour pas cher. Sa place, il la doit à l'échec qu'il ne peut
-pas réparer : il écrit ce qu'il a trouvé, et une branche bloquée laisse maintenant une
-trace dans les deux cas.
+modèle règle les cas mécaniques pour pas cher. Sa place, il la gagne sur l'échec qu'il ne
+peut pas réparer : il écrit ce qu'il a trouvé, et une branche bloquée laisse maintenant
+une trace dans les deux cas.
 
 C'était le petit bout du problème : les mises à jour qui avaient le droit d'ouvrir une
 merge request. [L'article suivant](/fr/blog/renovate-le-cout-d-un-agent-verrouille) parle
 de celles qui ne l'ont pas, les majeures que cette configuration refuse toujours de
-merger, et de ce qui s'est passé quand on a pointé un agent beaucoup plus gros dessus,
-puis un autre.
+merger, et de ce qui s'est passé quand on a mis dessus un agent beaucoup plus gros, puis
+un autre.
