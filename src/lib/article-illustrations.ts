@@ -20,6 +20,7 @@ const BY_KEY: Record<string, DoodleName> = {
   'diving-into-herdr': 'xiaohei-article-diving-into-herdr',
   'workers-ai-what-the-free-tier-decided': 'xiaohei-article-workers-ai-free-tier',
   'learning-go-in-2026': 'xiaohei-article-learning-go-in-2026',
+  'from-logs-to-evals': 'xiaohei-article-from-logs-to-evals',
 }
 
 /**
@@ -56,6 +57,7 @@ const ASPECT_BY_KEY: Record<string, string> = {
   'diving-into-herdr': '520.75 / 400.45',
   'workers-ai-what-the-free-tier-decided': '898.35 / 400.37',
   'learning-go-in-2026': '365.18 / 230.88',
+  'from-logs-to-evals': '373.50 / 183.00',
 }
 
 /** CSS `aspect-ratio` value for a post's illustration, looked up by

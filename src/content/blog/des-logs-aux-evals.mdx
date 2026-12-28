@@ -1,0 +1,193 @@
+---
+title: "Des logs aux évals : petit pas dans les évals"
+summary: "D'un lecteur de logs Claude Code à un lanceur d'évals maison. Comment tirer des tâches de ses propres sessions, cacher la solution à l'agent, comparer des modèles au coût et vérifier que le correcteur automatique dit vrai. Avec un cas pratique : concevoir la matrice de modèles de ma factory."
+description: "D'un lecteur de logs Claude Code à un lanceur d'évals : tâches tirées de vraies sessions, tests cachés, modèles comparés au coût, correcteurs calibrés."
+publishedAt: 2026-12-28
+tags: [Agents, Evals, Tooling]
+draft: true
+lang: 'fr'
+translationKey: 'from-logs-to-evals'
+---
+
+Pendant un certain temps, j'ai fait tourner une partie de mon activité agentique
+sans vraiment la challenger. Une règle ajoutée ici, un modèle changé là, et je
+gardais ce qui avait l'air de marcher.
+
+Puis j'ai écrit un script qui lit les sessions de Claude Code. Je voulais savoir
+où partaient mes tokens.
+
+Aujourd'hui, ce script lance la même tâche avec
+plusieurs modèles et compare les résultats : combien d'essais réussis, pour
+combien de dollars. Il m'a aussi montré que le modèle le plus cher ne faisait pas
+mieux sur mes tâches difficiles.
+
+Cet article est un petit résumé des choses que j'ai tentées.
+
+## Que se passe-t-il sous le capot ?
+
+Quand on travaille avec des agents, on ne se doute pas nécessairement de ce
+qu'il se passe sous le capot : les erreurs, les appels d'outils ou au brain (ma base de
+connaissances) manqués. Heureusement, les fournisseurs mettent à disposition les logs.
+
+Avec Claude Code, chaque session laisse une transcription dans
+`~/.claude/projects`, avec les requêtes au modèle, les appels d'outils et le
+nombre de tokens. J'ai écrit un script qui lit ces fichiers et chiffre quatre
+choses en dollars :
+
+- les reprises à froid : je reviens sur une session après une pause, le cache a
+  expiré, et tout le contexte est facturé à nouveau ;
+- les boucles d'erreurs : le même outil échoue avec le même message, trois fois
+  ou plus ;
+- les séries de tentatives : l'agent relance le même appel peu après son
+  échec ;
+- les sous-agents : ce que chacun a coûté.
+
+Le « trois fois ou plus » est un seuil que j'ai choisi, il n'a rien de
+scientifique.
+
+Le script me dit aussi ce que la session a livré, c'est-à-dire les pull requests
+créées, et si l'agent a cherché dans le brain avant sa première
+modification, après, ou jamais.
+
+J'ai aussi ajouté un hook qui me prévient quand un prompt va tomber sur un cache
+froid avec un gros contexte.
+
+## Rejouer la même tâche
+
+Les logs me montrent ce qui s'est passé. Mais si je change une règle, un skill
+ou un modèle, ils ne me disent pas si le résultat aurait été meilleur. Pour ça,
+il faut rejouer la même tâche plusieurs fois en ne changeant qu'une chose à la
+fois.
+
+J'ai donc ajouté au dépôt un lanceur d'évals. Il clone un dépôt, donne une tâche
+à l'agent sous plusieurs configurations, puis lance une commande d'acceptation
+qui répond oui ou non.
+
+La première version n'était pas assez fermée. J'ai dû la corriger quatre fois
+dans la journée :
+
+- durcir l'isolation et le budget ;
+- mettre les métadonnées git hors de portée de l'agent ;
+- cacher le dossier git du lanceur ;
+- tuer le groupe de processus de l'agent après une sortie normale.
+
+Un agent laissé seul dans un clone va fouiller partout, y compris dans le
+dossier git. Je ne l'avais pas prévu.
+
+## Des tâches tirées de mes propres sessions
+
+Pour faire tourner des évals, il faut des tâches. Je n'avais pas envie d'en
+inventer, et un benchmark public ne ressemble pas à mon travail. J'ai donc pris
+celles que j'avais déjà faites : mes sessions passées.
+
+Une commande fouille l'index local et garde les sessions qui se sont terminées
+par un contrôle réussi, dont le dépôt existe encore, et pendant lesquelles un
+commit a été fait. Le commit sert de solution.
+
+Sauf que la solution est alors dans l'historique git, et l'agent peut aller la
+lire. Le clone qu'on lui donne s'arrête donc au commit de départ : tout ce qui
+vient après est supprimé, et un test vérifie qu'on ne peut plus le lire.
+
+Pareil pour les tests que la solution a modifiés : l'agent ne les voit pas. Le
+lanceur les remet en place une fois l'agent arrêté, juste avant de vérifier le
+résultat.
+
+## Cas pratique : concevoir une matrice de modèles
+
+Je voulais ces chiffres pour concevoir la matrice de modèles de ma factory.
+J'avais bien une première version, mais remplie sans aucune mesure. La factory découpe un travail en
+étapes, et chaque étape reçoit une classe : `fast` pour une modification qu'un
+test suffit à prouver, `implementation` pour un changement spécifié qu'un test
+ne prouve pas entièrement, `strong` pour un plan ou une demande floue. La
+matrice dit quel modèle prend quelle classe.
+
+Dans cette première version, `strong` allait à Opus : tâche dure, modèle le plus
+fort, je ne m'étais pas posé la question.
+
+Je donne une classe à chaque tâche, et le lanceur sort une table par classe.
+Pour `strong`, j'ai quatre tâches tirées d'un projet personnel, avec trois
+essais par tâche et par modèle :
+
+| Modèle | Essais réussis | Coût médian par essai |
+|---|---|---|
+| Sonnet | 5 sur 12 | 0,45 $ |
+| Opus | 3 sur 11 | 1,23 $ |
+
+Opus n'a que 11 essais parce qu'une des tâches n'en a eu que deux.
+
+Sonnet réussit au moins aussi souvent et coûte presque trois fois moins cher.
+J'ai passé la ligne `strong` à Sonnet.
+
+Pour les deux autres lignes, le choix a été plus simple. Sur `fast`, tous les
+modèles réussissent, donc Haiku reste. Sur `implementation`,
+le lanceur propose un modèle moins cher que Sonnet, à un essai réussi d'écart
+(10 sur 12 contre 11 sur 12). J'ai gardé Sonnet pour l'instant.
+
+J'ai aussi essayé de monter le niveau d'effort, sur trois autres tâches
+difficiles. Avec neuf essais par réglage, Sonnet réussit 6 fois à l'effort par défaut, 4 fois à
+l'effort élevé et 1 fois au cran au-dessus. Et chaque cran coûte plus cher et
+prend plus de temps.
+
+Douze essais, ça reste peu. Je ne peux pas dire que Sonnet est meilleur qu'Opus,
+seulement que je n'ai aucune raison de payer Opus sur ces tâches-là. Sur ton
+code, le résultat peut être l'inverse.
+
+## Qui corrige le correcteur
+
+Une commande d'acceptation dit si les tests passent, pas si le code est bon.
+J'ai donc ajouté des correcteurs : un modèle relit le diff de chaque essai et
+liste ses remarques.
+
+Le rapport comptait ces remarques, et je ne savais pas quoi faire du compte. Si
+le correcteur rate un vrai bug, le compte est bas et l'essai a l'air bon. S'il
+signale du code correct, le compte est haut et l'essai a l'air mauvais.
+
+Il fallait donc évaluer le correcteur aussi. J'ai repris l'idée de
+gstack-evals : écrire des cas à la main, certains avec un bug placé à une ligne
+connue, d'autres propres, et regarder ce que le correcteur trouve. Sur le
+premier jeu de douze cas, les deux correcteurs ont trouvé les 8 bugs. Le moins
+cher n'a rien signalé sur les 4 cas propres, l'autre en a signalé un. Le tout
+pour 8 centimes.
+
+Je pensais avoir fini. Puis j'ai écrit un jeu plus difficile, et presque toutes
+les remarques du correcteur sur un cas « propre » désignaient un vrai défaut.
+L'erreur était dans ma grille de réponses.
+
+Pour la suite, je suis allé voir comment font les outils qui existent déjà :
+[Langfuse](https://langfuse.com/docs/evaluation/overview),
+[MLflow](https://mlflow.org/docs/latest/genai/eval-monitor/) et
+[le guide d'Anthropic sur les évals d'agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents).
+Une personne étiquette la sortie du correcteur, et une commande calcule l'accord
+entre les deux. La personne, c'est moi, et c'est long.
+
+## De la place pour l'amélioration
+
+L'outil est loin d'être fini.
+
+Il me faut d'abord de meilleures tâches. Beaucoup des miennes ne départagent
+rien : sur `fast`, tous les modèles réussissent les deux tâches, et sur
+`strong`, une tâche échoue pour tous les modèles testés, à chaque essai. Une
+tâche que tout le monde réussit ou que tout le monde rate ne m'apprend rien.
+
+Il me faut aussi plus d'essais. Avec trois essais par cellule, je vois seulement une
+tendance. Le lanceur ne signale d'ailleurs une différence que si
+elle sort de la dispersion des essais de référence.
+
+Le dépôt en est à 175 commits, dont 131 sur le lanceur.
+
+## Récap
+
+Je suis parti d'un script qui lit des logs, et j'ai fini avec un lanceur
+d'évals. Entre les deux, il y a eu des tâches tirées de mes sessions, des tests
+cachés à l'agent, une matrice de modèles et des correcteurs que j'ai dû évaluer
+eux aussi.
+
+Si tu veux regarder l'outil, le dépôt est public :
+[session-explorer](https://github.com/jeremN/session-explorer).
+
+Et si tu veux creuser les évals, ces lectures m'ont servi :
+
+- [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents),
+  chez Anthropic ;
+- [la documentation d'évaluation de Langfuse](https://langfuse.com/docs/evaluation/overview) ;
+- [la documentation d'évaluation de MLflow](https://mlflow.org/docs/latest/genai/eval-monitor/).
