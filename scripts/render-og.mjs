@@ -48,7 +48,9 @@ async function waitForServer(url, timeoutMs = 180_000) {
 }
 
 // detached, so the whole process group can be killed (astro spawns children)
-const server = spawn('sh', ['-c', `npm run build && npm run preview -- --port ${PORT}`], {
+// `--ignore-lock` keeps the server in the foreground. Without it, Astro 7 sends
+// the server to the background under an agent, and `stop` cannot kill it.
+const server = spawn('sh', ['-c', `npm run build && npx astro preview --ignore-lock --port ${PORT}`], {
   stdio: 'ignore',
   detached: true,
 })
