@@ -20,7 +20,7 @@ export default {
     { title: 'Continuous learning', body: 'Stay curious. Always keep learning.' },
   ],
   currently: [
-    { label: 'Building', body: 'My personal agentOS, and a full web AI agency.' },
+    { label: 'Building', body: 'Open tools to read and evaluate coding agents, and a factory that turns a brief into a shipped site.' },
     { label: 'Learning', body: 'DevOps process.' },
     { label: 'Experimenting', body: 'AI tooling and developer productivity.' },
   ],

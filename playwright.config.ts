@@ -6,7 +6,9 @@ const origin = 'http://localhost:4321'
 export default defineConfig({
   testDir: './e2e',
   webServer: {
-    command: 'npm run build && npm run preview',
+    // `--ignore-lock` keeps the server in the foreground. Without it, Astro 7
+    // sends the server to the background when an agent runs the command.
+    command: 'npm run build && npx astro preview --ignore-lock',
     // Health-check the served root, which sits under BASE.
     url: `${origin}${BASE}/`,
     timeout: 120_000,

@@ -19,7 +19,7 @@ const copy: typeof en = {
     { title: 'Apprendre en continu', body: 'Rester curieux. Continuer à apprendre.' },
   ],
   currently: [
-    { label: 'Développement', body: 'Mon agentOS personnel, et une agence web IA à part entière.' },
+    { label: 'Développement', body: 'Des outils ouverts pour lire et évaluer les agents de code, et une fabrique qui transforme un cahier des charges en site livré.' },
     { label: 'Apprentissage', body: 'Les processus DevOps.' },
     { label: 'Expérimentation', body: 'Les outils IA et la productivité des développeurs.' },
   ],
