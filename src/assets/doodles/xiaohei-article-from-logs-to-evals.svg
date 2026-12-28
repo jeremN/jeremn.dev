@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="314 224 373.5 183">
+  <g transform="translate(449.95 299.779) scale(4.5 4.5)"><path d="M7.8 0.32675c-4.6 1.1-7.8 3.5-7.8 10.5 0.2 4.9 3.3 7.4 8.7 7.9 5.4 0.5 11-1.2 11.1-7 0.1-5.8-3-13.4-12-11.4z" fill="currentColor"/></g>
+  <g transform="translate(478.956 377.75) scale(4.5 4.5)"><path d="M2.15426 0.8c-0.1 2.2 0 4.89999-1.9 4.5-0.7-0.2 0.3-2.10001 0-4.7l1.9 0.2z m5.7-0.7c0.7 1.8 0.5 3.9 1.5 4.5 0.5 0.1 0.8-0.2 0.5-1.8-0.3-1.3-0.6-2.60001-1-2.8l-1 0.1z" fill="currentColor"/></g>
+  <g transform="translate(482.737 325.782) scale(4.5 4.5)"><path d="M1.61391 0.04844c-1.7-0.4-2.3 1.8-0.59999 2.1 1.4 0 2.2-1.7 0.59999-2.1z" fill="var(--color-surface)"/></g>
+  <circle cx="490.45" cy="330.5" r="2.25" fill="currentColor"/>
+  <g transform="translate(509.133 321.252) scale(4.5 4.5)"><path d="M0.94823 0.05499c-1.6 0.5-1 2.3 0.5 1.9 1.4-0.4 0.9-2.3-0.5-1.9z" fill="var(--color-surface)"/></g>
+  <circle cx="515.65" cy="325.55" r="1.8" fill="currentColor"/>
+  <g transform="translate(597.595 301.122)"><path d="M0.00 14.91L65.33 0.00L85.58 85.66L19.48 101.76z" fill="var(--color-surface)"/></g>
+  <g transform="translate(597.595 301.122)"><path d="M0.00 14.91L65.33 0.00L85.58 85.66L19.48 101.76z" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></g>
+  <g transform="translate(618.075 301.576)"><path d="M0.00 4.99L23.48 0.00L25.14 7.83L1.66 12.82z" fill="var(--color-xiaohei-sky)"/></g>
+  <g transform="translate(618.075 301.576)"><path d="M0.00 4.99L23.48 0.00L25.14 7.83L1.66 12.82z" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></g>
+  <circle cx="570" cy="398" r="4" fill="#F04E1B"/>
+  <path d="M318.00 236.00L392.00 228.00L404.00 384.00L330.00 394.00z" fill="var(--color-surface)"/>
+  <path d="M318.00 236.00L392.00 228.00L404.00 384.00L330.00 394.00z" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M332.00 254.00L346.00 251.80L360.00 252.40L372.00 249.60" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M333.50 273.00L344.00 270.80L354.50 271.40L363.50 268.60" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M335.00 292.00L350.40 289.80L365.80 290.40L379.00 287.60" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M336.50 311.00L344.90 308.80L353.30 309.40L360.50 306.60" fill="none" stroke="#F04E1B" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M338.00 330.00L351.30 327.80L364.60 328.40L376.00 325.60" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M339.50 349.00L349.30 346.80L359.10 347.40L367.50 344.60" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M341.00 368.00L355.70 365.80L370.40 366.40L383.00 363.60" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <circle cx="411" cy="317" r="25" fill="var(--color-xiaohei-sky)" stroke="currentColor" stroke-width="2.25" vector-effect="non-scaling-stroke"/>
+  <path d="M398.00 312.00L401.00 304.00L408.00 300.00" fill="none" stroke="var(--color-surface)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M429.00 335.00L443.00 349.00" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M443.00 349.00L449.00 355.00L458.00 356.00" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M612.00 336.00L616.00 341.00L623.00 330.00" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M631.00 335.00L644.00 332.60L658.00 328.50" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M617.00 358.00L621.00 363.00L628.00 352.00" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M636.00 357.00L649.00 354.60L663.00 350.50" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M622.00 375.00L631.00 384.00" fill="none" stroke="#F04E1B" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M631.00 374.00L622.00 385.00" fill="none" stroke="#F04E1B" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  <path d="M641.00 379.00L654.00 376.60L668.00 372.50" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+</svg>

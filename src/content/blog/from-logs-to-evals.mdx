@@ -1,0 +1,181 @@
+---
+title: 'From logs to evals: a small step into evals'
+summary: 'From a Claude Code log reader to a homemade eval runner. How to mine tasks from your own sessions, hide the solution from the agent, compare models on cost and check that the automatic grader tells the truth. With a practical case: designing the model matrix of my factory.'
+description: 'From a Claude Code log reader to an eval runner: tasks mined from real sessions, hidden tests, models compared on cost, graders calibrated.'
+publishedAt: 2026-12-28
+tags: [Agents, Evals, Tooling]
+draft: true
+lang: 'en'
+translationKey: 'from-logs-to-evals'
+---
+
+For a while, I ran part of my agentic work without really challenging it. A rule
+added here, a model changed there, and I kept what seemed to work.
+
+Then I wrote a script that reads Claude Code sessions. I wanted to know where my
+tokens went.
+
+Today, that script runs the same task with several models and compares the
+results: how many runs pass, for how many dollars. It also showed me that the
+most expensive model did no better on my hard tasks.
+
+This article is a short summary of the things I tried.
+
+## What happens under the hood?
+
+When you work with agents, you do not necessarily suspect what happens under the
+hood: the errors, the missed tool calls, the missed calls to the brain (my
+knowledge base). Luckily, the providers make the logs available.
+
+With Claude Code, each session leaves a transcript in `~/.claude/projects`, with
+the requests to the model, the tool calls and the token counts. I wrote a script
+that reads these files and puts a dollar figure on four things:
+
+- cold resumes: I come back to a session after a break, the cache has expired,
+  and the whole context is billed again;
+- error loops: the same tool fails with the same message, three times or more;
+- retry streaks: the agent runs the same call again shortly after it failed;
+- subagents: what each one cost.
+
+"Three times or more" is a threshold I picked, there is nothing scientific
+about it.
+
+The script also tells me what the session shipped, meaning the pull requests it
+created, and whether the agent searched the brain before its first edit, after
+it, or never.
+
+I also added a hook that warns me when a prompt is about to hit a cold cache
+with a large context.
+
+## Replaying the same task
+
+The logs show me what happened. But if I change a rule, a skill or a model, they
+do not tell me whether the result would have been better. For that, you have to
+replay the same task several times and change one thing at a time.
+
+So I added an eval runner to the repository. It clones a repository, gives a
+task to the agent under several configurations, then runs an acceptance command
+that answers yes or no.
+
+The first version was not closed enough. I had to fix it four times that day:
+
+- harden the isolation and the budget;
+- keep the git metadata out of the agent's reach;
+- hide the runner's git directory;
+- kill the agent's process group after a normal exit.
+
+An agent left alone in a clone goes through everything, the git directory
+included. I had not planned for that.
+
+## Tasks mined from my own sessions
+
+To run evals, you need tasks. I did not feel like inventing them, and a public
+benchmark does not look like my work. So I took the ones I had already done: my
+past sessions.
+
+A command goes through the local index and keeps the sessions that ended with a
+passing check, whose repository still exists, and during which a commit was
+made. The commit is the solution.
+
+Except the solution then sits in the git history, and the agent can go and read
+it. So the clone it gets stops at the starting commit: everything after it is
+removed, and a test checks that it can no longer be read.
+
+Same for the tests that the solution changed: the agent does not see them. The
+runner puts them back once the agent has stopped, right before it checks the
+result.
+
+## Practical case: designing a model matrix
+
+I wanted these numbers to design the model matrix of my factory. I did have a
+first version, but I had filled it in with no measurement at all. The factory
+splits a job into steps, and each step gets a class: `fast` for an edit that a
+test is enough to prove, `implementation` for a specified change that a test
+does not fully prove, `strong` for a plan or a vague request. The matrix says
+which model takes which class.
+
+In that first version, `strong` went to Opus: hard task, strongest model, I had
+not given it a second thought.
+
+I give each task a class, and the runner prints one table per class. For
+`strong`, I have four tasks from a personal project, with three runs per task
+and per model:
+
+| Model | Runs passed | Median cost per run |
+|---|---|---|
+| Sonnet | 5 of 12 | $0.45 |
+| Opus | 3 of 11 | $1.23 |
+
+Opus has only 11 runs because one of the tasks got two.
+
+Sonnet passes at least as often and costs almost three times less. I moved the
+`strong` line to Sonnet.
+
+For the two other lines, the choice was easier. On `fast`, every model passes,
+so Haiku stays. On `implementation`, the runner proposes a model cheaper than
+Sonnet, one passing run behind (10 of 12 against 11 of 12). I kept Sonnet for
+now.
+
+I also tried raising the effort level, on three other hard tasks. With nine runs
+per setting, Sonnet passes 6 times at the default effort, 4 times at high effort
+and once at the level above. And each level costs more and takes longer.
+
+Twelve runs is still not much. I cannot say that Sonnet is better than Opus,
+only that I have no reason to pay for Opus on these tasks. On your code, the
+result may be the opposite.
+
+## Who grades the grader
+
+An acceptance command says whether the tests pass, not whether the code is good.
+So I added graders: a model reads the diff of each run and lists its findings.
+
+The report counted these findings, and I did not know what to do with the count.
+If the grader misses a real bug, the count is low and the run looks good. If it
+flags correct code, the count is high and the run looks bad.
+
+So the grader had to be evaluated too. I took the idea from gstack-evals: write
+cases by hand, some with a bug planted on a known line, others clean, and look
+at what the grader finds. On the first set of twelve cases, both graders found
+all 8 bugs. The cheaper one flagged nothing on the 4 clean cases, the other
+flagged one. All of that for 8 cents.
+
+I thought I was done. Then I wrote a harder set, and almost every finding of the
+grader on a "clean" case pointed at a real defect. The mistake was in my answer
+key.
+
+For what came next, I went to see how the existing tools do it:
+[Langfuse](https://langfuse.com/docs/evaluation/overview),
+[MLflow](https://mlflow.org/docs/latest/genai/eval-monitor/) and
+[Anthropic's guide to agent evals](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents).
+A person labels the grader's output, and a command computes the agreement
+between the two. The person is me, and it takes a long time.
+
+## Room for improvement
+
+The tool is far from finished.
+
+First I need better tasks. Many of mine tell nothing apart: on `fast`, every
+model passes both tasks, and on `strong`, one task fails for every model tested,
+on every run. A task that everyone passes or everyone fails teaches me nothing.
+
+I also need more runs. With three runs per cell, I only see a trend. The runner
+only reports a difference when it falls outside the spread of the baseline runs
+anyway.
+
+The repository is at 175 commits, 131 of them on the runner.
+
+## Recap
+
+I started with a script that reads logs, and I ended up with an eval runner. In
+between, there were tasks mined from my sessions, tests hidden from the agent, a
+model matrix and graders that I had to evaluate too.
+
+If you want to look at the tool, the repository is public:
+[session-explorer](https://github.com/jeremN/session-explorer).
+
+And if you want to dig into evals, these helped me:
+
+- [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents),
+  from Anthropic;
+- [the Langfuse evaluation documentation](https://langfuse.com/docs/evaluation/overview);
+- [the MLflow evaluation documentation](https://mlflow.org/docs/latest/genai/eval-monitor/).
