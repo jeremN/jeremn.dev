@@ -24,7 +24,10 @@ test.describe('analytics', () => {
   test('the tracked actions carry an event name', async ({ page }) => {
     await page.goto(`${BASE}/about`)
     await expect(page.locator('a[href$="/cv.pdf"]')).toHaveAttribute('data-umami-event', 'cv-download-en')
-    await expect(page.locator('[data-lang-switch]').first()).toHaveAttribute('data-umami-event', 'lang-switch-fr')
+    // Not the language switch. The tracker holds a same-tab link until its
+    // own request ends, and the page view of the other language already
+    // records the switch.
+    await expect(page.locator('[data-lang-switch]').first()).not.toHaveAttribute('data-umami-event')
     await page.goto(`${BASE}/contact`)
     await expect(page.locator('[data-routes] a[data-cta]')).toHaveAttribute('data-umami-event', 'contact-email')
   })
