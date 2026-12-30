@@ -5,6 +5,8 @@ import Doodle from '../site/Doodle.astro'
 import type { DoodleName } from '../site/Doodle.astro'
 import { getProfile, links } from '../../lib/cv'
 import { getCopy, type Locale } from '../../i18n'
+import ContactForm from '../site/ContactForm.astro'
+import { contactForm } from '../../lib/contact-form'
 
 interface Props { lang: Locale }
 const { lang } = Astro.props
@@ -57,6 +59,8 @@ const routes = [
         />
       </div>
     </div>
+
+    {contactForm && <ContactForm lang={lang} endpoint={contactForm.endpoint} turnstileSiteKey={contactForm.turnstileSiteKey} />}
 
     <ul data-routes class="mt-8 flex flex-col gap-2 lg:flex-row lg:flex-wrap lg:gap-3">
       {routes.map((r) => (
