@@ -33,7 +33,6 @@ const valid = {
   message: 'Bonjour, un atelier pour six personnes ?',
   lang: 'fr',
   token: 'XXXX.DUMMY.TOKEN.XXXX',
-  website: '',
 }
 
 const post = (body: unknown, headers: Record<string, string> = { Origin: ORIGIN }) =>
@@ -175,13 +174,6 @@ test('markup in the message is escaped in the HTML part', async () => {
   await post({ ...valid, message: '<script>alert(1)</script>' })
   assert.doesNotMatch(sent[0].html, /<script>/)
   assert.match(sent[0].html, /&lt;script&gt;/)
-})
-
-test('a filled honeypot gets a success answer but sends nothing', async () => {
-  const response = await post({ ...valid, website: 'https://spam.example' })
-  assert.equal(response.status, 200)
-  assert.equal(verified.length, 0)
-  assert.equal(sent.length, 0)
 })
 
 test('a send failure is reported, and the message is not logged', async () => {

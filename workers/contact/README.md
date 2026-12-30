@@ -10,7 +10,7 @@ stores nothing and it does not log the message.
 npm install
 npm run types   # write worker-configuration.d.ts from wrangler.jsonc
 npm run check   # type check
-npm test        # 16 tests, no network
+npm test        # 15 tests, no network
 npm run dev     # local server; the mail binding logs the message and sends nothing
 ```
 

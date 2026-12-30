@@ -129,7 +129,6 @@ test.describe('contact form', () => {
         company: 'Example SAS',
         need: 'training',
         message: 'A workshop for six people?',
-        website: '',
         token: TOKEN,
         lang: 'en',
       },
@@ -144,6 +143,17 @@ test.describe('contact form', () => {
     await expect(page.locator('[data-contact-form]')).toBeVisible()
     await expect(page.getByRole('button', { name: 'Send my message' })).toBeEnabled()
     expect(await page.evaluate(() => (window as unknown as { __turnstileResets: number }).__turnstileResets)).toBe(1)
+  })
+
+  test('a submit before the anti-spam token exists posts nothing and keeps the text', async ({ page }) => {
+    const posted = await open(page, '/contact')
+    await page.locator('input[name="cf-turnstile-response"]').evaluate((el) => el.remove())
+    await fill(page)
+    await page.getByRole('button', { name: 'Send my message' }).click()
+    await expect(page.locator('[data-form-error]')).toContainText('anti-spam check is not finished')
+    await expect(page.locator('#cf-message')).toHaveValue('A workshop for six people?')
+    await expect(page.getByRole('button', { name: 'Send my message' })).toBeEnabled()
+    expect(posted).toHaveLength(0)
   })
 
   test('a Worker that fails keeps the text the visitor wrote', async ({ page }) => {

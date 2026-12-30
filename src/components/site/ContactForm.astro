@@ -62,13 +62,6 @@ const error = 'mt-2 font-sans text-sm text-xiaohei-red'
       <p id="cf-message-error" data-error-for="message" hidden class={error}></p>
     </div>
 
-    {/* Honeypot. Off screen and out of the tab order, so a person never
-        fills it. The Worker drops a message that carries a value here. */}
-    <div aria-hidden="true" class="absolute -left-[9999px] h-px w-px overflow-hidden">
-      <label for="cf-website">Website</label>
-      <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
-    </div>
-
     {/* Turnstile adds a hidden `cf-turnstile-response` field in here. The
         widget stays invisible unless it needs the visitor to act. */}
     <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-appearance="interaction-only" data-size="flexible" data-theme="auto" data-language={lang}></div>
@@ -94,7 +87,7 @@ const error = 'mt-2 font-sans text-sm text-xiaohei-red'
   type FieldName = 'name' | 'email' | 'company' | 'need' | 'message'
   type FieldCode = 'required' | 'invalid' | 'too_long'
   type Messages = Record<
-    'nameRequired' | 'emailRequired' | 'emailInvalid' | 'needRequired' | 'messageRequired' | 'tooLong' | 'challenge' | 'send',
+    'nameRequired' | 'emailRequired' | 'emailInvalid' | 'needRequired' | 'messageRequired' | 'tooLong' | 'notReady' | 'challenge' | 'send',
     string
   >
 
@@ -169,9 +162,15 @@ const error = 'mt-2 font-sans text-sm text-xiaohei-red'
         company: data.get('company'),
         need: data.get('need'),
         message: data.get('message'),
-        website: data.get('website'),
         token: data.get('cf-turnstile-response') ?? '',
         lang: form.dataset.lang,
+      }
+      // Turnstile writes its token a moment after the page loads. Without
+      // one the Worker refuses the message, so do not post: the visitor keeps
+      // the text and sends again.
+      if (!body.token) {
+        general(messages.notReady)
+        return
       }
 
       busy(true)

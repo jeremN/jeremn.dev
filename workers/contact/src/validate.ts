@@ -13,8 +13,6 @@ export interface Submission {
   message: string
   lang: 'en' | 'fr'
   token: string
-  /** Honeypot. A person never sees this field, so a value means a bot. */
-  website: string
 }
 
 export type FieldError = 'required' | 'invalid' | 'too_long'
@@ -42,7 +40,6 @@ export function parse(input: unknown): { ok: true; value: Submission } | { ok: f
     message: text(raw.message),
     lang: raw.lang === 'fr' ? 'fr' : 'en',
     token: typeof raw.token === 'string' ? raw.token : '',
-    website: typeof raw.website === 'string' ? raw.website : '',
   }
 
   const errors: FieldErrors = {}

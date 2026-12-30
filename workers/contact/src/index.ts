@@ -78,10 +78,6 @@ export default {
     if (!parsed.ok) return fail(400, 'invalid', origin, { fields: parsed.errors })
     const submission = parsed.value
 
-    // A filled honeypot gets the same answer as a real message, so the bot
-    // learns nothing. Nothing is sent.
-    if (submission.website) return json(200, { ok: true }, origin)
-
     if (!(await passesTurnstile(submission.token, request, env))) return fail(403, 'challenge', origin)
 
     try {
