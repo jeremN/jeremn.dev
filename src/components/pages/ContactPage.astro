@@ -66,6 +66,7 @@ const routes = [
             target={r.external ? '_blank' : undefined}
             rel={r.external ? 'noopener noreferrer' : undefined}
             data-cta={r.label === t.emailLabel ? true : undefined}
+            data-umami-event={r.external ? `contact-${r.label.toLowerCase()}` : 'contact-email'}
             class:list={[
               r.external ? 'button-secondary' : 'button-primary',
               'w-full justify-start gap-x-4 text-left lg:w-auto',

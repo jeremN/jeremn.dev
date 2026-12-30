@@ -82,6 +82,18 @@ const alternates = Astro.props.alternates !== undefined ? Astro.props.alternates
     <link rel="alternate" type="application/rss+xml" title="jeremn.dev · Writing" href={withBase('/rss.xml')} />
     <link rel="alternate" type="application/rss+xml" title="jeremn.dev · Articles" href={withBase('/fr/rss.xml')} />
     {(noindex || isSubpathDeploy) && <meta name="robots" content="noindex" />}
+    {/* Umami Cloud: no cookie, so no consent banner. `data-domains` keeps the
+        dev server and the preview build out of the numbers. Pages that stay
+        out of the index (print sheets, card sources) stay out of the count. */}
+    {!noindex && !isSubpathDeploy && (
+      <script
+        is:inline
+        defer
+        src="https://cloud.umami.is/script.js"
+        data-website-id="a3ec33e1-dc47-413e-a677-4189a875936f"
+        data-domains="jeremn.dev"
+      />
+    )}
 
     <meta property="og:type" content={article ? 'article' : 'website'} />
     {article && (

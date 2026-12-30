@@ -13,6 +13,7 @@ const ui = getUi(lang)
 {target && (
   <a
     data-lang-switch
+    data-umami-event={lang === 'fr' ? 'lang-switch-en' : 'lang-switch-fr'}
     href={withBase(target)}
     hreflang={lang === 'fr' ? 'en' : 'fr'}
     aria-label={ui.switchLabel}
