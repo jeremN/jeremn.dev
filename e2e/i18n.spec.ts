@@ -79,7 +79,7 @@ test.describe('language switcher', () => {
     await expect(toFr).toHaveAttribute('href', `${BASE}/fr/`)
     await toFr.click()
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
-    await expect(page.locator('header a.lang')).toHaveAttribute('href', `${BASE}/en`)
+    await expect(page.locator('header a.lang')).toHaveAttribute('href', `${BASE}/en/`)
   })
 
 
@@ -94,7 +94,7 @@ test.describe('French about page', () => {
     await page.goto(`${BASE}/fr/`)
     await expect(page.getByRole('link', { name: 'À propos', exact: true })).toHaveAttribute(
       'href',
-      `${BASE}/fr/a-propos`,
+      `${BASE}/fr/a-propos/`,
     )
   })
 
@@ -173,9 +173,9 @@ test.describe('article routes', () => {
 
   test('the switcher crosses between the two articles', async ({ page }) => {
     await page.goto(`${BASE}${EN}`)
-    await expect(page.locator('header a.lang')).toHaveAttribute('href', `${BASE}${FR}`)
+    await expect(page.locator('header a.lang')).toHaveAttribute('href', `${BASE}${FR}/`)
     await page.goto(`${BASE}${FR}`)
-    await expect(page.locator('header a.lang')).toHaveAttribute('href', `${BASE}${EN}`)
+    await expect(page.locator('header a.lang')).toHaveAttribute('href', `${BASE}${EN}/`)
   })
 
   // Both directions of the same rule, derived from the collection rather than
@@ -406,7 +406,7 @@ test.describe('the French tree links to itself', () => {
     await page.goto(`${BASE}/fr/`)
     await expect(page.getByRole('link', { name: 'jeremn.dev' })).toHaveAttribute('href', `${BASE}/fr/`)
     await page.goto(`${BASE}/en`)
-    await expect(page.getByRole('link', { name: 'jeremn.dev' })).toHaveAttribute('href', `${BASE}/en`)
+    await expect(page.getByRole('link', { name: 'jeremn.dev' })).toHaveAttribute('href', `${BASE}/en/`)
   })
 })
 

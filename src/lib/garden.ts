@@ -3,8 +3,8 @@ import { withBase } from './base'
 import type { CollectionEntry } from 'astro:content'
 export type Post = CollectionEntry<'blog'>
 export const pathFor = (lang: Locale) => (path: string) =>
-  withBase(lang === 'fr' ? (ROUTE_MAP[path] ?? path) : path)
-export const postUrl = (p: Post) => `${pathFor(p.data.lang)('/blog')}/${p.id}/`
+  withBase((lang === 'fr' ? (ROUTE_MAP[path] ?? path) : path).replace(/\/?$/, '/'))
+export const postUrl = (p: Post) => `${pathFor(p.data.lang)('/blog')}${p.id}/`
 const topics: Record<string, string> = {
   'learning-go-in-2026': 'Backend',
   'workers-ai-what-the-free-tier-decided': 'Cloudflare',

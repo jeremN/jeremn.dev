@@ -5,9 +5,10 @@ import Layout from '../../layouts/Layout.astro'
 import { withBase, absolute, pageUrl } from '../../lib/base'
 import { isVisible } from '../../lib/posts'
 import { getCopy, type Locale } from '../../i18n'
-import { articleLd } from '../../lib/structured-data'
+import { articleLd, breadcrumbLd } from '../../lib/structured-data'
 import { category, type Post } from '../../lib/garden'
 import PostCard from '../site/PostCard.astro'
+import Invitation from '../site/Invitation.astro'
 import EvalDiagram from '../site/EvalDiagram.astro'
 interface Props {
   post: Post
@@ -24,8 +25,8 @@ const twin = all.find((p) => p.data.translationKey === post.data.translationKey 
 const alternates = twin
   ? { en: `/blog/${fr ? twin.id : post.id}`, fr: `/fr/blog/${fr ? post.id : twin.id}` }
   : null
-const blog = fr ? '/fr/blog' : '/blog',
-  route = `${blog}/${post.id}`,
+const blog = fr ? '/fr/blog/' : '/blog/',
+  route = `${blog}${post.id}`,
   ogImage = absolute(`/og/${post.id}.jpg`)
 const { title, description, publishedAt, translationKey } = post.data
 const others = all.filter((p) => p.data.lang === lang && p.id !== post.id)
@@ -47,7 +48,10 @@ const back = fr ? 'Tous les articles' : 'All articles',
   description={description}
   ogImage={ogImage}
   article={{ publishedAt }}
-  jsonLd={articleLd({ lang, abs: pageUrl, route, headline: title, description, publishedAt, image: ogImage })}
+  jsonLd={[
+    articleLd({ lang, abs: pageUrl, route, headline: title, description, publishedAt, image: ogImage }),
+    breadcrumbLd(lang, pageUrl, route, title),
+  ]}
 >
   <div class="wrap">
     <div class="article-intro">
@@ -109,6 +113,7 @@ const back = fr ? 'Tous les articles' : 'All articles',
       )}
     </div>
   </div>
+  <Invitation lang={lang} />
 </Layout>
 <style>
   .article-intro {

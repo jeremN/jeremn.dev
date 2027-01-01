@@ -1,18 +1,19 @@
 ---
 import type { Locale } from '../../i18n'
+import { pageUrl } from '../../lib/base'
 import { pathFor } from '../../lib/garden'
 interface Props {
   lang: Locale
 }
 const { lang } = Astro.props
-const destination = pathFor(lang)('/about') + '/#prestations'
+const destination = pathFor(lang)('/about') + '#prestations'
 ---
 
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta http-equiv="refresh" content={`0;url=${destination}`} />
-    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={pageUrl(lang === 'fr' ? '/fr/a-propos' : '/about')} />
     <title>jeremn.dev</title>
   </head>
   <body>

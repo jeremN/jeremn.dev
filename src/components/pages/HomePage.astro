@@ -74,13 +74,13 @@ const icons = [
   <section class="wrap block-section offers" id="prestations">
     <div class="section-title">
       <h2>{fr ? 'Mes prestations' : 'Services'}</h2>
-      <a class="link" href={`${url('/about')}/#prestations`}>
+      <a class="link" href={`${url('/about')}#prestations`}>
         {fr ? 'Toutes les prestations' : 'All services'}<Icon name="right" />
       </a>
     </div>
     <div class="trio">
       {offers.map(([name, desc], i) => (
-        <a href={`${url('/about')}/#${['agents', 'fullstack', 'audit'][i]}`}>
+        <a href={`${url('/about')}#${['agents', 'fullstack', 'audit'][i]}`}>
           <svg
             width="27"
             height="27"

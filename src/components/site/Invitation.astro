@@ -31,7 +31,7 @@ const { lang, about = false } = Astro.props,
         <Icon name="right" />
       </a>
       {!about && (
-        <a class="link" href={`${url('/about')}/#prestations`}>
+        <a class="link" href={`${url('/about')}#prestations`}>
           {fr ? 'Voir les prestations' : 'View services'}<Icon name="right" />
         </a>
       )}

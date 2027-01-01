@@ -1,4 +1,19 @@
 ---
-import { withBase } from '../lib/base'
-return Astro.redirect(withBase('/fr/'), 301)
+// GitHub Pages cannot answer with a 301. An instant meta refresh is the
+// redirect a search engine follows; the canonical link names the same target.
+// No `noindex`: it would contradict the canonical.
+import { pageUrl, withBase } from '../lib/base'
+const destination = withBase('/fr/')
 ---
+
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0;url=${destination}`} />
+    <link rel="canonical" href={pageUrl('/fr/')} />
+    <title>jeremn.dev</title>
+  </head>
+  <body>
+    <a href={destination}>jeremn.dev</a>
+  </body>
+</html>

@@ -30,6 +30,12 @@ export const serialiseLd = (data: JsonLdObject): string => JSON.stringify(data).
 export type Abs = (route: string) => string
 
 const homeRoute = (lang: Locale) => (lang === 'fr' ? '/fr/' : '/en/')
+const aboutRoute = (lang: Locale) => (lang === 'fr' ? '/fr/a-propos/' : '/about/')
+const blogRoute = (lang: Locale) => (lang === 'fr' ? '/fr/blog/' : '/blog/')
+
+/** One identifier for the person on every page and in both languages, so a
+ *  search engine reads all the blocks as one entity. */
+const personId = (abs: Abs) => `${abs('/')}#jeremie`
 
 /**
  * The Person block. `sameAs` carries the professional profiles, which is what
@@ -43,9 +49,10 @@ export const personLd = (lang: Locale, abs: Abs): JsonLdObject => {
   const profile = getProfile(lang)
   return {
     '@type': 'Person',
+    '@id': personId(abs),
     name: profile.name,
     jobTitle: profile.title,
-    url: abs(homeRoute(lang)),
+    url: abs(aboutRoute(lang)),
     sameAs: links.map((l) => l.href),
     address: { '@type': 'PostalAddress', addressCountry: 'FR' },
     knowsLanguage: ['fr', 'en'],
@@ -64,16 +71,26 @@ export const websiteLd = (lang: Locale, abs: Abs, description: string): JsonLdOb
 })
 
 /**
- * The /about block: the person, as the page's main entity.
- *
- * `Person.url` stays the home page, which is the convention: it is the
- * person's canonical address, not the address of the page describing them.
- * `mainEntityOfPage` is what ties the block to /about itself.
+ * The /about block: a ProfilePage whose main entity is the person. This is
+ * the shape the search engines document for a profile page.
  */
 export const aboutLd = (lang: Locale, abs: Abs, route: string): JsonLdObject => ({
   '@context': 'https://schema.org',
-  ...personLd(lang, abs),
-  mainEntityOfPage: { '@type': 'ProfilePage', '@id': abs(route) },
+  '@type': 'ProfilePage',
+  url: abs(route),
+  inLanguage: lang,
+  mainEntity: personLd(lang, abs),
+})
+
+/** The trail of one article: home, blog index, the article itself. */
+export const breadcrumbLd = (lang: Locale, abs: Abs, route: string, headline: string): JsonLdObject => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    ['jeremn.dev', homeRoute(lang)],
+    ['Blog', blogRoute(lang)],
+    [headline, route],
+  ].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(item) })),
 })
 
 /**

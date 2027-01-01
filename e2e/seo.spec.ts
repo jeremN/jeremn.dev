@@ -10,8 +10,8 @@ import { serialiseLd } from '../src/lib/structured-data'
 const TYPED: Record<string, string> = {
   '/en': 'WebSite',
   '/fr/': 'WebSite',
-  '/about': 'Person',
-  '/fr/a-propos': 'Person',
+  '/about': 'ProfilePage',
+  '/fr/a-propos': 'ProfilePage',
 }
 
 const BLOG_DIR = fileURLToPath(new URL('../src/content/blog', import.meta.url))
@@ -336,6 +336,8 @@ test.describe('the URL a page names for itself', () => {
       expect(blocks.length, `${route} carries no block, so this checked nothing`).toBeGreaterThan(0)
       for (const url of siteUrls(blocks.map((b) => JSON.parse(b)))) {
         if (/\.[a-z0-9]+$/i.test(new URL(url).pathname)) continue
+        // An `@id` with a fragment names an entity, not a page.
+        if (new URL(url).hash) continue
         expect(url, `${route} structured data`).toMatch(/\/$/)
       }
     }
