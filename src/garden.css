@@ -137,30 +137,6 @@
   color: var(--link);
   flex: none;
 }
-.service details {
-  margin-top: 8px;
-}
-.service .answer {
-  background: var(--surface);
-  padding: 24px;
-  margin-top: 8px;
-  border-radius: var(--radius);
-}
-.service h4 {
-  font-size: 21px;
-  font-weight: 600;
-  margin-bottom: 10px;
-}
-.service .answer p {
-  font-size: 16px;
-}
-.service summary {
-  color: var(--link);
-  gap: 10px;
-  justify-content: start;
-  font-size: 15px;
-  font-weight: 500;
-}
 .steps > div {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -710,9 +686,6 @@ th {
 .prose :is(th, td).num {
   text-align: right;
 }
-.service table {
-  margin-block: 14px;
-}
 .reading-end {
   display: flex;
   justify-content: space-between;
@@ -914,9 +887,6 @@ th {
     justify-content: center;
     min-height: max(480px, calc(100svh - 200px));
   }
-  .service .answer {
-    padding: 14px;
-  }
   .faq summary {
     font-size: 17px;
     gap: 16px;
@@ -1022,38 +992,6 @@ th {
 :root[data-theme='dark'] .legal p.note {
   color: var(--muted);
 }
-
-/* Interactive states from the mockup. */
-.service details:not([open]) .opened,
-.service details[open] .closed {
-  display: none;
-}
-:root:not([data-theme='dark']) .service .answer {
-  background: #edefef;
-}
-.service .answer {
-  border-radius: 8px;
-  padding: 22px;
-}
-.service .answer p {
-  font-size: 15px;
-  line-height: 22px;
-}
-.service .answer p:first-of-type {
-  color: var(--body);
-}
-.service .answer th {
-  background: none;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--body);
-}
-.service .answer :is(th, td):not(:first-child) {
-  text-align: right;
-}
-.service .answer td {
-  font-size: 15px;
-}
 .field-error:not([hidden]) {
   display: flex;
   gap: 6px;
@@ -1106,26 +1044,5 @@ th {
   }
   .contact-grid:has(.sent:not([hidden])) .email + .link {
     justify-content: flex-start;
-  }
-}
-
-.service .answer h4 {
-  font-size: 17px;
-  line-height: 1.3;
-  margin-bottom: 8px;
-}
-.service .answer table {
-  width: 100%;
-  margin-block: 12px;
-}
-.service .answer :is(th, td):first-child {
-  padding-left: 0;
-}
-.service .answer :is(th, td):last-child {
-  padding-right: 0;
-}
-@media (max-width: 719px) {
-  .service .answer {
-    padding: 16px;
   }
 }
