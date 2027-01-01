@@ -350,6 +350,41 @@ footer .profiles a {
   transform: scale(1.23);
   transform-origin: 60% 50%;
 }
+/* The living bonsai. `lib/bonsai-scene.ts` puts the canvas on the picture,
+   then the picture fades out under it. The text stays above the canvas. */
+.home-hero {
+  position: relative;
+}
+.home-hero > div {
+  position: relative;
+  z-index: 1;
+}
+.bonsai-live {
+  position: absolute;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  touch-action: pan-y;
+  cursor: grab;
+  pointer-events: none;
+}
+.bonsai-live:active {
+  cursor: grabbing;
+}
+/* The picture goes only after the canvas is opaque: no gap at mid-fade. If
+   the model stops, the picture is back at once. */
+.home-hero .art.is-live img {
+  opacity: 0;
+  transition: opacity 0s 0.5s;
+}
+.art.is-live ~ .bonsai-live {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (max-width: 719px) {
+  .bonsai-live {
+    display: none;
+  }
+}
 .home-hero h1 {
   font-family: 'Inter Variable', var(--font-sans);
   font-weight: 700;

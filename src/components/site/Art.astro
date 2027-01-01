@@ -6,8 +6,10 @@ interface Props {
   hero?: boolean
   eager?: boolean
   sizes?: string
+  /** Folder of a 3D model that may replace the picture. See `lib/bonsai.ts`. */
+  live?: string
 }
-const { name, hero = false, eager = false, sizes = '(max-width: 719px) 96px, 330px' } = Astro.props
+const { name, hero = false, eager = false, sizes = '(max-width: 719px) 96px, 330px', live } = Astro.props
 const art: Record<string, number[]> = dimensions
 const [width, height] = art[name] ?? []
 const url = (key: string, w: number) => withBase(`/garden/${key}-${w}.webp`)
@@ -16,7 +18,7 @@ const set = (key: string) =>
 ---
 
 {width && (
-  <picture class:list={['art', { 'hero-art': hero }]}>
+  <picture class:list={['art', { 'hero-art': hero }]} data-bonsai={live && withBase(live)}>
     {hero && (
       <source
         media="(max-width: 719px)"

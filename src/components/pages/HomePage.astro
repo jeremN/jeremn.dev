@@ -73,7 +73,7 @@ const icons = [
         </a>
       </div>
     </div>
-    <Art name="bonsai" hero eager sizes="(max-width:1000px) 36vw, 475px" />
+    <Art name="bonsai" hero eager sizes="(max-width:1000px) 36vw, 475px" live="/garden/bonsai" />
   </section>
   <section class="wrap block-section offers" id="prestations">
     <div class="section-title">
@@ -123,3 +123,9 @@ const icons = [
   </section>
   <Invitation lang={lang} />
 </Layout>
+
+<script>
+  import { bonsai } from '../../lib/bonsai'
+  const picture = document.querySelector<HTMLElement>('[data-bonsai]')
+  if (picture) bonsai(picture)
+</script>
