@@ -42,6 +42,14 @@ Do these steps one time.
    CONTACT_TO=<the verified destination address>
    ```
 
+   `CONTACT_TO` must be a verified destination address of Email Routing. To
+   list the verified addresses, run `npx wrangler email routing addresses list`.
+   If the address is not verified, the Worker answers 502 and logs
+   `contact: send failed (E_RECIPIENT_PLAN_RESTRICTED)`.
+
+   Alchemy reads this file only. It does not read the `.env` file at the root
+   of the repository.
+
 4. Read the plan, then deploy:
 
    ```bash
