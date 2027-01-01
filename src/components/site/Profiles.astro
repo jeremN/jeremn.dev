@@ -1,0 +1,14 @@
+---
+import { links } from '../../lib/cv'
+import { withBase } from '../../lib/base'
+---
+
+<div class="profiles">
+  {[links[1], links[2], links[0]].map(({ href, label }) => (
+    <a href={href} aria-label={label} title={label} rel="me">
+      <span
+        style={`mask: url('${withBase('/garden/' + label.toLowerCase() + '.svg')}') center/200% no-repeat`}
+      ></span>
+    </a>
+  ))}
+</div>

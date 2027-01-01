@@ -1,0 +1,67 @@
+---
+import type { Locale } from '../../i18n'
+import Layout from '../../layouts/Layout.astro'
+interface Props {
+  lang: Locale
+}
+const { lang } = Astro.props,
+  fr = lang === 'fr'
+const title = fr ? 'Projets.' : 'Projects.'
+const description = fr
+  ? 'Des outils et des expériences que je développe en dehors de mes missions.'
+  : 'Tools and experiments I build outside my client work.'
+const projects = [
+  {
+    name: 'Flakyness',
+    tag: 'Tests · TypeScript',
+    url: 'https://github.com/jeremN/flakyness',
+    text: fr
+      ? 'Repérer les tests Playwright qui échouent par intermittence au fil des exécutions en intégration continue.'
+      : 'Identify intermittent Playwright test failures across continuous integration runs.',
+  },
+  {
+    name: 'Estampe',
+    tag: fr ? 'Expérience interactive · JavaScript' : 'Interactive experiment · JavaScript',
+    url: 'https://jeremn.github.io/Lab/labs/estampe/',
+    text: fr
+      ? 'Explorer un paysage en mouvement et observer comment la lumière et la végétation changent au fil des saisons.'
+      : 'Explore a living landscape and watch the light and vegetation change with the seasons.',
+  },
+  {
+    name: 'Res Immobiles',
+    tag: fr ? 'Données publiques · TypeScript' : 'Open data · TypeScript',
+    url: 'https://github.com/jeremN/res-immobiles',
+    text: fr
+      ? 'Croiser les ventes immobilières, les diagnostics énergétiques et les aides à la rénovation pour étudier un investissement locatif.'
+      : 'Compare sales data, energy ratings and renovation grants to assess a rental investment.',
+  },
+]
+---
+
+<Layout lang={lang} title={`${title} · Jérémie Néhlil`} description={description}>
+  <section class="wrap page-body" id="projects">
+    <header class="page-head">
+      <h1>{title}</h1>
+      <p class="lead">{description}</p>
+    </header>
+    {projects.map(({ name, tag, url, text }) => (
+      <article class="project">
+        <div>
+          <h2>{name}</h2>
+          <small>{tag}</small>
+        </div>
+        <p>{text}</p>
+        <a class="link" href={url}>
+          {name === 'Estampe'
+            ? fr
+              ? 'Essayer Estampe'
+              : 'Try Estampe'
+            : fr
+              ? 'Voir sur GitHub'
+              : 'View on GitHub'}
+          <span class="sr-only"> · {name}</span> ↗
+        </a>
+      </article>
+    ))}
+  </section>
+</Layout>

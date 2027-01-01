@@ -1,232 +1,141 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content'
+import Icon from '../site/Icon.astro'
+import { getCollection, render } from 'astro:content'
 import Layout from '../../layouts/Layout.astro'
-import { readingTime } from '../../lib/reading-time'
 import { withBase, absolute, pageUrl } from '../../lib/base'
-import Underline from '../site/Underline.astro'
-import Doodle from '../site/Doodle.astro'
-import { illustrationForKey, articleAspectForKey } from '../../lib/article-illustrations'
 import { isVisible } from '../../lib/posts'
 import { getCopy, type Locale } from '../../i18n'
 import { articleLd } from '../../lib/structured-data'
-
+import { category, type Post } from '../../lib/garden'
+import PostCard from '../site/PostCard.astro'
+import EvalDiagram from '../site/EvalDiagram.astro'
 interface Props {
-  post: CollectionEntry<'blog'>
-  older: CollectionEntry<'blog'> | null
+  post: Post
+  older: Post | null
   lang: Locale
 }
-const { post, older, lang } = Astro.props
-const t = getCopy(lang, 'article')
-const { Content } = await render(post)
-// The pair, derived from the collection. ROUTE_MAP cannot hold it: it is a
-// static table and these routes only exist once the collection is read.
-// The draft filter is the same one both routes apply, and it has to be here
-// too: an unfiltered lookup pairs a published article with a draft twin, and
-// then advertises a URL the production build never writes.
-const twin = (await getCollection('blog', isVisible)).find(
-  (p) => p.data.translationKey === post.data.translationKey && p.data.lang !== post.data.lang,
-)
+const { post, older, lang } = Astro.props,
+  fr = lang === 'fr',
+  t = getCopy(lang, 'article')
+const { Content, headings } = await render(post)
+const toc = headings.filter((h) => h.depth === 2)
+const all = await getCollection('blog', isVisible)
+const twin = all.find((p) => p.data.translationKey === post.data.translationKey && p.data.lang !== lang)
 const alternates = twin
-  ? {
-      en: post.data.lang === 'en' ? `/blog/${post.id}` : `/blog/${twin.id}`,
-      fr: post.data.lang === 'fr' ? `/fr/blog/${post.id}` : `/fr/blog/${twin.id}`,
-    }
+  ? { en: `/blog/${fr ? twin.id : post.id}`, fr: `/fr/blog/${fr ? post.id : twin.id}` }
   : null
-// English keeps the comp's short month: 'SEP 17, 2026'.
-// French takes the LONG month, unlike `PostRow`'s stack. This line is one
-// running sentence, so a trimmed 'fr-FR' abbreviation reads as a word: '17
-// SEPT 2026' is '17 seven 2026', and 'AVR' and 'JUIL' are no better. Keeping
-// the period instead would fix the meaning but leave the ragged mix the stack
-// was trimmed to avoid, since 'fr-FR' abbreviates eight months and leaves four
-// bare. The long month removes both problems and is what French prose uses.
-// `PostRow` cannot follow: its column is 3.5rem wide and 'SEPTEMBRE' overflows.
-const date = post.data.publishedAt.toLocaleDateString(
-  lang === 'fr' ? 'fr-FR' : 'en-US',
-  lang === 'fr'
-    ? { year: 'numeric', month: 'long', day: 'numeric' }
-    : { year: 'numeric', month: 'short', day: 'numeric' },
-)
-// The article's own route, and the social card `npm run og` renders for it.
-// Keyed on the slug rather than on `translationKey`, unlike the illustration:
-// the card prints the article's own title, so a translation needs its own.
-const route = lang === 'fr' ? `/fr/blog/${post.id}` : `/blog/${post.id}`
-const ogImage = absolute(`/og/${post.id}.jpg`)
-const category = post.data.tags.join(' / ').toUpperCase()
-const readTime = readingTime(post.body, lang)
-// Curated, not exhaustive: only some posts have a drawn illustration yet, and
-// there is no reasonable fallback for the ones that don't (see the lib for why).
-// Keyed on `translationKey`, so a translated article reuses its twin's drawing
-// instead of duplicating the asset.
-const illustration = illustrationForKey(post.data.translationKey)
-// Each illustration keeps its own tight aspect ratio rather than a shared
-// one — see the lib for why.
-const illustrationAspect = articleAspectForKey(post.data.translationKey)
-const blogIndex = lang === 'fr' ? '/fr/blog' : '/blog'
+const blog = fr ? '/fr/blog' : '/blog',
+  route = `${blog}/${post.id}`,
+  ogImage = absolute(`/og/${post.id}.jpg`)
+const { title, description, publishedAt, translationKey } = post.data
+const others = all.filter((p) => p.data.lang === lang && p.id !== post.id)
+const related =
+  others.find(
+    (p) => translationKey === 'from-logs-to-evals' && p.data.translationKey === 'who-checks-the-agents-tests',
+  ) ??
+  others.find((p) => category(p) === category(post)) ??
+  older ??
+  others[0]
+const back = fr ? 'Tous les articles' : 'All articles',
+  contents = fr ? 'Dans cet article' : 'In this article'
 ---
+
 <Layout
   lang={lang}
   alternates={alternates}
-  title={`${post.data.title} · jeremn.dev`}
-  description={post.data.description}
+  title={`${title} · jeremn.dev`}
+  description={description}
   ogImage={ogImage}
-  article={{ publishedAt: post.data.publishedAt }}
-  jsonLd={articleLd({
-    lang,
-    abs: pageUrl,
-    route,
-    headline: post.data.title,
-    description: post.data.description,
-    publishedAt: post.data.publishedAt,
-    image: ogImage,
-  })}
- 
+  article={{ publishedAt }}
+  jsonLd={articleLd({ lang, abs: pageUrl, route, headline: title, description, publishedAt, image: ogImage })}
 >
-  {/* Same shell as Home's sections: `max-w-[1000px] px-6` leaves 952px of
-      content. The article used to top out at 68ch, which is the right measure
-      for PROSE and the wrong one for the header row: it capped the illustration
-      at a third of the size it was drawn at. The prose keeps 68ch below; only
-      the header row uses the full width; the prose and the onward link stay on
-      the reading measure, so their right edges line up. */}
-  {/* Top padding puts the back link's text on the same line as every
-      other page's eyebrow ("02 / …"), which sit under pt-16 / sm:pt-24 plus
-      their own padding; the link's 44px touch box centres its text 13px in. */}
-  <main class="relative z-10 mx-auto max-w-[1000px] px-6 pb-24 pt-14 sm:pt-22">
-    <div>
-      <a data-back href={withBase(blogIndex)} class="text-cta inline-flex min-h-touch min-w-touch items-center gap-2 font-mono text-label uppercase tracking-wider text-accent no-underline">
-        {t.backToIndex}
+  <div class="wrap">
+    <div class="article-intro">
+      <a class="link" data-back href={withBase(blog)}>
+        <Icon name="left" />{back}
       </a>
-
-      <div class="mt-10 flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
-        <div class="min-w-0">
-          <p data-article-meta class="font-mono text-label uppercase tracking-wider text-muted">
-            {date}{category && ` · ${category}`}
-          </p>
-
-          <h1 class="mt-4 max-w-[18ch] font-display text-4xl font-medium leading-[1.1] tracking-tight text-ink sm:text-5xl">
-            <span class="relative inline-block">
-              {post.data.title}
-              <Underline class="absolute -bottom-2 left-0 w-full text-accent" />
-            </span>
-          </h1>
-
-          {post.data.summary && (
-            <p class="mt-8 max-w-[44ch] font-sans text-base leading-relaxed text-muted">{post.data.summary}</p>
-          )}
-
-          <p class="mt-6 font-mono text-label uppercase tracking-wider text-muted">{readTime}</p>
-        </div>
-
-        {/* Width-anchored, exactly like the mobile variant below: the height
-            follows the drawing's own ratio, so no slot is part empty and no
-            drawing is shrunk to fit a box shared with eight others. The nine
-            ratios span 1.16 to 3.81, which is why one fixed box could never
-            suit them. 24rem leaves the title column ~520px, wider than the
-            404px it had before this row grew. */}
-        {illustration && (
-          <Doodle
-            name={illustration}
-            class="hidden shrink-0 text-ink lg:block lg:w-[24rem]"
-            style={`aspect-ratio: ${illustrationAspect}`}
-          />
+      <PostCard post={post} mode="article" />
+    </div>
+    <div class="reading">
+      <div>
+        {!!toc.length && (
+          <details class="toc-small">
+            <summary>{fr ? 'Sommaire' : 'Contents'}</summary>
+            <nav aria-label={contents}>
+              {toc.map((h) => (
+                <a href={'#' + h.slug}>{h.text}</a>
+              ))}
+            </nav>
+          </details>
         )}
-
-        {/* Full-bleed on mobile: -mx-6 cancels the main's own px-6 so the
-            illustration reaches both edges instead of sitting inset with the
-            rest of the column. */}
-        {illustration && (
-          <Doodle name={illustration} class="-mx-6 text-ink lg:hidden" style={`aspect-ratio: ${illustrationAspect}`} />
+        <article
+          class="prose"
+          data-copy={t.copy}
+          data-copied={t.copied}
+          data-copy-failed={t.copyFailed}
+          data-heading-anchor={t.headingAnchor}
+        >
+          <Content />
+        </article>
+        {translationKey === 'from-logs-to-evals' && (
+          <template id="eval-flow">
+            <EvalDiagram fr={fr} />
+          </template>
         )}
       </div>
-
-    {/* The four data- attributes carry the client script's strings across a
-        boundary it cannot import through. The script already reads this
-        element, so it needs no second lookup and no second copy of the copy. */}
-    <article
-      class="prose mt-10 min-w-0 max-w-[68ch] prose-p:text-[17px] prose-p:leading-[26px] lg:prose-p:text-base lg:prose-p:leading-[27px] prose-pre:rounded-lg prose-pre:border prose-pre:border-line prose-pre:text-label prose-pre:leading-[19px] lg:prose-pre:text-[13px] lg:prose-pre:leading-[22px]"
-      data-copy={t.copy}
-      data-copied={t.copied}
-      data-copy-failed={t.copyFailed}
-      data-heading-anchor={t.headingAnchor}
-    >
-      <Content />
-    </article>
-
-    {/* The comp offers one onward article, not two. `older` is the right one:
-        a reader who finished the newest post has nowhere newer to go, and
-        offering `newer` on an older post sends them backwards through a series. */}
-    {older && (
-      <nav data-keep-reading class="mt-24 max-w-[68ch] border-t border-line pt-10">
-        <span class="font-mono text-label uppercase tracking-wider text-accent">{t.keepReading}</span>
-        <a href={withBase(`${blogIndex}/${older.id}`)} class="group mt-4 flex items-end justify-between gap-8 no-underline">
-          <span class="max-w-[20ch] font-display text-3xl font-medium leading-tight text-ink transition-colors group-hover:text-accent sm:text-4xl">
-            {older.data.title}
-          </span>
-          <span aria-hidden="true" class="pb-2 text-2xl text-ink transition-colors duration-200 group-hover:text-accent">→</span>
-        </a>
-      </nav>
-    )}
+      <div class="article-followup">
+        <nav class="reading-end" aria-label={fr ? 'Fin de l’article' : 'End of article'}>
+          <a class="link" href={withBase(blog)}>
+            <Icon name="left" />{back}
+          </a>
+          <a href="#top" class="link">
+            {fr ? 'Haut de page' : 'Back to top'}<Icon name="up" />
+          </a>
+        </nav>
+        {related && (
+          <section class="related-section">
+            <h2 class="sr-only">{fr ? 'Sur le même sujet' : 'Related reading'}</h2>
+            <PostCard mode="related" post={related} />
+          </section>
+        )}
+      </div>
+      {!!toc.length && (
+        <nav aria-label={contents} class="toc">
+          <h2>{contents}</h2>
+          {toc.map((h) => (
+            <a href={'#' + h.slug}>{h.text}</a>
+          ))}
+        </nav>
+      )}
     </div>
-  </main>
+  </div>
 </Layout>
-
-<script>
-  // Progressive enhancement for the article reading view: a header bar
-  // (language label + copy button) on each code block, and hover-revealed
-  // permalinks on headings. Heading ids already exist server-side, so deep
-  // links work without this; the visible # is just an affordance.
-  const article = document.querySelector<HTMLElement>('article.prose')
-  if (article) {
-    // Read the labels off the server-rendered element rather than repeating
-    // them here. A client script cannot import the Astro dictionary, and a
-    // second copy would go stale one language at a time. ArticlePage always
-    // emits all four, so the assertions hold.
-    const ui = {
-      copy: article.dataset.copy!,
-      copied: article.dataset.copied!,
-      failed: article.dataset.copyFailed!,
-      headingAnchor: article.dataset.headingAnchor!,
-    }
-
-    article.querySelectorAll('pre').forEach((pre) => {
-      const figure = document.createElement('figure')
-      figure.className = 'code-block'
-      const head = document.createElement('div')
-      head.className = 'code-block__head'
-
-      const label = document.createElement('span')
-      label.className = 'code-block__lang'
-      label.textContent = (pre.dataset.language || '').toUpperCase()
-
-      const copy = document.createElement('button')
-      copy.type = 'button'
-      copy.className = 'code-block__copy'
-      copy.textContent = ui.copy
-      copy.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(pre.innerText)
-          copy.textContent = ui.copied
-          copy.classList.add('is-copied')
-        } catch {
-          copy.textContent = ui.failed
-        }
-        setTimeout(() => {
-          copy.textContent = ui.copy
-          copy.classList.remove('is-copied')
-        }, 1600)
-      })
-
-      head.append(label, copy)
-      pre.replaceWith(figure)
-      figure.append(head, pre)
-    })
-
-    article.querySelectorAll('h2[id], h3[id]').forEach((heading) => {
-      const anchor = document.createElement('a')
-      anchor.className = 'heading-anchor inline-flex min-h-touch min-w-touch items-center justify-center'
-      anchor.href = '#' + heading.id
-      anchor.setAttribute('aria-label', ui.headingAnchor)
-      anchor.textContent = '#'
-      heading.append(anchor)
-    })
+<style>
+  .article-intro {
+    position: relative;
+    padding-top: 38px;
   }
-</script>
+  .article-intro > a {
+    position: absolute;
+    top: 60px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+  }
+  .article-intro :global(.article > div) {
+    padding-top: 68px;
+  }
+  @media (max-width: 719px) {
+    .article-intro {
+      padding-top: 26px;
+    }
+    .article-intro > a {
+      position: static;
+    }
+    .article-intro :global(.article > div) {
+      padding: 0;
+    }
+  }
+</style>
+<script src="../../lib/reading.ts"></script>

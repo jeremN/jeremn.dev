@@ -20,11 +20,12 @@ import frCv from './fr/cv'
 
 export const LOCALES = ['en', 'fr'] as const
 export type Locale = (typeof LOCALES)[number]
-export const DEFAULT_LOCALE: Locale = 'en'
+export const DEFAULT_LOCALE: Locale = 'fr'
 
 /** English route -> French route. Values are the exact hrefs to emit. */
 export const ROUTE_MAP: Record<string, string> = {
-  '/': '/fr/',
+  '/en': '/fr/',
+  '/privacy': '/fr/mentions-legales',
   '/services': '/fr/services',
   '/about': '/fr/a-propos',
   '/contact': '/fr/contact',
@@ -34,7 +35,8 @@ export const ROUTE_MAP: Record<string, string> = {
 
 /** Drop a trailing slash so '/fr' and '/fr/' resolve to the same entry.
  *  The root keeps its slash: it is the shortest possible route. */
-const strip = (route: string): string => (route.length > 1 && route.endsWith('/') ? route.slice(0, -1) : route)
+const strip = (route: string): string =>
+  route.length > 1 && route.endsWith('/') ? route.slice(0, -1) : route
 
 const BY_EN = new Map(Object.entries(ROUTE_MAP).map(([en, fr]) => [strip(en), { en, fr }]))
 const BY_FR = new Map(Object.entries(ROUTE_MAP).map(([en, fr]) => [strip(fr), { en, fr }]))
@@ -50,8 +52,26 @@ export const alternatesFor = (route: string): { en: string; fr: string } | null 
   BY_EN.get(strip(route)) ?? BY_FR.get(strip(route)) ?? null
 
 const COPY = {
-  en: { home: enHome, services: enServices, about: enAbout, contact: enContact, freelance: enFreelance, blog: enBlog, article: enArticle, cv: enCv },
-  fr: { home: frHome, services: frServices, about: frAbout, contact: frContact, freelance: frFreelance, blog: frBlog, article: frArticle, cv: frCv },
+  en: {
+    home: enHome,
+    services: enServices,
+    about: enAbout,
+    contact: enContact,
+    freelance: enFreelance,
+    blog: enBlog,
+    article: enArticle,
+    cv: enCv,
+  },
+  fr: {
+    home: frHome,
+    services: frServices,
+    about: frAbout,
+    contact: frContact,
+    freelance: frFreelance,
+    blog: frBlog,
+    article: frArticle,
+    cv: frCv,
+  },
 } as const
 
 export type Page = keyof (typeof COPY)['en']

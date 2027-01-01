@@ -10,11 +10,10 @@
 // The route carries `noindex` and is excluded from the sitemap (astro.config.mjs).
 import { getCollection, type CollectionEntry } from 'astro:content'
 import '../../styles.css'
-import Doodle from '../../components/site/Doodle.astro'
-import { illustrationForKey } from '../../lib/article-illustrations'
+import Art from '../../components/site/Art.astro'
 import { isVisible } from '../../lib/posts'
 import { getProfile } from '../../lib/cv'
-import { getCopy, type Locale } from '../../i18n'
+import type { Locale } from '../../i18n'
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', isVisible)
@@ -34,7 +33,6 @@ interface Props {
 }
 const { post, lang } = Astro.props as Props
 const profile = getProfile(lang)
-const home = getCopy(lang, 'home')
 
 // The same long-month rule the article page follows, and for the same reason.
 const date = post
@@ -47,13 +45,16 @@ const date = post
   : ''
 const eyebrow = post
   ? [date, post.data.tags.join(' / ')].filter(Boolean).join(' · ')
-  : home.availability
+  : lang === 'fr'
+    ? 'Développement web · Agents IA'
+    : 'Web development · AI agents'
 const heading = post ? post.data.title : profile.name
 // The byline. On an article it says who wrote it, which the card otherwise
 // never states; on the site card the name is already the heading.
 const tail = post ? `${profile.name} · ${profile.title}` : profile.title
-const illustration = post ? illustrationForKey(post.data.translationKey) : 'xiaohei-hero'
+const illustration = post?.data.translationKey ?? 'bonsai'
 ---
+
 <!doctype html>
 {/* The card is a fixed image. It has no viewer and no theme preference, so it
     pins the light palette rather than inheriting `prefers-color-scheme` from
@@ -96,9 +97,9 @@ const illustration = post ? illustrationForKey(post.data.translationKey) : 'xiao
           <p class="mt-8 max-w-[34ch] font-sans text-2xl leading-snug text-muted">{tail}</p>
         </div>
 
-        {illustration && (
-          <Doodle name={illustration} class="h-[22rem] w-[22rem] shrink-0 text-ink" />
-        )}
+        <div class="w-[380px] shrink-0">
+          <Art name={illustration} eager sizes="760px" />
+        </div>
       </div>
     </div>
   </body>

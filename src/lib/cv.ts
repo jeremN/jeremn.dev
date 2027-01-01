@@ -18,8 +18,8 @@ const say = (value: Localised, lang: Locale): string => value[lang]
 
 export const profile = {
   name: 'Jérémie Néhlil',
-  title: 'Senior fullstack JavaScript engineer',
-  lead: 'Senior fullstack JavaScript engineer. Frontends in SvelteKit, Next.js, React and TanStack Start, plus the Node backends behind them. Shipping for product teams and agencies since 2016.',
+  title: 'Independent fullstack developer',
+  lead: 'Independent fullstack developer. Frontends in SvelteKit, Next.js, React and TanStack Start, plus the Node backends behind them. Shipping for product teams and agencies since 2016.',
   location: 'Near Paris (Sorel-Moussel), France',
   languages: 'French (native), English (professional)',
   email: 'jeremie.nehlil.freelance@proton.me',
@@ -28,8 +28,8 @@ export const profile = {
 // The French twin. The email is identical in both: it is not a copy-paste slip.
 const profileFr: typeof profile = {
   name: 'Jérémie Néhlil',
-  title: 'Développeur fullstack JavaScript senior',
-  lead: "Développeur fullstack JavaScript senior. Des interfaces en SvelteKit, Next.js, React et TanStack Start, et les backends Node derrière. Je livre pour des équipes produit et des agences depuis 2016.",
+  title: 'Développeur fullstack indépendant',
+  lead: 'Développeur fullstack JavaScript senior. Des interfaces en SvelteKit, Next.js, React et TanStack Start, et les backends Node derrière. Je livre pour des équipes produit et des agences depuis 2016.',
   location: 'Près de Paris (Sorel-Moussel), France',
   languages: 'Français (langue maternelle), anglais (professionnel)',
   email: 'jeremie.nehlil.freelance@proton.me',
@@ -93,7 +93,7 @@ const EXPERIENCES: SourceExperience[] = [
     location: 'Levallois-Perret',
     blurb: {
       en: 'B2B SaaS for price and capacity forecasting across transport and logistics. Feature work on the Next.js platform and back office, GraphQL on the client via React Query, front-end quality and tests.',
-      fr: "SaaS B2B de prévision des prix et des capacités dans le transport et la logistique. Développement de fonctionnalités sur la plateforme Next.js et le back office. GraphQL côté client via React Query, qualité et tests front-end.",
+      fr: 'SaaS B2B de prévision des prix et des capacités dans le transport et la logistique. Développement de fonctionnalités sur la plateforme Next.js et le back office. GraphQL côté client via React Query, qualité et tests front-end.',
     },
     stack: ['Next.js', 'React', 'React Query', 'GraphQL', 'TypeScript', 'Cypress'],
   },
@@ -117,7 +117,7 @@ const EXPERIENCES: SourceExperience[] = [
     location: 'Paris',
     blurb: {
       en: 'Régie developer at a digital agency / ESN, placed on client missions across the period. Front and fullstack in TypeScript / Node.js, with test setup on the client projects.',
-      fr: "Développeur en régie dans une agence digitale / ESN, placé sur des missions clients sur toute la période. Front et fullstack en TypeScript / Node.js, avec le setup des tests sur les projets clients.",
+      fr: 'Développeur en régie dans une agence digitale / ESN, placé sur des missions clients sur toute la période. Front et fullstack en TypeScript / Node.js, avec le setup des tests sur les projets clients.',
     },
     stack: ['TypeScript', 'Node.js', 'React', 'SvelteKit'],
     missions: [
@@ -126,7 +126,7 @@ const EXPERIENCES: SourceExperience[] = [
         period: '2020–23',
         blurb: {
           en: 'Rebuild of the France 3 régions and La 1ère sites, centred on web performance for high-traffic audiences: PWA architecture, Core Web Vitals, bundle and cache work.',
-          fr: "Refonte des sites France 3 régions et La 1ère, centrée sur la web performance pour des audiences à fort trafic : architecture PWA, Core Web Vitals, travail sur les bundles et le cache.",
+          fr: 'Refonte des sites France 3 régions et La 1ère, centrée sur la web performance pour des audiences à fort trafic : architecture PWA, Core Web Vitals, travail sur les bundles et le cache.',
         },
         stack: ['SvelteKit', 'Node.js', 'Symfony', 'PWA'],
         note: {
@@ -139,7 +139,7 @@ const EXPERIENCES: SourceExperience[] = [
         period: '2018–19',
         blurb: {
           en: 'Front-end on the Revbell and Gaia products, with R&D on data visualisation (d3.js).',
-          fr: "Front-end sur les produits Revbell et Gaia, avec de la R&D sur la data visualisation (d3.js).",
+          fr: 'Front-end sur les produits Revbell et Gaia, avec de la R&D sur la data visualisation (d3.js).',
         },
         stack: ['React', 'd3.js', 'JavaScript'],
       },
@@ -185,10 +185,19 @@ export const getExperiences = (lang: Locale): Experience[] =>
 // The items are product names and stay as they are. Only the group heading is
 // prose, so only it carries a pair.
 const STACK: { label: Localised; items: string[] }[] = [
-  { label: { en: 'Frontend', fr: 'Frontend' }, items: ['SvelteKit', 'Svelte', 'Next.js', 'React', 'TanStack Start', 'TypeScript'] },
+  {
+    label: { en: 'Frontend', fr: 'Frontend' },
+    items: ['SvelteKit', 'Svelte', 'Next.js', 'React', 'TanStack Start', 'TypeScript'],
+  },
   { label: { en: 'Backend', fr: 'Backend' }, items: ['Node', 'Fastify', 'GraphQL', 'REST'] },
-  { label: { en: 'Quality', fr: 'Qualité' }, items: ['Vitest', 'Jest', 'Playwright', 'Cypress', 'Pact', 'MSW', 'Storybook'] },
-  { label: { en: 'CI/CD & Ops', fr: 'CI/CD et ops' }, items: ['GitLab CI', 'GitHub Actions', 'Docker', 'Vite'] },
+  {
+    label: { en: 'Quality', fr: 'Qualité' },
+    items: ['Vitest', 'Jest', 'Playwright', 'Cypress', 'Pact', 'MSW', 'Storybook'],
+  },
+  {
+    label: { en: 'CI/CD & Ops', fr: 'CI/CD et ops' },
+    items: ['GitLab CI', 'GitHub Actions', 'Docker', 'Vite'],
+  },
   { label: { en: 'Also', fr: 'Divers' }, items: ['Web Performance', 'i18n', 'SEO', 'Agile'] },
 ]
 
@@ -200,8 +209,16 @@ export const stack = STACK.map((g) => ({ items: g.items }))
 // The school names are proper nouns. Only what the course was called in plain
 // words gets a translation.
 const EDUCATION: { year: string; title: string; detail: Localised }[] = [
-  { year: '2016', title: 'WebForce3', detail: { en: 'Web developer / integrator', fr: 'Développeur / intégrateur web' } },
-  { year: '2010', title: 'SAE Institute Paris', detail: { en: 'Digital Film & Multimedia', fr: 'Digital Film & Multimedia' } },
+  {
+    year: '2016',
+    title: 'WebForce3',
+    detail: { en: 'Web developer / integrator', fr: 'Développeur / intégrateur web' },
+  },
+  {
+    year: '2010',
+    title: 'SAE Institute Paris',
+    detail: { en: 'Digital Film & Multimedia', fr: 'Digital Film & Multimedia' },
+  },
 ]
 
 export const getEducation = (lang: Locale) => EDUCATION.map((e) => ({ ...e, detail: say(e.detail, lang) }))

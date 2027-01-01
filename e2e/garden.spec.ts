@@ -1,0 +1,53 @@
+import { test, expect } from '@playwright/test'
+import { BASE } from '../site.config.mjs'
+
+test('French entry point, mobile keyboard, language and theme', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
+  await page.goto(`${BASE}/`)
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr')
+  await expect(page.locator('.home-hero img')).toBeHidden()
+  const menu = page.locator('#menu-open')
+  await menu.press('Enter')
+  await expect(page.locator('#navigation')).toBeVisible()
+  await page.locator('#theme-toggle').click()
+  await page.keyboard.press('Escape')
+  await expect(menu).toBeFocused()
+  await expect(page.locator('#navigation')).toBeHidden()
+  await menu.click()
+  await page.locator('.lang').click()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+})
+
+for (const width of [390, 834, 1280]) {
+  test(`blog progressively reveals unique posts and preserves history at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto(`${BASE}/fr/blog/`)
+    const cards = page.locator('#posts > a:visible')
+    if (width === 390) {
+      await expect(cards).toHaveCount(4)
+      await page.locator('.load').scrollIntoViewIfNeeded()
+    }
+    await expect(cards).toHaveCount(8)
+    await page.locator('.load button').click()
+    await expect(cards).toHaveCount(12)
+    expect(
+      await page.locator('a.post').evaluateAll((els) => new Set(els.map((e) => e.getAttribute('href'))).size),
+    ).toBe(13)
+    await cards.last().click()
+    await expect(page.locator('article.prose')).toBeVisible()
+    await page.goBack()
+    await expect(cards).toHaveCount(12)
+    await expect(cards.last()).toBeInViewport()
+  })
+}
+
+test('article diagram, anchors and sticky section marker', async ({ page }) => {
+  await page.goto(`${BASE}/fr/blog/des-logs-aux-evals/`)
+  await expect(page.locator('.workflow li')).toHaveCount(3)
+  const target = page.locator('.toc a').nth(2)
+  await target.click()
+  await expect(target).toHaveAttribute('aria-current', 'location')
+  await expect(page.locator('article h2').nth(2)).toBeInViewport()
+})

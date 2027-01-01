@@ -1,573 +1,987 @@
-/* Self-hosted fonts (no external Google Fonts <link> — avoids render-blocking
-   third-party request + the Semgrep external-resource/SRI finding).
-   A font file is only downloaded when rendered text matches it, so a page
-   never fetches a face it does not use. */
-@import "@fontsource-variable/newsreader";
-@import "@fontsource-variable/newsreader/standard-italic.css";
-@import "@fontsource-variable/geist";
-@import "@fontsource-variable/geist-mono";
-@import "tailwindcss";
-@plugin "@tailwindcss/typography";
-
-/* Redefine the built-in `hover:`/`group-hover:` variant so every hover
-   utility in this file and in markup only fires for a real mouse. Without
-   this, tapping a link on a touch device triggers :hover and the color
-   change sticks until the next tap elsewhere — the "sticky hover" bug. */
-@custom-variant hover {
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      @slot;
-    }
-  }
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+@import '@fontsource-variable/inter/wght.css';
+@import 'tailwindcss';
+@import './garden.css';
+@theme inline {
+  --font-sans: 'Geist Variable', sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: 'Geist Mono Variable', monospace;
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-accent: var(--link);
+  --color-xiaohei-red: var(--error);
+  --spacing-touch: 44px;
 }
-
-/* `static` forces every declared variable into the built CSS. Tailwind v4
-   drops an unused @theme variable, and butter, lavender, and the
-   --color-xiaohei-* tokens below feed SVG illustrations, not any class in
-   this repo. */
-@theme static {
-  /* Palette — design system v2, "Editorial Flow". Light is canonical.
-     `accent` is the code name for the system's Electric. It must keep this
-     name: nine markup files use the `text-accent` utility, and removing the
-     token would delete the utility.
-     Electric is lifted on dark because #145BFF only reaches 3.5:1 there. */
-  --color-ground: light-dark(#faf8f3, #14120e);
-  --color-surface: light-dark(#ffffff, #1e1b16);
-  --color-ink: light-dark(#071b46, #f1ece1);
-  --color-muted: light-dark(#5a6480, #a69c89);
-  --color-accent: light-dark(#145bff, #759fff);
-  --color-line: light-dark(#d9dce3, #2b2721);
-
-  /* Contact actions use a light accent fill in the dark theme. */
-  --color-action: light-dark(#071b46, #759fff);
-  --color-on-action: light-dark(#ffffff, #14120e);
-  --color-selected: light-dark(#071b46, #173e91);
-  --color-on-selected: #ffffff;
-
-  --text-label: 0.75rem;
-  --text-label--line-height: 1.5;
-  --spacing-touch: 2.75rem;
-
-  /* Illustration accents only. Never a button, never a text colour: lavender
-     measures 3.09:1 on the dark ground and would fail AA. */
-  --color-butter: light-dark(#f8dea0, #b08d3b);
-  --color-lavender: light-dark(#ded6f5, #6a54ab);
-
-  /* Xiaohei illustration accents only. Two distinct light-mode navies both
-     lighten to the same dark-mode value in the source design. */
-  --color-xiaohei-navy: light-dark(#2a44aa, #8eacff);
-  --color-xiaohei-code-navy: light-dark(#0f308a, #8eacff);
-  /* A third accent from the Article illustrations: a lighter sky blue, kept
-     apart from the two navies above because its source design lightens to a
-     different dark-mode value. */
-  --color-xiaohei-sky: light-dark(#5087af, #7fc3f1);
-
-  /* The reworked "best model still needs rules" illustration draws a bundle of
-     tangled cables, five colours in play. Every pair below was read off the
-     light frame and its dark twin in the comp, not chosen here. Illustration
-     only: the light teal and amber sit near 3:1 on the light ground, so they
-     would fail AA as text. */
-  --color-xiaohei-red: light-dark(#c63d2b, #ff735c);
-  --color-xiaohei-teal: light-dark(#007d6e, #53d7bb);
-  --color-xiaohei-amber: light-dark(#a66300, #f5bd55);
-  --color-xiaohei-blue: light-dark(#1f5fbf, #73a7ff);
-  --color-xiaohei-violet: light-dark(#6845c7, #b99cff);
-
-  /* The single accent of the "everything the free tier decided" illustration:
-     the ration line that threads the whole scene. Read off the light frame and
-     its dark twin in the comp, like the pairs above. */
-  --color-xiaohei-orange: light-dark(#e56a1c, #ff6a3d);
-
-  /* Illustration stroke width. Light strokes on a dark ground optically bloom
-     and read heavier at the same width, so dark draws them thinner. This is
-     the only place where dark needs different geometry rather than a
-     different colour. */
-  --doodle-stroke: 1.6;
-
-  /* Type — the serif creates personality, the sans carries usability, the
-     monospace is an accent and never the default voice. */
-  --font-display: "Newsreader Variable", Georgia, serif;
-  --font-sans: "Geist Variable", system-ui, sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
-}
-
-/* ── Theme resolution, three states ───────────────────────────────────────
-   `light dark` lets the OS preference govern when the visitor has made no
-   choice. The data-theme attribute pins either theme and wins in both
-   directions. Unlayered on purpose so it beats the @theme defaults
-   regardless of cascade layers. */
 :root {
-  color-scheme: light dark;
-}
-:root[data-theme="light"] {
+  --jour-fond: #fcfcfa;
+  --jour-surface: #f5f6f4;
+  --jour-titre: #101d2b;
+  --jour-corps: #394858;
+  --jour-secondaire: #526174;
+  --jour-lien: #193fe7;
+  --jour-bord: #878a88;
+  --jour-trait: #d5dad7;
+  --jour-champ: #fff;
+  --paper: var(--jour-fond);
+  --surface: var(--jour-surface);
+  --ink: var(--jour-titre);
+  --body: var(--jour-corps);
+  --muted: var(--jour-secondaire);
+  --link: var(--jour-lien);
+  --edge: var(--jour-bord);
+  --line: var(--jour-trait);
+  --field: var(--jour-champ);
+  --button: var(--ink);
+  --inverse: white;
+  --footer: #101d2b;
+  --error: #ac2c21;
+  --table: #101d2b08;
+  --gutter: clamp(36px, calc(10vw - 52px), 76px);
+  --radius: 5px;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --section: 64px;
   color-scheme: light;
+  scrollbar-gutter: stable;
+  scroll-padding-top: 32px;
 }
-:root[data-theme="dark"] {
+
+:root[data-theme='dark'] {
+  --paper: #101a26;
+  --surface: #162331;
+  --ink: #f7f3e8;
+  --body: #d8dfe6;
+  --muted: #b1becf;
+  --link: #92b2ff;
+  --edge: #788a9d;
+  --line: #354351;
+  --field: #192838;
+  --button: #f3efdf;
+  --inverse: #101d2b;
+  --footer: #0a121c;
+  --error: #ffaba1;
+  --table: #1c2d3f;
   color-scheme: dark;
 }
-
-/* The dark stroke correction follows the same three states as the palette:
-   the OS preference governs when the visitor has made no choice, and
-   data-theme pins it in either direction. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --doodle-stroke: 1.45;
-  }
-}
-:root[data-theme="dark"] {
-  --doodle-stroke: 1.45;
-}
-
-/* Doodle stroke weights. The .ds class takes the theme's base width; .ds--thin
-   is a deliberately lighter stroke within the same asset. The numeric
-   stroke-width attribute in each .svg stays as the no-CSS fallback and carries
-   the same proportion. A CSS variable inside an SVG presentation attribute is
-   not reliably substituted, so the token is applied here instead. */
-[data-doodle] .ds {
-  stroke-width: var(--doodle-stroke);
-}
-[data-doodle] .ds--thin {
-  stroke-width: calc(var(--doodle-stroke) * 0.7);
-}
-
-
-body {
-  background-color: var(--color-ground);
-  color: var(--color-ink);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-@media (prefers-reduced-motion: no-preference) {
+@supports not (scrollbar-gutter: stable) {
   html {
-    scroll-behavior: smooth;
+    overflow-y: scroll;
   }
 }
-
-/* Keyboard focus visibility — links are underline-free, so this matters. */
-:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
-  border-radius: 3px;
+body {
+  font-family: var(--font-sans);
+  background: var(--paper);
+  color: var(--ink);
+  letter-spacing: -0.012em;
+  line-height: 1.5;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
 }
-
-/* Typographic niceties — balance display headings, prettify body wrapping. */
+main {
+  flex: 1;
+  outline: none;
+}
+main > * {
+  min-width: 0;
+}
+.wrap {
+  width: min(calc(100% - 2 * var(--gutter)), 1128px);
+  margin-inline: auto;
+}
 h1,
 h2,
 h3 {
-  text-wrap: balance;
-}
-p {
+  line-height: 1.13;
   text-wrap: pretty;
 }
-
-@layer components {
-  /* Mobile side panel (native <dialog>). Slides in from the right; the
-     exit animates too, via allow-discrete on display/overlay. Browsers
-     without @starting-style simply show and hide it instantly. */
-  /* A fixed navy-black scrim, not the ink token: dark ink is a light
-     cream, which would wash the page out instead of dimming it. */
-  .mobile-menu::backdrop {
-    background-color: rgb(7 10 20 / 0.45);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .mobile-menu,
-    .mobile-menu::backdrop {
-      transition:
-        transform 0.28s cubic-bezier(0.32, 0.72, 0, 1),
-        opacity 0.28s ease,
-        display 0.28s allow-discrete,
-        overlay 0.28s allow-discrete;
-    }
-    .mobile-menu {
-      transform: translateX(100%);
-    }
-    .mobile-menu[open] {
-      transform: translateX(0);
-    }
-    @starting-style {
-      .mobile-menu[open] {
-        transform: translateX(100%);
-      }
-    }
-    .mobile-menu::backdrop {
-      opacity: 0;
-    }
-    .mobile-menu[open]::backdrop {
-      opacity: 1;
-    }
-    @starting-style {
-      .mobile-menu[open]::backdrop {
-        opacity: 0;
-      }
-    }
-  }
-  html:has(.mobile-menu[open]) {
-    overflow: hidden;
-  }
-
-  .site-nav-label {
-    font-size: var(--text-label);
-    line-height: 1.5;
-  }
-  @media (min-width: 40rem) {
-    .site-nav-label {
-      font-size: 0.875rem;
-    }
-  }
-
-  /* These classes work on native links and buttons. Hover shifts the fill
-     toward the accent colour instead of dropping opacity — a solid button
-     fading to translucent reads as disabling, not responding. Press scales
-     the whole button (0.97): visible feedback that a translateY(1px) barely
-     shows at this size, and it moves the arrow glyph with the label for free. */
-  .button-primary,
-  .button-secondary {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
-    min-width: var(--spacing-touch);
-    min-height: 3rem;
-    padding: 0.75rem 1.25rem;
-    border: 1px solid transparent;
-    border-radius: 3px;
-    font-family: var(--font-sans);
-    font-size: 0.8125rem;
-    font-weight: 700;
-    line-height: 1.5;
-    text-align: center;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease-out;
-  }
-  .button-primary {
-    background-color: var(--color-action);
-    color: var(--color-on-action);
-  }
-  .button-secondary {
-    border-color: var(--color-muted);
-    background-color: transparent;
-    color: var(--color-ink);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .button-primary:hover {
-      background-color: color-mix(in srgb, var(--color-action) 82%, var(--color-accent));
-    }
-    .button-secondary:hover {
-      border-color: var(--color-ink);
-      background-color: color-mix(in srgb, var(--color-ink) 6%, transparent);
-    }
-  }
-  .button-primary:active,
-  .button-secondary:active {
-    transform: scale(0.97);
-  }
-
-  /* Same fill-shift-on-hover, scale-on-press treatment for the two CTA
-     buttons that predate .button-primary/.button-secondary and sit on their
-     own background (a dark panel's cream button, a light page's ink button). */
-  .cta-fill-dark,
-  .cta-fill-light {
-    transition: background-color 0.15s ease, transform 0.12s ease-out;
-  }
-  .cta-fill-dark {
-    background-color: var(--color-ink);
-  }
-  .cta-fill-light {
-    background-color: var(--color-ground);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .cta-fill-dark:hover {
-      background-color: color-mix(in srgb, var(--color-ink) 82%, var(--color-accent));
-    }
-    .cta-fill-light:hover {
-      background-color: color-mix(in srgb, var(--color-ground) 82%, var(--color-accent));
-    }
-  }
-  .cta-fill-dark:active,
-  .cta-fill-light:active {
-    transform: scale(0.97);
-  }
-
-  /* CTA arrow (Arrow.astro). Cap height of the surrounding text; the
-     CTA's flex row centres it on the capitals. */
-  .cta-arrow {
-    flex-shrink: 0;
-    height: 0.72em;
-    width: auto;
-    aspect-ratio: 12 / 10;
-  }
-
-  /* Text-only CTAs ("More about how I work →", the article back-link): an
-     underline grows in from the left via scaleX instead of fading the whole
-     link to 70% opacity. Transform-only, no layout shift. */
-  .text-cta {
-    position: relative;
-    padding-bottom: 2px;
-    transition: color 0.15s ease;
-  }
-  .text-cta::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 1px;
-    background: currentColor;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .text-cta:hover::after {
-      transform: scaleX(1);
-    }
-  }
-
-  /* ── Article reading view ─────────────────────────────────────────────── */
-
-  /* Code block: a mono header bar (language + copy) injected client-side,
-     fused to the highlighted <pre> below it. */
-  .code-block {
-    margin: 1.5rem 0;
-  }
-  /* The colours below are literal, not tokens. Shiki always renders the <pre>
-     in `github-dark` (astro.config.mjs), so the header matches it in both
-     themes instead of following the page palette. Revert to tokens once
-     Shiki gets a light theme. Measured contrast: #8b949e on #24292e is
-     4.77:1, and #759fff on #24292e is 5.70:1. Both clear WCAG AA. */
-  .code-block__head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.45rem 0.8rem;
-    background: #24292e;
-    border: 1px solid #30363d;
-    border-bottom: 0;
-    border-radius: 0.5rem 0.5rem 0 0;
-  }
-  .code-block__lang {
-    font-family: var(--font-mono);
-    font-size: var(--text-label);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #8b949e;
-  }
-  .code-block__copy {
-    font-family: var(--font-mono);
-    font-size: var(--text-label);
-    min-width: var(--spacing-touch);
-    min-height: var(--spacing-touch);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #8b949e;
-    cursor: pointer;
-    transition: color 0.2s ease;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .code-block__copy:hover {
-      color: #759fff;
-    }
-  }
-  .code-block__copy.is-copied {
-    color: #759fff;
-  }
-  .code-block > pre {
-    margin: 0 !important;
-    border-top: 0 !important;
-    border-top-left-radius: 0 !important;
-    border-top-right-radius: 0 !important;
-  }
-
-  /* Heading anchor needs a positioning context + clearance below the header. */
-  .prose :is(h2, h3) {
-    position: relative;
-    scroll-margin-top: 6rem;
-  }
-}
-
-/* The rules below override @tailwindcss/typography and Tailwind utilities, so
-   they sit UNLAYERED on purpose: an unlayered normal declaration outranks every
-   cascade layer (the plugin's prose styles and the utilities layer included).
-   When these lived in @layer components they silently lost — backticks, link
-   underlines and blockquote italics all came back. */
-
-/* Heading permalinks — a trailing # revealed on hover/keyboard focus. */
-.prose a.heading-anchor {
-  margin-left: 0.4em;
-  color: var(--color-line);
-  text-decoration: none;
-  opacity: 0;
-  transition: opacity 0.15s ease, color 0.15s ease;
-}
-.prose a.heading-anchor:focus-visible {
-  opacity: 1;
-}
-@media (hover: hover) and (pointer: fine) {
-  .prose :is(h2, h3):hover a.heading-anchor {
-    opacity: 1;
-  }
-  .prose a.heading-anchor:hover {
-    color: var(--color-accent);
-  }
-}
-
-/* Article body colours follow the theme tokens, so the reading view works in
-   both themes without prose-invert (whose palette is hard-coded for dark). */
-.prose {
-  --tw-prose-body: color-mix(in srgb, var(--color-ink) 80%, var(--color-ground));
-  --tw-prose-headings: var(--color-ink);
-  --tw-prose-lead: var(--color-muted);
-  --tw-prose-bold: var(--color-ink);
-  --tw-prose-counters: var(--color-muted);
-  --tw-prose-bullets: var(--color-line);
-  --tw-prose-hr: var(--color-line);
-  --tw-prose-quotes: var(--color-muted);
-  --tw-prose-quote-borders: var(--color-accent);
-  --tw-prose-captions: var(--color-muted);
-  --tw-prose-code: var(--color-ink);
-  --tw-prose-th-borders: var(--color-line);
-  --tw-prose-td-borders: var(--color-line);
-}
-
-/* Prose tone — gold links, calm blockquote, inline-code chips, drop-cap lede. */
-.prose a:not(.heading-anchor) {
-  color: var(--color-accent);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-@media (hover: hover) and (pointer: fine) {
-  .prose a:not(.heading-anchor):hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
-  }
-}
-.prose blockquote {
-  border-left-color: var(--color-accent);
-  color: var(--color-muted);
-  font-style: normal;
+h1 {
   font-weight: 400;
+  font-size: clamp(44px, 5vw, 64px);
+  letter-spacing: -0.042em;
 }
-.prose :not(pre) > code {
-  background: var(--color-surface);
-  border: 1px solid var(--color-line);
-  border-radius: 0.3rem;
-  padding: 0.08rem 0.35rem;
-  font-size: 0.85em;
+h2 {
   font-weight: 400;
-  color: var(--color-ink);
+  letter-spacing: -0.041em;
+  font-size: clamp(34px, 3.44vw, 44px);
 }
-.prose :not(pre) > code::before,
-.prose :not(pre) > code::after {
-  content: none;
-}
-.prose > p:first-child::first-letter {
-  float: left;
-  margin-right: 0.09em;
-  padding-top: 0.02em;
-  font-family: var(--font-display);
+h3 {
+  font-size: 22px;
+  letter-spacing: -0.03em;
   font-weight: 600;
-  font-size: 3.1rem;
-  line-height: 0.78;
-  color: var(--color-ink);
+  line-height: 1.24;
 }
-
-/* The pressed state controls the filter fill and its text colour. */
-.filter-tab,
-.tag {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: var(--spacing-touch);
-  min-height: var(--spacing-touch);
-  padding: 0.625rem 0.75rem;
-  border: 1px solid var(--color-line);
-  background-color: var(--color-surface);
-  color: var(--color-ink);
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  font-weight: 500;
-  line-height: 1.5;
-  text-transform: uppercase;
-}
-.tag {
-  border-radius: 9999px;
-}
-.filter-tab {
+a,
+button,
+summary {
+  touch-action: manipulation;
   cursor: pointer;
 }
-@media (min-width: 40rem) {
-  .filter-tab {
-    padding-inline: 1rem;
-    background-color: transparent;
+a,
+button {
+  transition:
+    color 130ms ease,
+    background-color 130ms ease,
+    transform 120ms var(--ease);
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+.scroll-table:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+.skip {
+  position: fixed;
+  z-index: 10;
+  top: 10px;
+  left: 10px;
+  transform: translateY(-160%);
+  background: var(--paper);
+  padding: 12px;
+}
+.skip:focus {
+  transform: none;
+}
+#site-header {
+  padding-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 400;
+  position: relative;
+  z-index: 2;
+}
+#navigation,
+.menu-content {
+  display: contents;
+}
+#site-header nav,
+.tools,
+.profiles,
+.profiles a,
+.tools button,
+.lang,
+footer > .wrap,
+.actions,
+.section-title,
+.button-primary,
+.brand {
+  display: flex;
+  align-items: center;
+}
+#site-header nav {
+  gap: clamp(16px, 2.25vw, 29px);
+}
+#site-header a,
+#site-header button,
+footer a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+#site-header [hidden],
+body [hidden] {
+  display: none !important;
+}
+.brand {
+  justify-self: start;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+.tools {
+  justify-self: end;
+}
+.profiles a,
+.tools button,
+.lang {
+  justify-content: center;
+  min-width: 34px;
+}
+.profiles span {
+  display: block;
+  width: 19px;
+  height: 19px;
+  background: currentColor;
+}
+.lang {
+  font-size: 14px;
+  font-weight: 600;
+}
+.icon {
+  display: inline-block;
+  flex: none;
+  width: 1.05em;
+  height: 1.05em;
+  margin-left: 0.4em;
+  vertical-align: -0.16em;
+}
+.icon-left {
+  margin: 0 0.4em 0 0;
+}
+.button-primary > .icon {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.sun,
+[data-theme='dark'] .moon {
+  display: none;
+}
+[data-theme='dark'] .sun {
+  display: block;
+}
+.link,
+[aria-current='page'],
+.home-hero em,
+.prose a,
+.legal a {
+  color: var(--link);
+  font-style: normal;
+}
+.link {
+  font-weight: 400;
+}
+.button-primary {
+  display: inline-flex;
+  gap: 14px;
+  justify-content: center;
+  background: var(--button);
+  color: var(--inverse);
+  padding: 0 21px;
+  min-height: 49px;
+  line-height: 1.2;
+  font-size: 16px;
+  font-weight: 400;
+  border-radius: var(--radius);
+}
+.button-primary,
+.actions > a,
+.section-title > a,
+.reading-end > a,
+.about-jump > a,
+.code-block__copy {
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.section-title,
+.reading-end {
+  flex-wrap: wrap;
+}
+.button-primary:disabled {
+  cursor: wait;
+}
+.actions {
+  gap: 24px;
+  margin-top: 24px;
+  font-weight: 400;
+  flex-wrap: wrap;
+}
+.actions > a:not(.button-primary),
+.section-title a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+footer {
+  background: var(--footer);
+  color: #f7f3e8;
+  --link: #92b2ff;
+  font-size: 14px;
+}
+footer .wrap {
+  padding-block: 22px;
+  gap: 32px;
+}
+footer .profiles {
+  margin-left: auto;
+}
+footer .profiles a {
+  min-width: 44px;
+}
+.art {
+  display: block;
+  min-width: 0;
+}
+.art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 59fr 41fr;
+  align-items: center;
+  gap: 12px;
+  padding-block: 40px;
+}
+.hero > div {
+  min-width: 0;
+}
+.hero p,
+.lead {
+  font-size: 19px;
+  line-height: 1.5;
+  margin-top: 21px;
+  max-width: 62ch;
+}
+.hero .art {
+  height: clamp(310px, 32vw, 410px);
+}
+.home-hero {
+  padding-block: 34px;
+}
+.home-hero .art {
+  transform: scale(1.23);
+  transform-origin: 60% 50%;
+}
+.home-hero h1 {
+  font-family: 'Inter Variable', var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(33px, 4.375vw, 56px);
+  letter-spacing: -0.048em;
+  line-height: 1.055;
+}
+:is(#prestations, #articles) .section-title h2 {
+  font-family: 'Inter Variable', var(--font-sans);
+  letter-spacing: -0.041em;
+}
+.home-hero > div {
+  padding-bottom: 30px;
+}
+.home-hero p {
+  max-width: 527px;
+}
+.block-section {
+  padding-block: var(--section);
+}
+.offers {
+  padding-top: 36px;
+}
+.section-title {
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.section-title .link {
+  font-size: 15px;
+}
+.surface {
+  background: var(--surface);
+}
+.trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+.offers .trio a {
+  border-top: 1px solid var(--line);
+  padding-top: 23px;
+}
+.offers .trio a > svg {
+  color: var(--link);
+  margin-bottom: 17px;
+}
+.offers h3 {
+  text-wrap: balance;
+  font-weight: 400;
+  letter-spacing: -0.018em;
+}
+.offers .trio p {
+  margin-top: 14px;
+  color: var(--body);
+}
+.steps p {
+  margin-top: 8px;
+  color: var(--body);
+}
+.post {
+  display: block;
+  min-width: 0;
+}
+:where(.post) .art {
+  height: clamp(200px, 20vw, 252px);
+  margin-bottom: 14px;
+}
+.post.home .art {
+  height: min(23vw, 284px);
+}
+.meta {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+.post.home .meta {
+  font-weight: 500;
+}
+.invite .link {
+  font-weight: 500;
+}
+.meta span {
+  margin: 0 5px;
+}
+.invite {
+  display: grid;
+  grid-template-columns: 352px 1fr;
+  gap: 64px;
+  align-items: center;
+  padding-block: 28px;
+}
+.invite .art {
+  height: 352px;
+}
+@media (min-width: 720px) {
+  .invite .art img {
+    transform: scale(1.31);
   }
 }
-.filter-tab:hover {
-  border-color: var(--color-accent);
+.invite p {
+  font-size: 18px;
+  margin-top: 18px;
+  color: var(--body);
+  max-width: 580px;
 }
-.filter-tab[aria-pressed="true"] {
-  border-color: var(--color-selected);
-  background-color: var(--color-selected);
-  color: var(--color-on-selected);
-  font-weight: 700;
+@media (hover: hover) and (pointer: fine) {
+  a:not(.button-primary):hover,
+  button:not(.button-primary):hover {
+    color: var(--link);
+  }
+  .post:hover h3,
+  .link:hover,
+  .post:hover .link,
+  .actions > a:not(.button-primary):hover,
+  footer a:hover,
+  .prose a:hover,
+  .legal a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .button-primary:hover {
+    background: color-mix(in srgb, var(--button) 88%, var(--link));
+  }
 }
-
-/* Article section ordinals. A CSS counter numbers the h2s so the Markdown never
-   carries "01 " in the heading text, which would leak into the table of
-   contents, the document outline and any RSS summary. */
-article.prose {
-  counter-reset: article-section;
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.keyboard) .button-primary:active {
+    transform: scale(0.97);
+  }
+  html:not(.keyboard) button:not(.button-primary):active {
+    transform: scale(0.95);
+  }
+  details[data-disclosure] {
+    overflow: clip;
+  }
+  details[data-disclosure='closing'] > summary::after {
+    transform: rotate(45deg);
+  }
+  html:not(.keyboard) [data-contact-sent]:not([hidden]),
+  html:not(.keyboard) #posts .revealed:not([hidden]) {
+    animation: reveal-content 180ms var(--ease);
+  }
+  @keyframes reveal-content {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+  html:not(.keyboard) [aria-busy='true'] .sending-ring {
+    animation: sending 800ms linear infinite;
+  }
+  @keyframes sending {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :is(.actions, .section-title, #site-header nav) > a:not(.button-primary) {
+      position: relative;
+      text-decoration: none;
+    }
+    :is(.actions, .section-title, #site-header nav) > a:not(.button-primary)::after {
+      content: '';
+      position: absolute;
+      inset: calc(50% + 0.8em) 0 auto;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 150ms var(--ease);
+    }
+    :is(.actions, .section-title, #site-header nav) > a:not(.button-primary):hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
 }
-article.prose h2 {
-  counter-increment: article-section;
+@view-transition {
+  navigation: auto;
 }
-article.prose h2::before {
-  content: counter(article-section, decimal-leading-zero);
-  position: absolute;
-  top: 0.35em;
-  left: -3.25rem;
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: 0.08em;
-  color: var(--color-accent);
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 130ms;
+  animation-timing-function: var(--ease);
 }
-
-/* The gutter only exists once the column has room for it. Below that the
-   ordinal would overlap the text, so it is dropped rather than crowded. */
-@media (max-width: 63rem) {
-  article.prose h2::before {
+@media (max-width: 999px) {
+  :root {
+    --section: 48px;
+  }
+  #site-header {
+    font-size: 14px;
+  }
+  #site-header nav {
+    gap: 15px;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .tools > *:not(.profiles),
+  .tools .profiles a {
+    min-width: 28px;
+  }
+  .trio {
+    gap: 22px;
+  }
+  .home-hero h1 {
+    font-size: 4.32vw;
+  }
+  .hero p,
+  .lead {
+    font-size: 17px;
+  }
+  .home-hero > div {
+    padding: 0;
+  }
+  .actions {
+    gap: 16px;
+  }
+  .actions a,
+  .button-primary {
+    font-size: 15px;
+  }
+  .button-primary {
+    padding-inline: 16px;
+  }
+  h3 {
+    font-size: 19px;
+  }
+  .post.home .art {
+    height: 24vw;
+  }
+  .invite .art {
+    height: 245px;
+  }
+  .meta {
+    font-size: 13px;
+  }
+  .meta span {
+    margin: 0 2px;
+  }
+}
+@media (max-width: 719px) {
+  :root {
+    --gutter: 20px;
+    --section: 42px;
+  }
+  #site-header {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding-top: 14px;
+  }
+  #navigation {
+    display: grid;
+    width: 100%;
+    grid-template-rows: 1fr;
+  }
+  #navigation[inert] {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .menu-content {
+    display: block;
+    min-height: 0;
+    overflow: clip;
+  }
+  .menu-content nav {
+    padding-top: 12px;
+  }
+  .menu-content .tools {
+    padding-bottom: 4px;
+  }
+  #menu-open path {
+    transform-origin: 12px 12px;
+  }
+  #menu-open[aria-expanded='true'] path:first-child {
+    transform: rotate(45deg) translateY(7px);
+  }
+  #menu-open[aria-expanded='true'] path:nth-child(2) {
+    opacity: 0;
+  }
+  #menu-open[aria-expanded='true'] path:last-child {
+    transform: rotate(-45deg) translateY(-7px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #navigation[data-interactive] {
+      transition:
+        grid-template-rows 220ms var(--ease),
+        opacity 180ms ease-out,
+        visibility 0s;
+    }
+    #navigation[data-interactive][inert] {
+      transition:
+        grid-template-rows 150ms var(--ease),
+        opacity 120ms ease-out,
+        visibility 0s 150ms;
+    }
+    #menu-open path {
+      transition:
+        transform 180ms var(--ease),
+        opacity 120ms ease-out;
+    }
+  }
+  #site-header nav {
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+  }
+  #site-header nav a {
+    min-height: 54px;
+    font-size: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  #menu-open {
+    justify-content: center;
+    width: 44px;
+    margin-right: -5px;
+  }
+  .tools {
+    margin-top: 20px;
+    justify-content: start;
+    justify-self: start;
+  }
+  .tools > *:not(.profiles),
+  .tools .profiles a {
+    min-width: 44px;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  footer .wrap {
+    flex-direction: column;
+    gap: 0;
+    padding: 20px 0 10px;
+  }
+  footer .profiles {
+    margin: 0;
+    order: 3;
+  }
+  footer {
+    font-size: 14px;
+  }
+  h1 {
+    font-size: clamp(32px, 9vw, 40px);
+  }
+  h2 {
+    font-size: 30px;
+  }
+  h3 {
+    font-size: 18px;
+  }
+  .hero,
+  .invite {
+    display: block;
+  }
+  .hero {
+    padding-block: 38px;
+  }
+  .hero-art {
     display: none;
   }
+  .home-hero h1 {
+    font-size: clamp(22px, calc((100vw - 56px) / 11.35), 37px);
+    letter-spacing: -0.052em;
+    line-height: 1.09;
+  }
+  .hero p,
+  .lead,
+  .invite p {
+    font-size: 16px;
+  }
+  .actions {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .actions .button-primary {
+    width: 100%;
+  }
+  .block-section {
+    display: flex;
+    flex-direction: column;
+  }
+  .section-title {
+    display: contents;
+  }
+  .block-section h2 {
+    margin-bottom: 24px;
+  }
+  .section-title a {
+    order: 3;
+    align-self: start;
+    margin-top: 16px;
+  }
+  .offers {
+    padding-block: 10px 24px;
+  }
+  .trio {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .offers .trio a {
+    padding-top: 18px;
+  }
+  .offers .trio p {
+    margin-top: 10px;
+    font-size: 15px;
+  }
+  .offers .trio a > svg {
+    width: 23px;
+    margin-bottom: 11px;
+  }
+  .post.home,
+  .post.related {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+  .post.home .art,
+  .post.related .art {
+    height: 96px;
+    margin: 0;
+  }
+  .meta {
+    margin-bottom: 6px;
+  }
+  .post.home h3 {
+    font-size: 17px;
+  }
+  .invite {
+    text-align: center;
+    padding-block: 32px;
+  }
+  .invite .art {
+    height: 200px;
+    margin-bottom: 22px;
+  }
+  .invite h2 {
+    font-size: 28px;
+  }
+  .invite p {
+    margin-inline: auto;
+  }
 }
-
-/* About principles: the ordinal is generated so the list cannot renumber itself
-   wrongly when an item is added or reordered. Same technique as the article
-   section ordinals. */
-[data-principles] {
-  counter-reset: principle;
+/* Tablet sizes read from the 834 px mockups. */
+@media (min-width: 720px) and (max-width: 999px) {
+  #site-header {
+    font-size: 15px;
+  }
+  .brand {
+    font-size: 24px;
+  }
+  h1 {
+    font-size: 6vw;
+  }
+  .home-hero {
+    grid-template-columns: minmax(0, 1.8fr) 1fr;
+  }
+  .home-hero h1 {
+    font-size: 4.68vw;
+  }
+  .actions a,
+  .button-primary {
+    font-size: 16px;
+  }
+  .lead {
+    font-size: 18px;
+  }
+  .offers h3 {
+    font-size: 18px;
+  }
+  .offers .trio p,
+  .steps p {
+    font-size: 15px;
+  }
+  .invite {
+    grid-template-columns: 220px 1fr;
+    gap: 48px;
+  }
+  .invite p {
+    font-size: 17px;
+  }
+  .about-hero h2 {
+    font-size: 21px;
+  }
+  .about-hero ~ section h2 {
+    font-size: 33px;
+  }
+  .about-jump {
+    font-size: 16px;
+  }
+  .service {
+    grid-template-columns: 256px 1fr;
+  }
+  .service h3 {
+    font-size: 19px;
+  }
+  .service p,
+  .career p,
+  .faq .answer {
+    font-size: 16px;
+  }
+  .steps h3 {
+    font-size: 16px;
+  }
+  .career {
+    grid-template-columns: 116px 212px 1fr;
+  }
+  .career h3 {
+    font-size: 18px;
+  }
+  .faq summary {
+    font-size: 17px;
+  }
+  .contact-grid h1 {
+    font-size: 39px;
+  }
+  .post.featured h2 {
+    font-size: 33px;
+  }
+  .post.featured .meta {
+    font-size: 14px;
+  }
+  .excerpt {
+    font-size: 17px;
+  }
+  .journal h2:not(.post h2) {
+    font-size: 29px;
+  }
+  .post-grid h3 {
+    font-size: 22px;
+  }
+  .article h1 {
+    font-size: 43px;
+  }
+  .article .excerpt {
+    font-size: 18px;
+  }
+  .prose {
+    font-size: 19px;
+  }
+  .reading > div {
+    max-width: 702px;
+    margin-inline: auto;
+  }
 }
-[data-principle] {
-  counter-increment: principle;
+/* Mobile sizes read from the 390 px mockups. Kept last: they override both
+   stylesheets. */
+@media (max-width: 719px) {
+  h1 {
+    font-size: clamp(32px, 10vw, 40px);
+  }
+  .actions a,
+  .button-primary {
+    font-size: 16px;
+  }
+  .lead,
+  .about-hero p,
+  .hero.not-found p,
+  .article .excerpt {
+    font-size: 17px;
+  }
+  .offers h3 {
+    font-size: 22px;
+  }
+  .offers .trio p {
+    font-size: 16px;
+  }
+  .invite h2 {
+    font-size: 30px;
+  }
+  .about-hero h2 {
+    font-size: 18px;
+  }
+  .about-hero ~ section h2 {
+    font-size: 28px;
+  }
+  .service h3 {
+    font-size: 19px;
+  }
+  .steps h3 {
+    font-size: 17px;
+  }
+  .steps p {
+    font-size: 15px;
+  }
+  .faq .answer {
+    font-size: 16px;
+  }
+  .contact-grid h1 {
+    font-size: clamp(28px, 8.7vw, 34px);
+  }
+  .post.featured .meta {
+    font-size: 14px;
+  }
+  .journal h2:not(.post h2) {
+    font-size: 26px;
+  }
+  .post-grid h3 {
+    font-size: 21px;
+  }
+  .article h1 {
+    font-size: 32px;
+  }
+  th {
+    font-size: 13px;
+  }
+  .prose td {
+    font-size: 16px;
+  }
+  .reading-end {
+    font-size: 15px;
+  }
+  .post.related .meta {
+    font-size: 14px;
+  }
+  .post.related h3 {
+    font-size: 19px;
+  }
+  .not-found h1 {
+    font-size: clamp(34px, 11vw, 43px);
+  }
+  .legal h1 {
+    font-size: 38px;
+  }
 }
-[data-principle]::before {
-  content: counter(principle, decimal-leading-zero);
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  letter-spacing: 0.08em;
-  color: var(--color-accent);
-}
-
-/* Writing index, mobile: the footer's own top rule follows the list, so
-   the last row's bottom rule would double it. "Last" means last visible:
-   the tag filter sets [hidden] on rows, so a plain :last-child could
-   point at a hidden one and leave the visible tail with its rule. Unlayered
-   so it beats the `border-b` utility on the row. */
-@media (width < 40rem) {
-  [data-post-list] > li:nth-last-child(1 of :not([hidden])) > .post-row {
-    border-bottom-width: 0;
+@media (max-width: 359px) {
+  .about-jump {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0 18px;
   }
 }

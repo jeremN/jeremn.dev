@@ -1,0 +1,69 @@
+[
+  [
+    "Qui suis-je ?",
+    [
+      "Je m’appelle Jérémie Néhlil, développeur fullstack indépendant. jeremn.dev est mon site personnel. Il est édité par ma société, HRAFN, qui porte mon activité d’indépendant. Je suis le directeur de la publication et HRAFN est responsable du traitement des données de ce site.",
+      "HRAFN, société par actions simplifiée au capital de 1 000 €\n14 rue Bausset, 75015 Paris\nRCS Paris 921 120 259 · TVA FR54921120259\ncontact@jeremn.dev\nTéléphone : 06 02 04 34 47"
+    ]
+  ],
+  [
+    "Qui héberge ce site ?",
+    [
+      "Ce site est hébergé sur GitHub Pages. GitHub enregistre l’adresse IP des visiteurs dans ses journaux techniques pour assurer la sécurité du service.",
+      "GitHub, Inc.\n88 Colin P. Kelly Jr. Street\nSan Francisco, CA 94107, États-Unis",
+      "GitHub ne publie pas de numéro de téléphone. Le contact se fait par le formulaire de support.github.com.",
+      "Cloudflare gère le DNS de jeremn.dev : il permet de trouver le serveur associé au nom de domaine. Les pages sont servies par GitHub Pages, sans passer par le proxy de Cloudflare.",
+      "Confidentialité de GitHub ↗"
+    ]
+  ],
+  [
+    "Que devient votre message ?",
+    [
+      "Pour répondre à votre demande, je vous demande votre nom, votre adresse e-mail, le type de besoin et votre message. Le nom de votre entreprise est facultatif.",
+      "Cloudflare Turnstile analyse votre adresse IP et des signaux de votre navigateur pour bloquer les envois automatisés. Un Cloudflare Worker reçoit ensuite votre adresse IP et le contenu du formulaire le temps de traiter l’envoi. Mon code ne crée ni base de données ni journal du contenu des messages.",
+      "Cloudflare Email Sending transmet le message à ma boîte Proton Mail. Si vous écrivez directement à une adresse en @jeremn.dev, Cloudflare Email Routing transfère votre e-mail vers cette même boîte, hébergée par Proton AG en Suisse.",
+      "Pour une demande de devis, le traitement sert à préparer un éventuel contrat à votre demande. Pour les autres échanges, je m’appuie sur mon intérêt légitime à répondre aux personnes qui me contactent.",
+      "Je conserve nos échanges trois ans après notre dernier contact, puis je les supprime. Si un contrat suit, les documents qui s’y rapportent sont conservés pendant les durées légales."
+    ]
+  ],
+  [
+    "Comment est mesurée l’audience ?",
+    [
+      "J’utilise Umami Cloud pour comprendre quelles pages sont consultées et comment les visiteurs arrivent sur le site. Les statistiques portent sur la page vue, le site d’origine, le pays, le type d’appareil et le navigateur. Umami ne dépose pas de cookie et n’utilise pas d’identifiant persistant.",
+      "Les statistiques sont hébergées dans l’Union européenne et conservées six mois. Je m’appuie sur mon intérêt légitime à connaître la fréquentation du site. Comme la mesure se fait sans cookie ni suivi d’un site à l’autre, elle ne demande pas votre consentement."
+    ]
+  ],
+  [
+    "Cookies et stockage local",
+    [
+      "Ce site ne dépose aucun cookie. Seul votre choix de thème, clair ou sombre, est enregistré dans votre navigateur avec localStorage. Cette préférence n’est pas envoyée au serveur.",
+      "Les polices sont hébergées avec le site. Votre navigateur ne contacte pas Google Fonts."
+    ]
+  ],
+  [
+    "Où sont traitées vos données ?",
+    [
+      "GitHub, Inc., Cloudflare, Inc. et Umami Software, Inc. sont des sociétés américaines. Certaines données peuvent être traitées aux États-Unis.",
+      "GitHub et Cloudflare déclarent adhérer au cadre de protection des données UE–États-Unis (Data Privacy Framework). Pour les transferts qui ne bénéficient pas d’une décision d’adéquation, l’accord d’Umami prévoit les clauses contractuelles types de la Commission européenne.",
+      "La Suisse, où se trouve Proton AG, bénéficie d’une décision d’adéquation de la Commission européenne.",
+      "GitHub et Cloudflare fixent eux-mêmes la durée de conservation de leurs journaux techniques. Leurs politiques de confidentialité la précisent.",
+      "Confidentialité de Cloudflare ↗",
+      "Accord de traitement des données d’Umami ↗"
+    ]
+  ],
+  [
+    "Quels sont vos droits ?",
+    [
+      "Vous pouvez me demander l’accès à vos données, leur rectification ou leur effacement. Selon les conditions prévues par le RGPD, vous pouvez également demander leur portabilité, limiter leur traitement ou vous y opposer.",
+      "Pour exercer vos droits, contactez-moi en précisant votre demande. Vous pouvez aussi déposer une réclamation auprès de la CNIL.",
+      "Me contacter →",
+      "Déposer une réclamation auprès de la CNIL ↗"
+    ]
+  ],
+  [
+    "Propriété intellectuelle",
+    [
+      "Si vous souhaitez réutiliser un article ou une illustration, contactez-moi, sauf si une licence autorise déjà cet usage. Pour le code et les projets open source, consultez la licence du dépôt concerné."
+    ]
+  ]
+]

@@ -1,0 +1,55 @@
+---
+import Icon from './Icon.astro'
+import Art from './Art.astro'
+import { readingTime } from '../../lib/reading-time'
+import { type Post, postUrl, category, excerpt } from '../../lib/garden'
+interface Props {
+  post: Post
+  mode?: 'featured' | 'related' | 'home' | 'index' | 'article'
+}
+const { post, mode = 'index' } = Astro.props
+const { title, lang, translationKey, publishedAt } = post.data
+const fr = lang === 'fr',
+  article = mode === 'article',
+  feature = mode === 'featured'
+const date = publishedAt.toLocaleDateString(fr ? 'fr-FR' : 'en-US', {
+  year: 'numeric',
+  month: article ? 'long' : 'short',
+  day: 'numeric',
+  timeZone: 'UTC',
+})
+const Heading = article ? 'h1' : feature ? 'h2' : 'h3'
+const Tag = article ? 'header' : 'a'
+---
+
+<Tag class={`post ${mode}`} href={article ? undefined : postUrl(post)}>
+  <Art
+    name={translationKey}
+    hero={article || feature}
+    eager={article || feature}
+    sizes={
+      feature || article
+        ? '(max-width:719px) 90vw, 430px'
+        : mode === 'home' || mode === 'related'
+          ? '(max-width:719px) 96px, 360px'
+          : '(max-width:959px) 360px, 264px'
+    }
+  />
+  <div>
+    {mode !== 'related' && (
+      <p class="meta">
+        {category(post)} <span>·</span> <time datetime={publishedAt.toISOString()}>{date}</time>{' '}
+        <span>·</span>{' '}
+        {article ? readingTime(post.body, lang) : readingTime(post.body, lang).split(' ')[0] + ' min'}
+      </p>
+    )}
+    {mode === 'related' && <p class="meta">{fr ? 'Sur le même sujet' : 'Related reading'}</p>}
+    <Heading>
+      {(lang === 'fr' ? title.replace(/ ([?!:;])/g, '\u00a0$1') : title).replace(/'/g, '’')}
+      {mode === 'related' && <Icon name="right" />}
+    </Heading>
+    {(feature || article) && <p class="excerpt">{excerpt(post)}</p>}
+    {feature && <span class="link">{fr ? 'Lire l’article' : 'Read article'}<Icon name="right" />
+      </span>}
+  </div>
+</Tag>

@@ -22,15 +22,14 @@ export type JsonLdObject = Record<string, unknown>
  *
  * It lives here rather than inline in `JsonLd.astro` so a test can call it.
  */
-export const serialiseLd = (data: JsonLdObject): string =>
-  JSON.stringify(data).replace(/</g, '\\u003c')
+export const serialiseLd = (data: JsonLdObject): string => JSON.stringify(data).replace(/</g, '\\u003c')
 
 /** Turns an in-site route into an absolute page URL. The pages pass `pageUrl`,
  *  which writes the directory form, so every URL a block names is the same
  *  string the page's own canonical link names. */
 export type Abs = (route: string) => string
 
-const homeRoute = (lang: Locale) => (lang === 'fr' ? '/fr/' : '/')
+const homeRoute = (lang: Locale) => (lang === 'fr' ? '/fr/' : '/en/')
 
 /**
  * The Person block. `sameAs` carries the professional profiles, which is what

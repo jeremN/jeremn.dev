@@ -1,0 +1,114 @@
+{
+  "intro": "Je développe des applications web depuis 2016. Aujourd’hui, j’aide aussi les équipes à intégrer des agents de code et à mesurer ce qu’ils apportent.",
+  "offers": [
+    [
+      "Ingénierie agentique",
+      "J’installe l’agent et je limite ses accès à ce dont il a besoin. Si votre équipe l’utilise déjà, je pars de vos sessions pour comparer les modèles sur les mêmes tâches : tests réussis, coût par essai et erreurs récurrentes."
+    ],
+    [
+      "Développement fullstack",
+      "Je développe de nouvelles fonctionnalités ou je reprends une application existante, de l’interface aux API. On peut commencer par un parcours qui pose problème et le tester ensemble avant la mise en ligne."
+    ],
+    [
+      "Audit technique",
+      "J’examine votre code, vos tests et les performances de votre application. Vous recevez un rapport qui détaille les risques et les corrections à traiter en priorité."
+    ],
+    [
+      "Conseil en architecture",
+      "Vous démarrez un projet ou envisagez une refonte ? Je compare les options selon vos contraintes de budget, de maintenance et de délai, puis je vous remets une recommandation argumentée."
+    ],
+    [
+      "Formation et ateliers",
+      "On travaille sur votre code pour apprendre à encadrer un agent IA, écrire des tests de contrat ou mesurer les performances web. Le point de départ : une difficulté que votre équipe rencontre au quotidien."
+    ]
+  ],
+  "steps": [
+    [
+      "Un message",
+      "Décrivez-moi votre besoin en quelques lignes. Pas besoin d’un cahier des charges complet."
+    ],
+    ["On en discute", "On précise ensemble vos objectifs, vos contraintes et ce que vous avez déjà essayé."],
+    [
+      "La suite dépend du besoin",
+      "Un audit, du développement, un atelier ? Si je peux vous aider, on définit ensemble le format et les prochaines étapes."
+    ]
+  ],
+  "jobs": [
+    [
+      "Depuis 2024",
+      "ViaMichelin",
+      "Fullstack senior",
+      "Refonte du site ViaMichelin avec SvelteKit et Fastify. Mise en place de tests de contrat entre les services.\n\nJ’ai présenté à l’équipe le développement avec des agents IA et les méthodes pour les évaluer. J’ai aussi abordé les tests de contrat, les tests de mutation et la simulation d’API avec MSW."
+    ],
+    [
+      "2023 – 2024",
+      "Upply",
+      "Frontend",
+      "Développement de la plateforme de prévision des prix du transport et de son back-office avec Next.js et GraphQL."
+    ],
+    [
+      "2023",
+      "Spectral TMS",
+      "Développeur JavaScript freelance",
+      "Mission pour développer un module de gestion des flux de travail en React, relié à une API REST en Node.js."
+    ],
+    [
+      "2020 – 2023",
+      "France Télévisions",
+      "Développement web",
+      "Refonte de France 3 Régions et La 1ère. Optimisation du chargement des pages et de la mise en cache sur des sites à fort trafic.\n\nJ’ai donné une conférence interne sur la performance web et les budgets de performance. J’ai aussi animé des formations et des ateliers sur Svelte et SvelteKit pour les nouveaux arrivants."
+    ],
+    [
+      "2018 – 2022",
+      "Fidesio",
+      "Fullstack en agence",
+      "Missions en agence, dont France Télévisions. Développement en TypeScript et Node.js, mise en place de tests et visualisation de données."
+    ],
+    [
+      "2018 – 2019",
+      "N&C",
+      "Mission frontend",
+      "Développement frontend de Revbell et Gaia avec React. Recherche et prototypage de visualisations de données avec D3.js."
+    ],
+    [
+      "2017 – 2018",
+      "Citroën",
+      "Mission frontend",
+      "Refonte du CSS du site Citroën et du configurateur de véhicules pour réduire les styles redondants."
+    ],
+    [
+      "2016 – 2018",
+      "Liamone Web",
+      "Frontend et fullstack",
+      "Intégration responsive et développement d’applications web en Vue.js et React au sein de l’agence."
+    ],
+    [
+      "Formation",
+      "WebForce3 · 2016",
+      "Développement et intégration web",
+      "Après une formation en cinéma numérique et multimédia à SAE Institute Paris en 2010, je me suis spécialisé dans le développement web."
+    ]
+  ],
+  "faq": [
+    [
+      "Puis-je vous solliciter pour un besoin ponctuel ?",
+      "Oui. Une revue de code, un audit de vos agents ou un atelier peuvent se faire sans mission de développement derrière. Indiquez-moi le sujet et vos échéances pour que je puisse vérifier mes disponibilités."
+    ],
+    [
+      "Travaillez-vous à distance ou sur place ?",
+      "Je travaille à distance depuis Sorel-Moussel, en Eure-et-Loir. Si la mission nécessite ma présence sur place, on peut convenir ensemble d’un déplacement."
+    ],
+    [
+      "Comment estimez-vous le prix d’une mission ?",
+      "Le tarif dépend du périmètre, de la durée et du format. Après un premier échange, je vous propose un devis."
+    ],
+    [
+      "Pouvez-vous reprendre une application existante ?",
+      "Oui. Je commence par examiner le dépôt, les tests et les contraintes de mise en production avec votre équipe."
+    ],
+    [
+      "Que faut-il préparer pour un atelier ?",
+      "Un objectif, le niveau des participants et un exemple de problème rencontré dans votre projet suffisent pour préparer un premier échange."
+    ]
+  ]
+}

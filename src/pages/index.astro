@@ -1,4 +1,4 @@
 ---
-import HomePage from '../components/pages/HomePage.astro'
+import { withBase } from '../lib/base'
+return Astro.redirect(withBase('/fr/'), 301)
 ---
-<HomePage lang="en" />

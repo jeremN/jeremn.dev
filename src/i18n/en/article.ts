@@ -9,6 +9,6 @@ export default {
   // data- attributes rather than keeping a second copy in the script.
   copy: 'Copy',
   copied: 'Copied',
-  copyFailed: 'Failed',
+  copyFailed: 'Code selected: copy manually',
   headingAnchor: 'Link to this section',
 }
