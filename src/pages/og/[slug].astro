@@ -46,8 +46,8 @@ const date = post
 const eyebrow = post
   ? [date, post.data.tags.join(' / ')].filter(Boolean).join(' · ')
   : lang === 'fr'
-    ? 'Développement web · Agents IA'
-    : 'Web development · AI agents'
+    ? 'Agents de code · Évals · Développement web'
+    : 'Coding agents · Evals · Web development'
 const heading = post ? post.data.title : profile.name
 // The byline. On an article it says who wrote it, which the card otherwise
 // never states; on the site card the name is already the heading.

@@ -1,7 +1,7 @@
 export default {
   title: 'Writing on web engineering, testing and agents · jeremn.dev',
   description:
-    'Notes on web engineering, testing and agents. By Jérémie Néhlil, independent fullstack JavaScript developer in SvelteKit, React and Node.',
+    'Notes on web engineering, testing and agents. By Jérémie Néhlil, agentic engineer and fullstack developer.',
   eyebrow: '02 / Notes from the workbench',
   headlineBefore: 'Notes from the ',
   headlineEmphasis: 'workbench.',

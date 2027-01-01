@@ -18,7 +18,7 @@ const say = (value: Localised, lang: Locale): string => value[lang]
 
 export const profile = {
   name: 'Jérémie Néhlil',
-  title: 'Independent fullstack developer',
+  title: 'Agentic engineer and fullstack developer',
   lead: 'Independent fullstack developer. Frontends in SvelteKit, Next.js, React and TanStack Start, plus the Node backends behind them. Shipping for product teams and agencies since 2016.',
   location: 'Near Paris (Sorel-Moussel), France',
   languages: 'French (native), English (professional)',
@@ -28,7 +28,7 @@ export const profile = {
 // The French twin. The email is identical in both: it is not a copy-paste slip.
 const profileFr: typeof profile = {
   name: 'Jérémie Néhlil',
-  title: 'Développeur fullstack indépendant',
+  title: 'Ingénieur agentique et développeur fullstack',
   lead: 'Développeur fullstack JavaScript senior. Des interfaces en SvelteKit, Next.js, React et TanStack Start, et les backends Node derrière. Je livre pour des équipes produit et des agences depuis 2016.',
   location: 'Près de Paris (Sorel-Moussel), France',
   languages: 'Français (langue maternelle), anglais (professionnel)',

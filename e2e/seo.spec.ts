@@ -129,8 +129,7 @@ test.describe('titles and descriptions', () => {
   // Google truncates a description near 160 characters. Past that the tail is
   // written for nobody. The floor catches the opposite failure: a page that
   // silently fell back to the layout default.
-  // Open defect on the redesign, kept visible: fix the page copy, then restore `test`.
-  test.fixme('every page writes its own description, and keeps it under 160 characters', async ({ page }) => {
+  test('every page writes its own description, and keeps it under 160 characters', async ({ page }) => {
     const seen = new Set<string>()
     for (const route of ROUTES) {
       await page.goto(`${BASE}${route}`)
@@ -145,8 +144,7 @@ test.describe('titles and descriptions', () => {
 
   // The home page shipped for months on the layout's fallback title, which
   // said 'Jérémie Néhlil' and nothing about the work on offer.
-  // Open defect on the redesign, kept visible: fix the page copy, then restore `test`.
-  test.fixme('every page writes its own title, and no title is the bare name', async ({ page }) => {
+  test('every page writes its own title, and no title is the bare name', async ({ page }) => {
     const seen = new Set<string>()
     for (const route of ROUTES) {
       await page.goto(`${BASE}${route}`)

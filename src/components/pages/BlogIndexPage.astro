@@ -17,10 +17,10 @@ const [top, ...posts] = (await getCollection('blog', (p) => p.data.lang === lang
 const title = fr ? 'Notes de l’établi.' : 'Workbench notes.'
 const description = fr
   ? 'Mes retours d’expérience sur le développement web, les tests et les agents IA.'
-  : 'Field notes on web development, testing and AI agents.'
+  : 'Field notes on coding agents, evals, testing and web development, written from real projects.'
 ---
 
-<Layout lang={lang} title={`${title} · Blog · jeremn.dev`} description={description}>
+<Layout lang={lang} title={fr ? 'Évals, agents de code et tests : le blog de Jérémie Néhlil' : 'Evals, coding agents and testing: Jérémie Néhlil’s blog'} description={description}>
   <div class="wrap page-body journal">
     <header class="page-head">
       <h1>{title}</h1>

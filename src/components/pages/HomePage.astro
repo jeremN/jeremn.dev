@@ -22,6 +22,10 @@ const posts = (await getCollection('blog', (p) => p.data.lang === lang && isVisi
 const description = fr
   ? 'Développeur web depuis 2016, j’aide les équipes à intégrer les agents IA et à mesurer leur efficacité sur leur propre code.'
   : 'I’ve built web applications since 2016. I help teams integrate AI agents and measure how well they work on their own code.'
+// The meta description names the offer; the hero keeps its own lead.
+const metaDescription = fr
+  ? 'J’installe des agents de code dans les équipes de développement et je mesure ce qu’ils apportent : évals sur votre dépôt, coût par tâche, formation.'
+  : 'I set up coding agents in development teams and measure what they bring: evals on your repository, cost per task, training.'
 const offers = fr
   ? [
       [
@@ -48,9 +52,9 @@ const icons = [
 
 <Layout
   lang={lang}
-  title={`Jérémie Néhlil · ${fr ? 'Développeur fullstack indépendant et agents IA' : 'Independent fullstack developer and AI agents'}`}
-  description={description}
-  jsonLd={websiteLd(lang, pageUrl, description)}
+  title={`${fr ? 'Ingénieur agentique : évals et agents de code' : 'Agentic engineer: evals and coding agents'} | Jérémie Néhlil`}
+  description={metaDescription}
+  jsonLd={websiteLd(lang, pageUrl, metaDescription)}
 >
   <section class="wrap hero home-hero" id="intro">
     <div>
