@@ -81,51 +81,6 @@ const icons = [
         </h3>
         <div>
           <p>{desc}</p>
-          {i === 0 && (
-            <details>
-              <summary>
-                <span class="closed">{fr ? 'Voir un exemple d’évaluation' : 'See an evaluation example'}</span>
-                <span class="opened">{fr ? 'Masquer l’exemple' : 'Hide the example'}</span>
-              </summary>
-              <div class="answer">
-                <h4>{fr ? 'Sonnet ou Opus pour mes agents ?' : 'Sonnet or Opus for my agents?'}</h4>
-                <p>
-                  {fr
-                    ? 'Avec eval-runner, j’ai comparé le coût par essai et le nombre de tâches réussies sur mes propres sessions.'
-                    : 'I used eval-runner to compare the cost per attempt and successful tasks on my own sessions.'}
-                </p>
-                <table>
-                  <thead>
-                    <tr>
-                      {(fr
-                        ? ['Modèle', 'Réussites', 'Coût médian par essai']
-                        : ['Model', 'Successes', 'Median cost per attempt']
-                      ).map((s) => (
-                        <th scope="col">{s}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>Sonnet</td>
-                      <td>{fr ? '5 sur 12' : '5 of 12'}</td>
-                      <td>{fr ? '0,45 $' : '$0.45'}</td>
-                    </tr>
-                    <tr>
-                      <td>Opus</td>
-                      <td>{fr ? '3 sur 11' : '3 of 11'}</td>
-                      <td>{fr ? '1,23 $' : '$1.23'}</td>
-                    </tr>
-                  </tbody>
-                </table>
-                <p>
-                  {fr
-                    ? 'J’ai retenu Sonnet pour son coût plus faible. Ces 23 essais ne suffisent pas à dire quel modèle réussit le mieux.'
-                    : 'I chose Sonnet for its lower cost. These 23 attempts are not enough to establish which model performs better.'}
-                </p>
-              </div>
-            </details>
-          )}
         </div>
       </div>
     ))}
