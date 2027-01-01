@@ -9,38 +9,54 @@ stores nothing and it does not log the message.
 ```bash
 npm install
 npm run types   # write worker-configuration.d.ts from wrangler.jsonc
-npm run check   # type check
+npm run check   # type check, Worker and alchemy.run.ts
+npm run plan    # show what a deployment changes
 npm test        # 15 tests, no network
 npm run dev     # local server; the mail binding logs the message and sends nothing
 ```
 
 ## First deployment
 
+`alchemy.run.ts` declares the Turnstile widget and the Worker. Alchemy creates
+the two resources and gives the secret of the widget to the Worker. Email
+Routing and Email Sending stay outside this file: they carry the mail of the
+whole domain.
+
 Do these steps one time.
 
-1. In the Cloudflare dashboard, add `jeremn.dev` as an Email Sending domain.
-2. In Email Routing, make sure that the destination mailbox has the status
-   "Verified". On the Workers Free plan, the Worker can send to a verified
-   destination address only.
-3. Create a Turnstile widget for the hostname `jeremn.dev`. Keep the site key
-   and the secret key.
-4. Set the two secrets:
+1. Make sure that Email Sending is enabled for `jeremn.dev` and that the
+   destination mailbox has the status "Verified" in Email Routing. On the
+   Workers Free plan, the Worker can send to a verified destination address
+   only.
+2. Connect Alchemy to the Cloudflare account:
 
    ```bash
-   npx wrangler secret put TURNSTILE_SECRET
-   npx wrangler secret put CONTACT_TO
+   npx alchemy profile edit --add Cloudflare
    ```
 
-5. Deploy the Worker:
+   The credentials must allow Workers Scripts, Turnstile and Secrets Store
+   (Alchemy keeps its state in the account).
+3. Create the file `.env` in this directory. Git ignores it. It holds one line:
 
    ```bash
+   CONTACT_TO=<the verified destination address>
+   ```
+
+4. Read the plan, then deploy:
+
+   ```bash
+   npm run plan
    npm run deploy
    ```
 
-6. In `site.config.mjs` at the root of the repository, set
-   `CONTACT_FORM.endpoint` to the URL of the Worker and
-   `CONTACT_FORM.turnstileSiteKey` to the site key. The Contact page renders
-   the form only when the two values are set.
+   The deployment prints `url` and `sitekey`.
+5. In the GitHub repository, create the two variables that the site build
+   reads: `PUBLIC_CONTACT_ENDPOINT` with `url` and `PUBLIC_TURNSTILE_SITE_KEY`
+   with `sitekey`. The Contact page renders the form only when the two values
+   are set.
+
+`wrangler.jsonc` stays for `npm run dev` and `npm run types`. `alchemy.run.ts`
+and `wrangler.jsonc` hold the same two plain variables: change them together.
 
 ## After the first deployment
 
