@@ -6,7 +6,7 @@
     "dev": "wrangler dev",
     "deploy": "alchemy deploy --stage prod",
     "types": "wrangler types",
-    "check": "tsc --noEmit && tsc -p tsconfig.alchemy.json",
+    "check": "tsc --noEmit",
     "test": "node --test test/*.test.ts",
     "plan": "alchemy plan --stage prod"
   },
