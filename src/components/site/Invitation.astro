@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro'
+import Art from './Art.astro'
+import { pathFor } from '../../lib/garden'
+import type { Locale } from '../../i18n'
+interface Props {
+  lang: Locale
+  about?: boolean
+}
+const { lang, about = false } = Astro.props,
+  fr = lang === 'fr',
+  url = pathFor(lang)
+---
+
+<section class="wrap invite" id="invitation">
+  <Art name="gardener" sizes="(max-width:719px) 220px, 360px" />
+  <div>
+    <h2>{fr ? 'Parlons de votre projet.' : 'Let’s talk about your project.'}</h2>
+    <p>
+      {about
+        ? fr
+          ? 'Un audit, un atelier ou une question d’architecture ? Dites-moi ce que votre équipe cherche à résoudre et pour quand.'
+          : 'Need an audit, a workshop or a second opinion on your architecture? Tell me what your team needs to solve and by when.'
+        : fr
+          ? 'Dites-moi ce que vous voulez construire ou améliorer et ce qui vous bloque aujourd’hui.'
+          : 'Tell me what you want to build or improve, and what’s getting in the way.'}
+    </p>
+    <div class="actions">
+      <a class="button-primary" href={url('/contact')}>
+        {fr ? 'M’écrire' : 'Get in touch'}
+        <Icon name="right" />
+      </a>
+      {!about && (
+        <a class="link" href={`${url('/about')}#prestations`}>
+          {fr ? 'Voir les prestations' : 'View services'}<Icon name="right" />
+        </a>
+      )}
+    </div>
+  </div>
+</section>

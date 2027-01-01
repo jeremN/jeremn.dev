@@ -1,0 +1,111 @@
+{
+  "intro": "I’ve been building web applications since 2016. I also help teams adopt coding agents and measure what they bring to real projects.",
+  "offers": [
+    [
+      "AI agents",
+      "I set up your agent and limit its permissions to what it needs. If your team already uses agents, I use past sessions to compare models on the same tasks, looking at tests passed, cost per attempt and recurring errors."
+    ],
+    [
+      "Fullstack development",
+      "I build new features or take over an existing application, from the interface to the APIs. We can start with one user journey that isn’t working and test the changes together before release."
+    ],
+    [
+      "Technical audits",
+      "I review code, tests and application performance. The report identifies risks and which issues to fix first."
+    ],
+    [
+      "Architecture consulting",
+      "Starting a project or considering a rewrite? I compare options against your budget, timeline and maintenance constraints, and explain my recommendation."
+    ],
+    [
+      "Training and workshops",
+      "We use your code to practise guiding an AI agent, writing contract tests or measuring web performance. Each workshop starts with a problem your team faces in its day-to-day work."
+    ]
+  ],
+  "steps": [
+    ["Send a message", "A few lines about your needs will do. No formal brief required."],
+    ["Let’s talk", "We discuss goals, constraints and what you’ve already tried."],
+    [
+      "Choose the right format",
+      "An audit, development work or a workshop? If I can help, we agree on the format and the next steps."
+    ]
+  ],
+  "jobs": [
+    [
+      "Since 2024",
+      "ViaMichelin",
+      "Senior fullstack developer",
+      "Rebuilding ViaMichelin with SvelteKit and Fastify, adding contract tests between services.\n\nI gave internal talks on coding agents, evaluations, contract and mutation testing, and API mocking with MSW."
+    ],
+    [
+      "2023 – 2024",
+      "Upply",
+      "Frontend",
+      "Built a transport price forecasting platform and admin interface with Next.js and GraphQL."
+    ],
+    [
+      "2023",
+      "Spectral TMS",
+      "Freelance JavaScript developer",
+      "Developed a workflow management module with React and a Node.js REST API."
+    ],
+    [
+      "2020 – 2023",
+      "France Télévisions",
+      "Web development",
+      "Rebuilt France 3 Régions and La 1ère. Optimised loading and caching on high-traffic sites.\n\nI presented performance budgets and ran Svelte and SvelteKit workshops for new team members."
+    ],
+    [
+      "2018 – 2022",
+      "Fidesio",
+      "Fullstack development",
+      "Agency work including France Télévisions. TypeScript, Node.js, testing and data visualisation."
+    ],
+    [
+      "2018 – 2019",
+      "N&C",
+      "Frontend",
+      "Built Revbell and Gaia interfaces with React and prototyped data visualisations in D3.js."
+    ],
+    [
+      "2017 – 2018",
+      "Citroën",
+      "Frontend",
+      "Refactored CSS for the website and vehicle configurator to reduce duplication."
+    ],
+    [
+      "2016 – 2018",
+      "Liamone Web",
+      "Frontend and fullstack",
+      "Responsive layouts and application development with Vue.js and React."
+    ],
+    [
+      "Education",
+      "WebForce3 · 2016",
+      "Web development",
+      "After studying digital film and multimedia at SAE Institute Paris in 2010, I specialised in web development."
+    ]
+  ],
+  "faq": [
+    [
+      "Can I book a one-off session?",
+      "Yes. You can ask for a code review, an audit of your AI agents or a workshop without committing to a development project. Send me the topic and your deadline so I can check my availability."
+    ],
+    [
+      "Do you work remotely or on site?",
+      "I work remotely from Sorel-Moussel, France. We can arrange travel when a project requires it."
+    ],
+    [
+      "How do you estimate the cost?",
+      "The price depends on scope, duration and format. I provide a quote after our initial conversation."
+    ],
+    [
+      "Can you take over an existing application?",
+      "Yes. I start by reviewing the repository, tests and release constraints with your team."
+    ],
+    [
+      "What should we prepare for a workshop?",
+      "A goal, the participants’ experience level and one real problem from your project are enough to start the conversation."
+    ]
+  ]
+}

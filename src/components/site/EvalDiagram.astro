@@ -1,0 +1,33 @@
+---
+interface Props {
+  fr?: boolean
+}
+const { fr = false } = Astro.props
+const labels = fr
+  ? [
+      ['Dépôt isolé', 'Sans le correctif'],
+      ['Agent', 'Propose un changement'],
+      ['Tests cachés', 'Valident ou rejettent'],
+    ]
+  : [
+      ['Isolated repository', 'Without the fix'],
+      ['Agent', 'Proposes a change'],
+      ['Hidden tests', 'Accept or reject'],
+    ]
+---
+
+<figure class="workflow">
+  <ol>
+    {labels.map(([label, desc]) => (
+      <li>
+        <strong>{label}</strong>
+        <small>{desc}</small>
+      </li>
+    ))}
+  </ol>
+  <figcaption>
+    {fr
+      ? 'Le lanceur rétablit les tests cachés après l’arrêt de l’agent.'
+      : 'The runner restores the hidden tests after the agent stops.'}
+  </figcaption>
+</figure>

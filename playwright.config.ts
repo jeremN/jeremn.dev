@@ -13,6 +13,13 @@ export default defineConfig({
     url: `${origin}${BASE}/`,
     timeout: 120_000,
     reuseExistingServer: !process.env.CI,
+    // The contact form renders only when both values exist. These are test
+    // values: a host that does not exist, which each spec answers itself, and
+    // the Turnstile test site key that always passes.
+    env: {
+      PUBLIC_CONTACT_ENDPOINT: 'https://contact.test/submit',
+      PUBLIC_TURNSTILE_SITE_KEY: '1x00000000000000000000AA',
+    },
   },
   // Left as the bare origin on purpose: a leading-slash goto() resolves against
   // the origin and would discard a path here. Specs prefix paths with BASE.

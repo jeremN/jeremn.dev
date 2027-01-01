@@ -8,12 +8,10 @@ import { serialiseLd } from '../src/lib/structured-data'
 // declare. A page missing from this table is a page the sweep cannot check, so
 // the sweep below also asserts that the pages NOT listed carry no block at all.
 const TYPED: Record<string, string> = {
-  '/': 'WebSite',
+  '/en': 'WebSite',
   '/fr/': 'WebSite',
-  '/services': 'ProfessionalService',
-  '/fr/services': 'ProfessionalService',
-  '/about': 'Person',
-  '/fr/a-propos': 'Person',
+  '/about': 'ProfilePage',
+  '/fr/a-propos': 'ProfilePage',
 }
 
 const BLOG_DIR = fileURLToPath(new URL('../src/content/blog', import.meta.url))
@@ -49,8 +47,8 @@ test.describe('structured data', () => {
     })
   }
 
-  test('the home and services blocks name the professional profiles', async ({ page }) => {
-    for (const route of ['/', '/fr/', '/services', '/fr/services']) {
+  test('the home blocks name the professional profiles', async ({ page }) => {
+    for (const route of ['/en', '/fr/']) {
       await page.goto(`${BASE}${route}`)
       const [block] = await parse(page)
       const person = (block.author ?? block.provider) as { sameAs: string[] }
@@ -125,8 +123,6 @@ test.describe('titles and descriptions', () => {
     '/fr/contact',
     '/blog',
     '/fr/blog',
-    '/freelance',
-    '/fr/freelance',
     ...ARTICLES.map(routeOf),
   ]
 
@@ -189,12 +185,12 @@ test.describe('feeds', () => {
   }
 
   test('every page advertises both feeds', async ({ page }) => {
-    for (const route of ['/', '/fr/', '/blog', '/fr/blog']) {
+    for (const route of ['/en', '/fr/', '/blog', '/fr/blog']) {
       await page.goto(`${BASE}${route}`)
       const feeds = page.locator('link[rel="alternate"][type="application/rss+xml"]')
       await expect(feeds, route).toHaveCount(2)
-      expect(await feeds.nth(0).getAttribute('href')).toBe(`${BASE}/rss.xml`)
-      expect(await feeds.nth(1).getAttribute('href')).toBe(`${BASE}/fr/rss.xml`)
+      const hrefs = await feeds.evaluateAll((els) => els.map((el) => el.getAttribute('href')))
+      expect(hrefs.sort(), route).toEqual([`${BASE}/fr/rss.xml`, `${BASE}/rss.xml`])
     }
   })
 })
@@ -338,6 +334,8 @@ test.describe('the URL a page names for itself', () => {
       expect(blocks.length, `${route} carries no block, so this checked nothing`).toBeGreaterThan(0)
       for (const url of siteUrls(blocks.map((b) => JSON.parse(b)))) {
         if (/\.[a-z0-9]+$/i.test(new URL(url).pathname)) continue
+        // An `@id` with a fragment names an entity, not a page.
+        if (new URL(url).hash) continue
         expect(url, `${route} structured data`).toMatch(/\/$/)
       }
     }

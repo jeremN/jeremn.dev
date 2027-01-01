@@ -1,7 +1,7 @@
 {
   "name": "Jérémie Néhlil — jeremn.dev",
   "short_name": "jeremn.dev",
-  "description": "Senior JavaScript engineer. Web apps, and the tooling around them.",
+  "description": "Ingénieur agentique et développeur fullstack. Agents de code, évals, audits et formation.",
   "icons": [
     {
       "src": "favicon.svg",
@@ -21,6 +21,6 @@
   ],
   "start_url": ".",
   "display": "minimal-ui",
-  "theme_color": "#0b0a12",
-  "background_color": "#0b0a12"
+  "theme_color": "#193FE7",
+  "background_color": "#FCFCFA"
 }

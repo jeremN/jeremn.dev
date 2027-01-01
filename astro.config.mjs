@@ -30,7 +30,7 @@ const sanitizeSchema = {
 // contains "cv-print" would drop out of the sitemap silently.
 // `/og` holds the social cards' source pages, which exist only to be
 // screenshotted by `npm run og`.
-const PRIVATE = ['/cv-print', '/og']
+const PRIVATE = ['/cv-print', '/og', '/services', '/freelance', '/404']
 
 // Article route -> publication date, for the sitemap's `lastmod`. Read off the
 // frontmatter here because the sitemap integration runs outside the content
@@ -46,15 +46,13 @@ export default defineConfig({
   site: SITE,
   base: BASE || '/',
   output: 'static',
-  i18n: {
-    locales: ['en', 'fr'],
-    defaultLocale: 'en',
-    routing: { prefixDefaultLocale: false },
-  },
+  // Routes are explicit: /en/ is the English home, but /blog/ and /about/
+  // retain their established URLs. Astro's locale middleware rejects /en/.
+  devToolbar: { enabled: false },
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !PRIVATE.some((p) => new URL(page).pathname.split('/').includes(p.slice(1))),
+      filter: (page) => new URL(page).pathname !== `${BASE}/` && !PRIVATE.some((p) => new URL(page).pathname.split('/').includes(p.slice(1))),
       // `lastmod` on the article URLs only. Every other page's real change date
       // lives in git, not in any field the build can read, so inventing one
       // there would tell a crawler the whole site changed on every deploy.

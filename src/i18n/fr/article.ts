@@ -5,7 +5,7 @@ const copy: typeof en = {
   keepReading: 'À lire ensuite',
   copy: 'Copier',
   copied: 'Copié',
-  copyFailed: 'Échec',
+  copyFailed: 'Code sélectionné : copiez-le manuellement',
   headingAnchor: 'Lien vers cette section',
 }
 

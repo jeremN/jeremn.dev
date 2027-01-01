@@ -1,108 +1,188 @@
 ---
+import Icon from '../site/Icon.astro'
+import type { Locale } from '../../i18n'
 import Layout from '../../layouts/Layout.astro'
-import Underline from '../site/Underline.astro'
-import Doodle from '../site/Doodle.astro'
-import { getProfile, stack } from '../../lib/cv'
+import Art from '../site/Art.astro'
+import Invitation from '../site/Invitation.astro'
+import { pathFor } from '../../lib/garden'
 import { withBase, pageUrl } from '../../lib/base'
-import { getCopy, type Locale } from '../../i18n'
 import { aboutLd } from '../../lib/structured-data'
-
-interface Props { lang: Locale }
-const { lang } = Astro.props
-const t = getCopy(lang, 'about')
-const profile = getProfile(lang)
-
-// The tools list is generated from cv.ts instead, because a second
-// hand-typed stack would drift from /cv the first time either changes.
-const tools = stack.flatMap((group) => group.items)
-const route = lang === 'fr' ? '/fr/a-propos' : '/about'
+import french from '../../i18n/fr/garden.json'
+import english from '../../i18n/en/garden.json'
+interface Props {
+  lang: Locale
+}
+const { lang } = Astro.props,
+  fr = lang === 'fr',
+  url = pathFor(lang)
+const { offers, steps, jobs, faq, intro } = fr ? french : english
+const role = fr ? 'Développeur fullstack indépendant' : 'Independent fullstack developer'
+const cv = withBase(fr ? '/cv-fr.pdf' : '/cv.pdf')
+const ids = ['prestations', 'methode', 'parcours', 'faq']
+const icons = [
+  'M2 3H11V12H2ZM13 13H22V22H13ZM6 12V18H10',
+  'M3 3H21V21H3ZM3 8H21M9 8V21',
+  'M8 5H4V22H20V5H16M8 2H16V7H8ZM8 14l3 3 6-7',
+  'M2 2H9V9H2ZM15 15H22V22H15ZM9 5H18V11M5 9V18H11',
+  'M2 4H22V17H2ZM12 17V21M8 22L12 18 16 22',
+]
 ---
-<Layout lang={lang} title={t.title} description={t.description} jsonLd={aboutLd(lang, pageUrl, route)}>
-  <main class="relative z-10 mx-auto max-w-[1000px] px-6 pb-24 pt-16 sm:pt-24">
-    <div class="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
-      <div class="min-w-0">
-        <span class="font-mono text-label uppercase tracking-wider text-accent">{t.eyebrow}</span>
 
-        <h1 class="mt-6 max-w-[13ch] font-display text-5xl font-medium leading-[1.05] tracking-tight text-ink sm:text-6xl">
-          {t.headlineBefore}<span class="relative inline-block">
-            {t.headlineEmphasis}
-            <Underline class="absolute -bottom-1 left-0 w-full text-accent" />
-          </span>
-        </h1>
-
-        <p class="mt-8 max-w-[46ch] font-sans text-base leading-relaxed text-muted">
-          {profile.lead}
-        </p>
-
-        {/* No email here. The address lives on /contact and /freelance, and a
-            CV a recruiter may share is the wrong place to publish it. The PDF
-            download is the one action, same rule the old standalone /cv page
-            followed before this page absorbed it. */}
-        {/* The French sheet is its own PDF, not the English one. A recruiter
-            reading this page in French must not open an English CV. Both files
-            sit at the root: a PDF is a file, not a route, so neither takes the
-            /fr/ prefix. */}
-        <div class="mt-8">
-          <a
-            href={withBase(lang === 'fr' ? '/cv-fr.pdf' : '/cv.pdf')}
-            class="inline-flex min-h-touch items-center gap-2 rounded-sm border border-line px-4 py-2 font-mono text-label uppercase tracking-wider text-muted no-underline transition-colors hover:border-accent hover:text-accent"
-          >
-            {t.downloadCv}
-            <span aria-hidden="true">↓</span>
-          </a>
-        </div>
-
-        <p class="mt-6 font-mono text-label uppercase tracking-wider text-muted">
-          {profile.location} · {profile.languages}
-        </p>
+<Layout
+  lang={lang}
+  title={`${fr ? 'À propos : ingénieur agentique et fullstack' : 'About: agentic engineer and fullstack developer'} | Jérémie Néhlil`}
+  description={intro}
+  jsonLd={aboutLd(lang, pageUrl, fr ? '/fr/a-propos' : '/about')}
+>
+  <section class="wrap hero about-hero" id="bio">
+    <div>
+      <h1>Jérémie Néhlil</h1>
+      <h2>{role}</h2>
+      <p>{intro}</p>
+      <div class="actions">
+        <a class="button-primary" href={url('/contact')}>
+          {fr ? 'M’écrire' : 'Contact me'}
+          <Icon name="right" />
+        </a>
+        <a href={cv} download>
+          {fr ? 'Mon CV' : 'My CV'}<Icon name="down" />
+        </a>
       </div>
-
-      <Doodle name="xiaohei-about-hero" class="hidden shrink-0 text-ink lg:block lg:h-[22rem] lg:w-[17.3rem]" />
     </div>
-
-    {/* The comp's own mobile node order places the illustration as its own
-        full-width block between the hero text and the Care rows, not
-        cropped beside the title like Article's landscape sources: this is a
-        single portrait-ish 330x420 asset, shown near its own native size on
-        both breakpoints rather than a viewport crop. */}
-    <Doodle
-      name="xiaohei-about-hero"
-      class="mx-auto mt-10 aspect-[330/420] w-full max-w-[330px] text-ink lg:hidden"
-    />
-
-    <section class="mt-8 sm:mt-24">
-      <h2 class="font-mono text-label uppercase tracking-wider text-accent">{t.valuesHeading}</h2>
-      <ul data-principles class="mt-8 border-t border-line">
-        {t.values.map((p) => (
-          <li
-            data-principle
-            class="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-3 border-b border-line py-6 sm:grid-cols-[auto_minmax(0,1fr)_minmax(0,1.4fr)]"
+    <Art name="desk" hero eager sizes="40vw" />
+  </section>
+  <nav class="wrap about-jump" aria-label={fr ? 'Sur cette page' : 'On this page'}>
+    {(fr ? ['Prestations', 'Méthode', 'Parcours', 'FAQ'] : ['Services', 'Approach', 'Experience', 'FAQ']).map(
+      (s, i) => (
+        <a href={'#' + ids[i]}>
+            {s}<Icon name="down" />
+          </a>
+      ),
+    )}
+  </nav>
+  <section class="wrap block-section" id="prestations">
+    <h2 class="mb-8">{fr ? 'Ce que je peux faire pour vous' : 'How I can help'}</h2>
+    {offers.map(([name, desc], i) => (
+      <div class="service" id={['agents', 'fullstack', 'audit', 'architecture', 'formation'][i]}>
+        <h3>
+          <svg
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            stroke-linejoin="round"
+            stroke-width="1.7"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
           >
-            <span class="font-mono text-label font-bold uppercase text-ink">{p.title}</span>
-            <span class="col-span-2 mt-2 font-sans text-base leading-6 text-muted sm:col-span-1 sm:col-start-3 sm:mt-0 sm:pl-5">{p.body}</span>
-          </li>
+            <path d={icons[i]} />
+          </svg>
+          {name}
+        </h3>
+        <div>
+          <p>{desc}</p>
+          {i === 0 && (
+            <details>
+              <summary>
+                <span class="closed">{fr ? 'Voir un exemple d’évaluation' : 'See an evaluation example'}</span>
+                <span class="opened">{fr ? 'Masquer l’exemple' : 'Hide the example'}</span>
+              </summary>
+              <div class="answer">
+                <h4>{fr ? 'Sonnet ou Opus pour mes agents ?' : 'Sonnet or Opus for my agents?'}</h4>
+                <p>
+                  {fr
+                    ? 'Avec eval-runner, j’ai comparé le coût par essai et le nombre de tâches réussies sur mes propres sessions.'
+                    : 'I used eval-runner to compare the cost per attempt and successful tasks on my own sessions.'}
+                </p>
+                <table>
+                  <thead>
+                    <tr>
+                      {(fr
+                        ? ['Modèle', 'Réussites', 'Coût médian par essai']
+                        : ['Model', 'Successes', 'Median cost per attempt']
+                      ).map((s) => (
+                        <th scope="col">{s}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Sonnet</td>
+                      <td>{fr ? '5 sur 12' : '5 of 12'}</td>
+                      <td>{fr ? '0,45 $' : '$0.45'}</td>
+                    </tr>
+                    <tr>
+                      <td>Opus</td>
+                      <td>{fr ? '3 sur 11' : '3 of 11'}</td>
+                      <td>{fr ? '1,23 $' : '$1.23'}</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p>
+                  {fr
+                    ? 'J’ai retenu Sonnet pour son coût plus faible. Ces 23 essais ne suffisent pas à dire quel modèle réussit le mieux.'
+                    : 'I chose Sonnet for its lower cost. These 23 attempts are not enough to establish which model performs better.'}
+                </p>
+              </div>
+            </details>
+          )}
+        </div>
+      </div>
+    ))}
+  </section>
+  <section class="surface" id="methode">
+    <div class="wrap block-section">
+      <h2 class="mb-8">{fr ? 'Comment ça se passe ?' : 'How does it work?'}</h2>
+      <div class="trio steps">
+        {steps.map(([name, desc], i) => (
+          <div>
+            <span>0{i + 1}</span>
+            <h3>{name}</h3>
+            <p>{desc}</p>
+          </div>
         ))}
-      </ul>
-    </section>
-
-    <section class="mt-20">
-      <h2 class="font-mono text-label uppercase tracking-wider text-accent">{t.toolsHeading}</h2>
-      <p data-tools class="mt-6 max-w-[60ch] font-mono text-sm leading-loose text-ink">
-        {tools.join(' · ')}<span class="text-muted">{t.toolsTail}</span>
-      </p>
-    </section>
-
-    <section class="mt-20">
-      <h2 class="font-mono text-label uppercase tracking-wider text-accent">{t.currentlyHeading}</h2>
-      <ul class="mt-8 border-t border-line">
-        {t.currently.map((c) => (
-          <li class="grid grid-cols-[1fr] items-baseline gap-y-2 border-b border-line py-5 sm:grid-cols-[10rem_1.5rem_1fr] sm:gap-y-0">
-            <span class="font-mono text-label uppercase tracking-wider text-muted">{c.label}</span>
-            <span aria-hidden="true" class="hidden text-muted sm:block">→</span>
-            <span class="font-sans text-sm text-ink">{c.body}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  </main>
+      </div>
+    </div>
+  </section>
+  <section class="wrap block-section parcours" id="parcours">
+    <div class="section-title">
+      <h2>{fr ? 'Mon parcours' : 'Experience'}</h2>
+      <a href={cv} download class="link">
+        <span class="wide">{fr ? 'Télécharger mon CV' : 'Download my CV'}</span>
+        <span class="narrow">{fr ? 'CV PDF' : 'CV PDF'}</span><Icon name="down" />
+      </a>
+    </div>
+    {jobs.map(([period, name, position, detail]) => (
+      <>
+        <div class="career career-wide">
+          <span>{period}</span>
+          <div>
+            <h3>{name}</h3>
+            <small>{position}</small>
+          </div>
+          <p>{detail}</p>
+        </div>
+        <details class="career career-mobile">
+          <summary>
+            <strong>{name}</strong>
+            <span class="when">{period}</span>
+            <span class="role">{position}</span>
+          </summary>
+          <p class="answer">{detail}</p>
+        </details>
+      </>
+    ))}
+  </section>
+  <section class="wrap block-section faq" id="faq">
+    <h2 class="mb-8">{fr ? 'Questions fréquentes' : 'Frequently asked questions'}</h2>
+    {faq.map(([q, a], i) => (
+      <details open={i === 0}>
+        <summary>{q}</summary>
+        <p class="answer">{a}</p>
+      </details>
+    ))}
+  </section>
+  <div class="surface">
+    <Invitation lang={lang} about />
+  </div>
 </Layout>

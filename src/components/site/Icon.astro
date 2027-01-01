@@ -1,0 +1,29 @@
+---
+// Arrows are drawn, not typed: the self-hosted Geist subset has no "→", "←"
+// or "↗", so the glyphs fell back to a system face with another weight.
+interface Props {
+  name: 'right' | 'down' | 'left' | 'up' | 'out'
+}
+const paths = {
+  right: 'M5 12h14M12 5l7 7-7 7',
+  down: 'M12 5v14M19 12l-7 7-7-7',
+  left: 'M19 12H5M12 19l-7-7 7-7',
+  up: 'M12 19V5M5 12l7-7 7 7',
+  out: 'M7 7h10v10M7 17 17 7',
+}
+const { name } = Astro.props
+---
+
+<svg
+  class={`icon icon-${name}`}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d={paths[name]}></path>
+</svg>

@@ -165,7 +165,7 @@ run est vert, et le fichier laissé sur le disque n'est pas le fichier que le ru
 Le job provider vérifie ensuite ce que ce fichier contient. Un check qui couvre
 silencieusement moins que son sujet est pire que pas de check, parce que tu vas lui faire
 confiance. J'ai écrit longuement là-dessus dans [Qui vérifie les tests de
-l'agent](/fr/blog/qui-verifie-les-tests-de-l-agent).
+l'agent](/fr/blog/qui-verifie-les-tests-de-l-agent/).
 
 Le coût, c'est le temps de démarrage. Un fichier à la fois, chacun dans un fork neuf,
 chacun réimportant le graphe de modules à froid, ce qui finit par être l'essentiel du temps
@@ -236,7 +236,7 @@ plutôt que la documentation de l'API. Le nôtre se ramifie sur un statut non 20
 a un cas 401. Il se ramifie sur un check de tableau et une longueur, donc il y a un cas de
 résultat vide. Un agent qui n'a pas lu l'appelant écrit le chemin nominal et s'arrête, et
 le chemin nominal est le cas qui marchait déjà. C'est le même constat que dans [Le meilleur modèle
-a quand même besoin de règles](/fr/blog/le-meilleur-modele-a-besoin-de-regles) : le modèle
+a quand même besoin de règles](/fr/blog/le-meilleur-modele-a-besoin-de-regles/) : le modèle
 fait le travail, et le contexte qui dit quel travail vaut le coup doit venir de toi.
 
 ```ts

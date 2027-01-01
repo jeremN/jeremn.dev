@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jeremn-contact",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  // `wrangler dev` simulates this binding: it logs the message and sends
+  // nothing. Do not add `"remote": true` here, it would send real mail.
+  "send_email": [{ "name": "EMAIL" }],
+  "vars": {
+    // The only pages allowed to post the form.
+    "ALLOWED_ORIGINS": "https://jeremn.dev",
+    // The sender must belong to a domain enabled for Email Sending.
+    "FROM_ADDRESS": "site@jeremn.dev"
+  }
+  // Two secrets are set outside this file, with `wrangler secret put`:
+  //   TURNSTILE_SECRET   the secret key of the Turnstile widget
+  //   CONTACT_TO         the verified destination address that gets the messages
+}

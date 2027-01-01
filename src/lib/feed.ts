@@ -29,7 +29,7 @@ export async function feedFor(lang: Locale, site: URL | undefined) {
     // reader who clicks the feed title to a page they cannot read.
     // `site` comes from the route's own context rather than the config, so a
     // subpath deploy emits its own origin instead of the apex domain's.
-    site: new URL(withBase(lang === 'fr' ? '/fr/' : '/'), site),
+    site: new URL(withBase(lang === 'fr' ? '/fr/' : '/en/'), site),
     items: posts.map((post) => ({
       title: post.data.title,
       description: post.data.summary,

@@ -1,0 +1,155 @@
+---
+import Icon from '../site/Icon.astro'
+import type { Locale } from '../../i18n'
+import { pathFor } from '../../lib/garden'
+import { analyticsId } from '../../lib/analytics'
+import { contactForm } from '../../lib/contact-form'
+import Layout from '../../layouts/Layout.astro'
+import french from '../../i18n/fr/privacy.json'
+interface Props {
+  lang: Locale
+}
+const { lang } = Astro.props,
+  fr = lang === 'fr'
+const heading = fr ? 'Mentions légales et confidentialité' : 'Legal notice and privacy'
+type Section = [string, string[]]
+const sections: Section[] = fr
+  ? structuredClone(french as Section[])
+  : [
+      [
+        'Publisher',
+        [
+          'I’m Jérémie Néhlil, an independent fullstack developer. jeremn.dev is my personal site. It is published by my company, HRAFN, which carries my freelance work. I am the publication director and HRAFN is the data controller for this site.',
+          'HRAFN, société par actions simplifiée (French simplified joint-stock company), share capital €1,000\n14 rue Bausset, 75015 Paris, France\nParis trade register 921 120 259 · VAT FR54921120259\ncontact@jeremn.dev\nPhone: +33 6 02 04 34 47',
+        ],
+      ],
+      [
+        'Hosting',
+        [
+          'GitHub Pages hosts this site. GitHub logs visitors’ IP addresses for security.',
+          'GitHub, Inc.\n88 Colin P. Kelly Jr. Street\nSan Francisco, CA 94107, USA',
+          'GitHub does not publish a phone number. Contact goes through the form at support.github.com.',
+          'Cloudflare manages DNS only. GitHub Pages serves the site directly.',
+          'GitHub privacy statement ↗',
+        ],
+      ],
+      [
+        'Your messages',
+        [
+          'I use your name, email, request type, optional company and message to respond to you. Cloudflare Turnstile analyses your IP address and browser signals for spam prevention. A Cloudflare Worker processes your IP and form data in transit without storing the content in a database or application logs.',
+          'Cloudflare Email Sending delivers form messages to Proton Mail. Cloudflare Email Routing forwards email sent to @jeremn.dev to the same mailbox at Proton AG in Switzerland.',
+          'I process quote requests to take steps before entering a contract, and other enquiries under my legitimate interest in responding.',
+          'I keep our exchanges for three years after our last contact, then delete them. If a contract follows, the related documents are kept for the legal retention periods.',
+        ],
+      ],
+      [
+        'Audience measurement',
+        [
+          'Umami Cloud provides page, referrer, country, device and browser statistics without analytics cookies or persistent identifiers.',
+          'Statistics are hosted in the European Union and kept for six months. I rely on my legitimate interest in knowing how the site is used. Because the measurement uses no cookies and no cross-site tracking, it does not require your consent.',
+        ],
+      ],
+      [
+        'Cookies and local storage',
+        [
+          'This site does not set cookies. Your theme preference stays in localStorage on your device. Fonts are self-hosted.',
+        ],
+      ],
+      [
+        'International transfers',
+        [
+          'GitHub, Cloudflare and Umami Software are US companies. Some processing may occur in the US. GitHub and Cloudflare declare participation in the EU–US Data Privacy Framework. Where no adequacy decision applies, Umami’s agreement provides for European Commission standard contractual clauses. Switzerland benefits from an adequacy decision.',
+          'GitHub and Cloudflare set the retention period of their own technical logs. Their privacy policies state it.',
+          'Cloudflare privacy policy ↗',
+          'Umami data processing agreement ↗',
+        ],
+      ],
+      [
+        'Your rights',
+        [
+          'You may request access, correction or deletion, and where applicable, restriction, portability or objection. Contact me with your request. You may also file a complaint with the French data protection authority.',
+          'Contact me →',
+          'File a complaint with the CNIL ↗',
+        ],
+      ],
+      [
+        'Intellectual property',
+        [
+          'Please contact me before reusing a post or illustration unless its licence already permits it. For open-source projects, see the repository licence.',
+        ],
+      ],
+    ]
+// Describe only the integrations enabled for this build. No form contents
+// leave the browser when the local simulation is used.
+if (!contactForm) {
+  const messages = sections[2][1]
+  sections[2] = [
+    sections[2][0],
+    [
+      fr
+        ? 'Si vous m’écrivez par e-mail, je traite votre adresse et le contenu du message pour vous répondre. Ma messagerie est hébergée par Proton AG en Suisse. Les messages envoyés à une adresse en @jeremn.dev sont transférés par Cloudflare Email Routing.'
+        : 'If you email me, I use your address and message to reply. Proton AG hosts my mailbox in Switzerland. Cloudflare Email Routing forwards email sent to @jeremn.dev.',
+      ...messages.slice(-2),
+    ],
+  ]
+}
+if (!analyticsId) {
+  sections[3] = [
+    sections[3][0],
+    [
+      fr
+        ? 'La mesure d’audience est désactivée sur cette version du site.'
+        : 'Audience measurement is disabled on this version of the site.',
+    ],
+  ]
+  sections[5] = [
+    sections[5][0],
+    [
+      fr
+        ? 'GitHub et Cloudflare sont des sociétés américaines. Certaines données peuvent être traitées aux États-Unis. Les deux sociétés déclarent adhérer au cadre de protection des données UE–États-Unis. La Suisse, où se trouve Proton AG, bénéficie d’une décision d’adéquation.'
+        : 'GitHub and Cloudflare are US companies. Some processing may occur in the US. Both declare participation in the EU–US Data Privacy Framework. Switzerland, where Proton AG is based, benefits from an adequacy decision.',
+      ...sections[5][1].slice(-3, -1),
+    ],
+  ]
+}
+const href = (s: string) =>
+  s.endsWith('→')
+    ? pathFor(lang)('/contact')
+    : s.includes('GitHub')
+      ? 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement'
+      : s.includes('Cloudflare')
+        ? 'https://www.cloudflare.com/privacypolicy/'
+        : s.includes('CNIL')
+          ? 'https://www.cnil.fr/fr/plaintes'
+          : 'https://umami.is/dpa'
+---
+
+<Layout
+  lang={lang}
+  title={`${heading} · jeremn.dev`}
+  description={
+    fr
+      ? 'Éditeur du site, hébergement, formulaire de contact et exercice de vos droits.'
+      : 'Publisher, hosting, contact form and data rights.'
+  }
+>
+  <article class="wrap page-body legal">
+    <h1>{heading}</h1>
+    {sections.map(([title, paragraphs], i) => (
+      <section id={i === 2 ? 'contact' : undefined}>
+        <h2>{title}</h2>
+        {paragraphs.map((p) => (
+          <p class:list={{ note: p.startsWith('[') }}>
+            {/[↗→]$/.test(p) ? (
+              <a href={href(p)}>
+                {p.slice(0, -2)}<Icon name={p.endsWith('→') ? 'right' : 'out'} />
+              </a>
+            ) : (
+              p
+            )}
+          </p>
+        ))}
+      </section>
+    ))}
+  </article>
+</Layout>

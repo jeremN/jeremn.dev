@@ -1,0 +1,41 @@
+---
+import dimensions from '../../lib/garden-art.json'
+import { withBase } from '../../lib/base'
+interface Props {
+  name: string
+  hero?: boolean
+  eager?: boolean
+  sizes?: string
+}
+const { name, hero = false, eager = false, sizes = '(max-width: 719px) 96px, 330px' } = Astro.props
+const art: Record<string, number[]> = dimensions
+const [width, height] = art[name] ?? []
+const url = (key: string, w: number) => withBase(`/garden/${key}-${w}.webp`)
+const set = (key: string) =>
+  [360, 960].map((w) => `${url(key, w)} ${Math.round(w * Math.min(1, width / height))}w`).join(', ')
+---
+
+{width && (
+  <picture class:list={['art', { 'hero-art': hero }]}>
+    {hero && (
+      <source
+        media="(max-width: 719px)"
+        srcset="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+      />
+    )}
+    {art[name + '-dark'] && (
+      <source data-night media="(prefers-color-scheme: dark)" srcset={set(name + '-dark')} sizes={sizes} />
+    )}
+    <img
+      src={url(name, 960)}
+      width={width}
+      height={height}
+      srcset={set(name)}
+      sizes={sizes}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+      alt=""
+      decoding="async"
+    />
+  </picture>
+)}

@@ -3,7 +3,7 @@ import type en from '../en/blog'
 const copy: typeof en = {
   title: "Articles sur l'ingénierie web, les tests et les agents · jeremn.dev",
   description:
-    "Des articles sur l'ingénierie web, les tests et les agents. Par Jérémie Néhlil, développeur freelance fullstack JavaScript en SvelteKit et Node.",
+    "Des articles sur l'ingénierie web, les tests et les agents. Par Jérémie Néhlil, ingénieur agentique et développeur fullstack.",
   eyebrow: "02 / Notes de l'établi",
   headlineBefore: "Notes de l'",
   headlineEmphasis: 'établi.',

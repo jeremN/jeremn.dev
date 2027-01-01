@@ -1,0 +1,4 @@
+# Copy to .dev.vars for `wrangler dev`. These are the Turnstile test values:
+# the secret accepts only the dummy token that the test site key produces.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+CONTACT_TO=you@example.com

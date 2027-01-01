@@ -167,7 +167,7 @@ the run is green, and the file left on disk is not the file the run verified.
 The provider job then checks whatever that file happens to contain. A check that
 quietly covers less than its subject is worse than no check, because you will
 trust it. I wrote about that at length in [Who checks the agent's
-tests](/blog/who-checks-the-agents-tests).
+tests](/blog/who-checks-the-agents-tests/).
 
 The cost is startup time. One file at a time, each in a fresh fork, each
 re-importing the module graph from cold, which ends up being most of what a full
@@ -242,7 +242,7 @@ non 200 status, so there is a 401 case. It branches on an array check and a
 length, so there is an empty result case. An agent that has not read the caller
 writes the happy path and stops, and the happy path is the case that already
 worked. It is the same finding as in [The best model still needs
-rules](/blog/best-model-still-needs-rules): the model does the work, and the
+rules](/blog/best-model-still-needs-rules/): the model does the work, and the
 context that says which work is worth doing has to come from you.
 
 ```ts
