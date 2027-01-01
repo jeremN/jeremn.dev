@@ -100,7 +100,16 @@ export async function mount(picture: HTMLElement, assets: string) {
       )
   }
 
-  const asset = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(`${assets}/bonsai.glb`)
+  // The host does not compress a `.glb`. The file is stored gzipped and the
+  // browser inflates it: 300 KB less on the wire. A server that declares the
+  // encoding inflates it first, so look at the bytes before inflating.
+  const response = await fetch(`${assets}/bonsai.glb.gz`, { priority: 'low' } as RequestInit)
+  if (!response.ok) throw new Error(`bonsai: ${response.status}`)
+  let bytes = await response.arrayBuffer()
+  const [first, second] = new Uint8Array(bytes, 0, 2)
+  if (first === 0x1f && second === 0x8b)
+    bytes = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+  const asset = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(bytes, `${assets}/`)
   const model = asset.scene
   const branches: Branch[] = []
   const painted: Painted[] = []

@@ -42,6 +42,9 @@ npm run test:e2e   # Playwright smoke (needs `npx playwright install chromium` o
   Three.js must never reach the static HTML or the gate: `e2e/bonsai.spec.ts`
   checks it. The shaders patch Three.js chunks by name, so keep the version pinned.
 - `localStorage.bonsai = 'on'` skips the device checks, `'off'` keeps the picture.
+- The model is `public/garden/bonsai/bonsai.glb.gz`: the design export, then
+  `gltf-transform simplify --ratio 0.5 --error 0.002`, `gltf-transform meshopt --level medium`
+  and `gzip -9 -n`. The host does not compress a `.glb`, so the browser inflates the file.
 - New markdown is sanitized at build; if you add raw HTML in a post and it disappears,
   the sanitize schema in `astro.config.mjs` stripped it (by design).
 - Publishing = commit an `.mdx` post + push to `main`; the Pages Action deploys.

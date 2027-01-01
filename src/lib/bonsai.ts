@@ -1,6 +1,6 @@
 // The hero illustration stays the content of the page. This gate decides, with
-// no 3D code loaded, if the device gets the living model on top of it. Three.js
-// and the model come only through the dynamic import at the end.
+// no 3D code loaded, if and when the device gets the living model on top of it.
+// Three.js and the model come only through the dynamic import at the end.
 
 const KEY = 'bonsai'
 const desktop = matchMedia('(min-width: 720px)')
@@ -25,6 +25,7 @@ function capable(): boolean {
   if (/(^|-)[23]g$/.test(nav.connection?.effectiveType ?? '')) return false
   if ((nav.deviceMemory ?? 8) < 4) return false
   if ((nav.hardwareConcurrency ?? 8) < 4) return false
+  if (!('DecompressionStream' in window)) return false
   const gl = document.createElement('canvas').getContext('webgl2')
   if (!gl) return false
   const info = gl.getExtension('WEBGL_debug_renderer_info')
@@ -55,16 +56,26 @@ export function bonsai(picture: HTMLElement) {
       .then((scene) => scene.mount(picture, assets))
       .catch(() => picture.classList.remove('is-live'))
   }
-  // Wait for the page to finish and for the illustration to be on screen. The
-  // model must never compete with the first paint.
+  // Three conditions, in this order: the page has finished, the illustration
+  // is on screen, and a person has done something. A visit that ends with no
+  // gesture (a robot, a tab opened in the background) downloads nothing.
+  const GESTURES = ['pointermove', 'pointerdown', 'keydown', 'scroll'] as const
+  const options = { passive: true, capture: true } as const
+  const onGesture = () => {
+    for (const type of GESTURES) window.removeEventListener(type, onGesture, options)
+    idle(start)
+  }
+  const arm = () => {
+    for (const type of GESTURES) window.addEventListener(type, onGesture, options)
+  }
   const seen = new IntersectionObserver((entries) => {
     if (!entries.some((e) => e.isIntersecting)) return
     seen.disconnect()
-    if (document.readyState === 'complete') idle(start)
-    else window.addEventListener('load', () => idle(start), { once: true })
+    if (document.readyState === 'complete') arm()
+    else window.addEventListener('load', arm, { once: true })
   })
   seen.observe(picture)
   desktop.addEventListener('change', () => {
-    if (desktop.matches && !started) idle(start)
+    if (desktop.matches && !started) arm()
   })
 }

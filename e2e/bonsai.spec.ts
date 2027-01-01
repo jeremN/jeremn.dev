@@ -16,6 +16,9 @@ async function open(page: Page, override: 'on' | 'off' | null) {
   return loaded
 }
 
+/** The gate waits for a gesture of the visitor before it loads anything. */
+const gesture = (page: Page) => page.mouse.move(40, 40)
+
 test('the static HTML of the home page names no 3D file', async ({ request }) => {
   const html = await (await request.get(HOME)).text()
   expect(html).not.toMatch(/bonsai-scene|three|\.glb/)
@@ -26,11 +29,15 @@ test('a desktop gets the model on top of the picture', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   const loaded = await open(page, 'on')
+  // No gesture yet: nothing has been asked for.
+  await page.waitForTimeout(3500)
+  expect(loaded).toEqual([])
+  await gesture(page)
   const canvas = page.locator('canvas.bonsai-live')
   await expect(page.locator('.hero-art.is-live')).toBeVisible({ timeout: 20_000 })
   await expect(canvas).toBeVisible()
   await expect(canvas).toHaveAttribute('aria-hidden', 'true')
-  expect(loaded.some((u) => u.endsWith('bonsai.glb'))).toBe(true)
+  expect(loaded.some((u) => u.endsWith('bonsai.glb.gz'))).toBe(true)
 
   // The canvas covers the square of the picture.
   const [img, box] = await Promise.all([page.locator('.hero-art img').boundingBox(), canvas.boundingBox()])
@@ -69,6 +76,7 @@ test('the pointer moves the tree without an error', async ({ page }) => {
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
   await open(page, 'on')
+  await gesture(page)
   await expect(page.locator('.hero-art.is-live')).toBeVisible({ timeout: 20_000 })
   const box = (await page.locator('canvas.bonsai-live').boundingBox())!
   const at = (x: number, y: number) => [box.x + box.width * x, box.y + box.height * y] as const
@@ -93,6 +101,7 @@ for (const [name, setup] of [
     await page.setViewportSize({ width: setup.width, height: 800 })
     await page.emulateMedia({ reducedMotion: setup.reducedMotion })
     const loaded = await open(page, setup.override)
+    await gesture(page)
     // Longer than the idle delay of the gate.
     await page.waitForTimeout(3500)
     expect(loaded).toEqual([])
