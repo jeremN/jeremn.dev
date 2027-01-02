@@ -834,8 +834,8 @@ th {
   .career-mobile summary {
     display: grid;
     grid-template-columns: 1fr auto auto;
-    /* A fixed first row keeps the name, the date and the marker still when the role appears. */
-    grid-template-rows: 34px;
+    /* A first row with a fixed minimum keeps the name, the date and the marker still when the role appears. */
+    grid-template-rows: minmax(34px, auto);
     column-gap: 14px;
     align-items: center;
     padding-block: 10px;

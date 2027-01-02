@@ -638,31 +638,34 @@ footer .profiles a {
     padding-top: 14px;
   }
   #navigation {
-    display: grid;
+    display: block;
+    width: 100%;
+  }
+  /* navigation.ts reveals the button. Without the script, the links stay in the page flow. */
+  #menu-open:not([hidden]) + #navigation {
     position: absolute;
     top: 100%;
+    width: auto;
     inset-inline: calc(-1 * var(--gutter));
     padding: 0 var(--gutter);
     background: var(--paper);
-    /* 100% is the header height: the panel fills the rest of the screen. */
-    height: calc(100dvh - 100%);
+    /* navigation.ts measures --menu-top, the bottom edge of the header, when the menu opens. */
+    height: calc(100dvh - var(--menu-top, 100%));
     overflow-y: auto;
     overscroll-behavior: contain;
-    align-content: start;
-    grid-template-rows: max-content;
   }
   html:has(#menu-open[aria-expanded='true']) {
     overflow: hidden;
   }
   #navigation[inert] {
-    grid-template-rows: 0fr;
     opacity: 0;
     visibility: hidden;
   }
+  #navigation[inert] .menu-content {
+    transform: translateY(-8px);
+  }
   .menu-content {
     display: block;
-    min-height: 0;
-    overflow: clip;
   }
   .menu-content nav {
     padding-top: 12px;
@@ -685,15 +688,19 @@ footer .profiles a {
   @media (prefers-reduced-motion: no-preference) {
     #navigation[data-interactive] {
       transition:
-        grid-template-rows 220ms var(--ease),
         opacity 180ms ease-out,
         visibility 0s;
     }
     #navigation[data-interactive][inert] {
       transition:
-        grid-template-rows 150ms var(--ease),
         opacity 120ms ease-out,
-        visibility 0s 150ms;
+        visibility 0s 120ms;
+    }
+    #navigation[data-interactive] .menu-content {
+      transition: transform 220ms var(--ease);
+    }
+    #navigation[data-interactive][inert] .menu-content {
+      transition: transform 120ms ease-out;
     }
     #menu-open path {
       transition:
