@@ -220,38 +220,47 @@ details[open] > summary:after {
   padding-bottom: 24px;
   font-size: 17px;
 }
+/* Plus sign in two bars that share one grid cell: ::after is the horizontal bar,
+   ::before the vertical bar that turns flat on open. */
+.faq summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+.faq summary::before,
+.faq summary::after {
+  grid-area: 1 / 2;
+}
+.faq summary::before,
 .faq summary::after,
+.career-mobile summary::before,
 .career-mobile summary::after {
+  content: '';
   width: 14px;
   height: 14px;
   border: 0;
   margin-right: 2px;
+  color: var(--link);
   transform: none;
-  background:
-    linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
-    linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat;
 }
-.faq summary::after,
-.career-mobile summary::after {
-  transition: background-size 200ms var(--ease);
+.faq summary::before,
+.career-mobile summary::before {
+  background-size: 1.5px 100%;
+  transition: transform 200ms var(--ease);
 }
-/* The generic chevron turns on [open], and a closing panel keeps [open] until its height settles. */
+/* The generic chevron turns on [open]: the horizontal bar must stay still. */
 .faq details[open] > summary::after,
 .career-mobile[open] > summary::after {
   transform: none;
 }
-.faq details[open]:not([data-disclosure='closing']) > summary::after,
-.career-mobile[open]:not([data-disclosure='closing']) > summary::after {
-  background-size:
-    100% 1.5px,
-    1.5px 0;
+/* A closing panel keeps [open] until its height settles: the bar must start back at once. */
+.faq details[open]:not([data-disclosure='closing']) > summary::before,
+.career-mobile[open]:not([data-disclosure='closing']) > summary::before {
+  transform: rotate(90deg);
 }
 .career-mobile,
 .narrow {
   display: none;
-}
-.faq summary::after {
-  color: var(--link);
 }
 .contact-grid {
   display: grid;
@@ -836,10 +845,9 @@ th {
     font-weight: 600;
     letter-spacing: -0.02em;
   }
+  .career-mobile summary::before,
   .career-mobile summary::after {
-    grid-column: 3;
-    grid-row: 1;
-    color: var(--link);
+    grid-area: 1 / 3;
   }
   .career-mobile .when {
     grid-column: 2;
@@ -979,6 +987,7 @@ th {
   }
 }
 .keyboard *,
+.keyboard *::before,
 .keyboard *::after {
   transition: none !important;
   animation: none !important;
