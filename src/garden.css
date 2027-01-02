@@ -233,13 +233,15 @@ details[open] > summary:after {
 }
 .faq summary::after,
 .career-mobile summary::after {
-  transition:
-    transform 220ms var(--ease),
-    background-size 220ms var(--ease);
+  transition: background-size 200ms var(--ease);
+}
+/* The generic chevron turns on [open], and a closing panel keeps [open] until its height settles. */
+.faq details[open] > summary::after,
+.career-mobile[open] > summary::after {
+  transform: none;
 }
 .faq details[open]:not([data-disclosure='closing']) > summary::after,
 .career-mobile[open]:not([data-disclosure='closing']) > summary::after {
-  transform: rotate(180deg);
   background-size:
     100% 1.5px,
     1.5px 0;

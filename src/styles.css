@@ -644,8 +644,15 @@ footer .profiles a {
     inset-inline: calc(-1 * var(--gutter));
     padding: 0 var(--gutter);
     background: var(--paper);
-    border-bottom: 1px solid var(--line);
-    grid-template-rows: 1fr;
+    /* 100% is the header height: the panel fills the rest of the screen. */
+    height: calc(100dvh - 100%);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    align-content: start;
+    grid-template-rows: max-content;
+  }
+  html:has(#menu-open[aria-expanded='true']) {
+    overflow: hidden;
   }
   #navigation[inert] {
     grid-template-rows: 0fr;
