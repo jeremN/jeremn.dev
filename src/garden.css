@@ -231,10 +231,18 @@ details[open] > summary:after {
     linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat,
     linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
 }
-.faq details[open] > summary::after,
-.career-mobile[open] > summary::after {
-  transform: none;
-  background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat;
+.faq summary::after,
+.career-mobile summary::after {
+  transition:
+    transform 220ms var(--ease),
+    background-size 220ms var(--ease);
+}
+.faq details[open]:not([data-disclosure='closing']) > summary::after,
+.career-mobile[open]:not([data-disclosure='closing']) > summary::after {
+  transform: rotate(180deg);
+  background-size:
+    100% 1.5px,
+    1.5px 0;
 }
 .career-mobile,
 .narrow {
@@ -815,9 +823,10 @@ th {
   .career-mobile summary {
     display: grid;
     grid-template-columns: 1fr auto auto;
+    /* A fixed first row keeps the name, the date and the marker still when the role appears. */
+    grid-template-rows: 34px;
     column-gap: 14px;
     align-items: center;
-    min-height: 54px;
     padding-block: 10px;
   }
   .career-mobile summary strong {
@@ -827,12 +836,12 @@ th {
   }
   .career-mobile summary::after {
     grid-column: 3;
-    grid-row: 1 / 3;
+    grid-row: 1;
     color: var(--link);
   }
   .career-mobile .when {
     grid-column: 2;
-    grid-row: 1 / 3;
+    grid-row: 1;
     font-size: 15px;
     color: var(--body);
   }
@@ -840,7 +849,6 @@ th {
     grid-column: 1;
     font-size: 15px;
     color: var(--body);
-    margin-top: 4px;
   }
   .career-mobile:not([open]) .role {
     display: none;

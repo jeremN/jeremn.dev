@@ -639,7 +639,12 @@ footer .profiles a {
   }
   #navigation {
     display: grid;
-    width: 100%;
+    position: absolute;
+    top: 100%;
+    inset-inline: calc(-1 * var(--gutter));
+    padding: 0 var(--gutter);
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
     grid-template-rows: 1fr;
   }
   #navigation[inert] {
@@ -656,7 +661,7 @@ footer .profiles a {
     padding-top: 12px;
   }
   .menu-content .tools {
-    padding-bottom: 4px;
+    padding-bottom: 16px;
   }
   #menu-open path {
     transform-origin: 12px 12px;
