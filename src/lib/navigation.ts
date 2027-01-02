@@ -34,12 +34,18 @@ theme.onclick = () => {
 }
 const menu = document.querySelector<HTMLButtonElement>('#menu-open')!
 const nav = document.getElementById('navigation')!
+const header = document.getElementById('site-header')!
+const behind = document.querySelectorAll<HTMLElement>('.skip, main, body > footer')
 const mobile = matchMedia('(max-width:719px)')
 function show(open = false) {
   menu.hidden = !mobile.matches
   menu.setAttribute('aria-expanded', String(open))
   menu.setAttribute('aria-label', (open ? menu.dataset.close : menu.dataset.open)!)
   nav.inert = mobile.matches && !open
+  // The open menu covers the page: keep focus out of what it hides.
+  behind.forEach((el) => (el.inert = mobile.matches && open))
+  // The header scrolls with the page, so the panel height starts from where the header ends now.
+  if (open) nav.style.setProperty('--menu-top', `${header.getBoundingClientRect().bottom}px`)
 }
 show()
 mobile.addEventListener('change', () => {
